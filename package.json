@@ -1,0 +1,16 @@
+{
+  "name": "nadi-project",
+  "version": "0.6.0",
+  "private": true,
+  "engines": {"node": ">=24"},
+  "type": "module",
+  "scripts": {
+    "build:ui": "node scripts/build-ui.mjs",
+    "preview": "node scripts/build-ui.mjs && node scripts/preview.mjs",
+    "preview:website": "node scripts/preview.mjs website",
+    "setup:mobile": "node scripts/build-ui.mjs && node scripts/setup-mobile.mjs",
+    "test": "node scripts/test.mjs",
+    "cf:dev": "npm --prefix cloudflare run dev",
+    "cf:deploy": "npm --prefix cloudflare run deploy"
+  }
+}

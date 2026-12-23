@@ -1,0 +1,24 @@
+{
+  // Replace database_id using the output of: npx wrangler d1 create nadi-releases
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nadi",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-04-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "none"
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "nadi-releases", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "migrations" }
+  ],
+  "r2_buckets": [
+    { "binding": "RELEASES", "bucket_name": "nadi-apks" }
+  ],
+  "vars": {
+    "PUBLIC_ORIGIN": "",
+    "FCM_PROJECT_ID": ""
+  }
+  // Set ADMIN_TOKEN, FCM_CLIENT_EMAIL and FCM_PRIVATE_KEY with wrangler secret put.
+}

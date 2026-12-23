@@ -1,0 +1,8 @@
+{"version":"2.0.0","tasks":[
+{"label":"Nadi: Preview aplikasi","type":"shell","command":"npm run preview","problemMatcher":[]},
+{"label":"Nadi: Preview website","type":"shell","command":"npm run preview:website","problemMatcher":[]},
+{"label":"Nadi: Setup Android","type":"shell","command":"npm run setup:mobile","problemMatcher":[]},
+{"label":"Nadi: Build UI","type":"shell","command":"npm run build:ui","problemMatcher":[]},
+{"label":"Nadi: Test","type":"shell","command":"npm test","problemMatcher":[]},
+{"label":"Nadi: Cloudflare lokal","type":"shell","command":"npm run cf:dev","problemMatcher":[]}
+]}

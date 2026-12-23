@@ -1,0 +1,24 @@
+/* Nadi v0.6 — final visual tokens and mobile ergonomics; edit this file first for UI changes. */
+:root{--ui-radius:22px;--ui-space:16px}
+#main{padding-top:14px;max-width:100%;overflow-x:hidden}
+.top{padding-top:16px;position:sticky;top:0;z-index:24;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#deviceScreen .top{top:0}
+.card{border-radius:var(--ui-radius);box-shadow:0 2px 14px color-mix(in srgb,var(--ink) 4%,transparent)}
+.dark .card{box-shadow:none}
+.section{margin-top:21px}.heading{gap:10px}.heading h2{line-height:1.32}
+.hero{box-shadow:0 8px 24px color-mix(in srgb,var(--hero) 20%,transparent)}
+.card p,.card h2,.card h3,.notice{overflow-wrap:anywhere}
+.btn,.tab,.round,.check,.tag{transition:background-color .17s,color .17s,transform .17s}
+.round{flex-shrink:0}.btn:active,.round:active,.tag:active{transform:scale(.97)}
+.btn,.nav button,.v5-tab,.v5-suggestion,.v5-date{touch-action:manipulation}
+.nav{box-shadow:0 5px 20px color-mix(in srgb,var(--ink) 9%,transparent);border-radius:27px}
+.nav .active{background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.brandarea small{letter-spacing:.1px;text-transform:none}
+.v5-tabs{border-radius:17px;gap:4px;padding:4px;background:color-mix(in srgb,var(--surface) 75%,var(--bg))}
+.v5-tab{border-radius:13px}.v5-metrics .card{min-height:88px}
+.v5-module-hero .big{overflow-wrap:anywhere}
+.field input,.field select,.field textarea{border-radius:13px}
+#studioControls{font-kerning:normal}
+#deviceShell .onboarding .ob-step{padding-bottom:8px}
+@media(max-width:360px){#main{padding-left:14px;padding-right:14px}.card{padding:13px}.nav{gap:3px}.v5-metrics .card{min-height:80px}}
+@media(prefers-reduced-motion:reduce){.btn,.round,.tag{transition:none}}

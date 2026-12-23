@@ -1,0 +1,1 @@
+Embedded offline font subsets: Inter, Poppins, Nunito, Manrope, DM Sans. SIL Open Font License text is included for each family. Fonts were subset to Latin and punctuation; original copyright notices are retained. CSS family aliases use the Nadi prefix.

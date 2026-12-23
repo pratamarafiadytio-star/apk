@@ -1,0 +1,6 @@
+# Copy as .dev.vars for local testing only. Use a random token (32+ chars).
+ADMIN_TOKEN=replace-with-a-long-random-secret
+# FCM is optional, fill credentials only after Firebase setup.
+# FCM_PROJECT_ID=
+# FCM_CLIENT_EMAIL=
+# FCM_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"

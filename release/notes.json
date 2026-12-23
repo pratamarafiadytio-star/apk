@@ -1,0 +1,9 @@
+{
+  "version": "0.6.0",
+  "notes": [
+    "Struktur Nadi dipisah menjadi modul yang lebih mudah dikembangkan.",
+    "Tampilan mobile, kartu informasi, navigasi dan tema diperhalus.",
+    "Pengelola pembaruan Android dengan verifikasi APK dan notifikasi opsional.",
+    "Website download dan riwayat versi, API release Cloudflare."
+  ]
+}

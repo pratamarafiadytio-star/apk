@@ -1,0 +1,18 @@
+{
+  "name": "nadi-cloudflare",
+  "private": true,
+  "type": "module",
+  "version": "0.6.0",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migration:local": "wrangler d1 migrations apply nadi-releases --local",
+    "migration:remote": "wrangler d1 migrations apply nadi-releases --remote",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "wrangler": "^4.0.0"
+  }
+}

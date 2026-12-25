@@ -21,4 +21,30 @@
 #studioControls{font-kerning:normal}
 #deviceShell .onboarding .ob-step{padding-bottom:8px}
 @media(max-width:360px){#main{padding-left:14px;padding-right:14px}.card{padding:13px}.nav{gap:3px}.v5-metrics .card{min-height:80px}}
+
+.nav{isolation:isolate;backdrop-filter:blur(10px) saturate(1.2);-webkit-backdrop-filter:blur(10px) saturate(1.2)}
+.nav .nav-capsule{position:absolute;z-index:0;top:6px;bottom:6px;border-radius:24px;pointer-events:none;background:linear-gradient(145deg,color-mix(in srgb,var(--surface) 78%,white),color-mix(in srgb,var(--accent) 15%,var(--surface)));border:1px solid color-mix(in srgb,var(--surface) 68%,var(--accent));box-shadow:0 4px 12px color-mix(in srgb,var(--accent) 14%,transparent),inset 0 1px 0 #ffffffa8;backdrop-filter:blur(6px) saturate(1.1);-webkit-backdrop-filter:blur(6px) saturate(1.1);transition:left .2s cubic-bezier(.2,.8,.2,1),width .2s,transform .2s}
+.nav button{z-index:1}
+.nav .active{background:transparent}
+#main{position:relative;isolation:isolate;view-transition-name:nadi-main}
+#main[data-page="home"]{--page-wash:#f8e9ef}
+#main[data-page="planner"]{--page-wash:#f4eaf5}
+#main[data-page="finance"]{--page-wash:#e9f2ec}
+#main[data-page="more"],#main[data-page="settings"]{--page-wash:#f1ebf5}
+#main[data-page="reading"]{--page-wash:#f7edf2}
+#main[data-page="journal"]{--page-wash:#f0eaf5}
+#main[data-page="goals"]{--page-wash:#f5eee6}
+#main[data-page="ramadan"]{--page-wash:#eaf1ec}
+#main.page-morph{animation:page-morph-content .2s cubic-bezier(.2,.75,.25,1) both}
+#main.page-morph:before{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,color-mix(in srgb,var(--page-wash,var(--soft)) 44%,transparent),transparent 72%);animation:page-morph-wash .22s ease-out both;will-change:opacity}
+.nav.is-dragging .nav-capsule{transition:none;transform:scale(.97)}
+@keyframes page-morph-wash{from{opacity:0}to{opacity:.34}}
+@keyframes page-morph-content{from{opacity:.86;transform:translate3d(0,3px,0) scale(.998)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+::view-transition-old(root),::view-transition-new(root){animation:none}
+::view-transition-group(nadi-main){animation-duration:.22s;animation-timing-function:cubic-bezier(.2,.75,.25,1)}
+::view-transition-old(nadi-main){animation:nadi-page-out .12s ease-in both}
+::view-transition-new(nadi-main){animation:nadi-page-in .22s cubic-bezier(.2,.75,.25,1) both}
+@keyframes nadi-page-out{to{opacity:0;transform:translate3d(-3px,0,0) scale(.997)}}
+@keyframes nadi-page-in{from{opacity:0;transform:translate3d(3px,0,0) scale(.997)}to{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@media(prefers-reduced-motion:reduce){#main.page-morph,#main.page-morph:before,::view-transition-old(nadi-main),::view-transition-new(nadi-main){animation:none}}
 @media(prefers-reduced-motion:reduce){.btn,.round,.tag{transition:none}}

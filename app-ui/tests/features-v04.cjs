@@ -37,7 +37,7 @@ function session(){
  a.eq('state.tasks[0].est',150);a.eq('state.tasks[0].sub.length',2);
  // Fresh JS context = reopening the application against the same storage origin.
  let b=session();b.eq("state.prefs.name",'Rafi Lokal');b.eq("state.prefs.font",'nunito');b.eq("state.prefs.customBg",'#e4e0f5');b.eq('state.wallets[0].balance',100000);b.eq("state.tasks[0].title",'Belajar Excel');assert.equal(b.get('#onboarding').classList.contains('open'),false);
- b.q("chooseTheme('lavender')");b.eq('state.prefs.customBg',null);b.eq('state.prefs.customSurface',null);b.eq('state.prefs.font','nunito');
+ b.q("chooseTheme('lilac-pink')");b.eq('state.prefs.customBg',null);b.eq('state.prefs.customSurface',null);b.eq('state.prefs.font','nunito');
  b.q("state.prefs.mode='dark';redraw();setAccent('#000000',false)");assert(b.q('appearanceColors().dark'));assert(b.q('contrast(appearanceColors().accent,appearanceColors().surface)>=4.5'));b.q("setCustomColor('customBg','#102020');setCustomColor('customSurface','#162a28')");b.eq("appearanceColors().surface",'#162a28');
  storageFail=true;b.q("chooseFont('poppins')");assert.equal(b.get('#studioStorage').textContent,'Sesi sementara · ekspor cadangan');assert.match(b.get('#toast').innerHTML,/Penyimpanan penuh/);
  console.log('PASS v0.4: offline font assets, real font/size/color preferences, contrast, theme reset, active phone mock controls, blank onboarding, real wallet/task form submission, local persistence across reload, storage error. UI geometry and touch require browser/device testing.');

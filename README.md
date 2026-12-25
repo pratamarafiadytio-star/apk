@@ -1,23 +1,20 @@
 # Nadi — Personal Life Planner
-**v0.6.0 · build 6 · Android-first · offline-first · by Daysheet**
+**v0.8.0 / build 8 / Android 10+ / Daysheet**
 
 Nadi menyatukan keuangan, tugas, kebiasaan, membaca, jurnal, target tahunan, dan Ramadhan. Satu source repository untuk aplikasi Android, preview desain, website unduhan, API rilis, serta otomasi GitHub → Cloudflare.
 
-> Status: paket source development, bukan APK siap instal. Antarmuka dan logika v0.5 dipertahankan dalam Flutter Android host (WebView aset lokal), tidak dibungkus website online. Flutter SDK/Android runtime belum tersedia pada lingkungan penyusunan sehingga build native dan gesture perangkat perlu diuji di VS Code/Android. Tidak ada kredensial asli, domain aktif atau server yang sudah dideploy.
+> Aplikasi Flutter menggunakan layar pembuka, tur, profil, dan Beranda Flutter. Modul lainnya berjalan offline di WebView lokal. Ikuti [panduan rilis](release/README.md) untuk membuat kandidat APK. [Unduh Nadi](https://nadi-web-apk.ravenzacreative.workers.dev) atau [buka panel rilis](https://sijagoexcel.daysheet.id/admin#nadi).
 
 ## 1. Buka dan coba desain (tanpa Flutter)
 
 1. Ekstrak ZIP, lalu buka **folder Nadi_Project** di VS Code: File → Open Folder.
 2. Buka `preview/index.html` langsung di Chrome/Edge, atau install Node.js 24 LTS dan jalankan:
    ```bash
-   npm run preview
+   npm run dev
    ```
-   Buka http://localhost:8080. Preview memakai mockup HP di desktop; di lebar mobile tampilan memenuhi layar. Mode data contoh tersedia; pilih mulai kosong di onboarding untuk input pribadi. Data preview disimpan di browser masing-masing, bukan di server.
-3. Untuk website download:
-   ```bash
-   npm run preview:website
-   ```
-   Buka http://localhost:8081. Website preview belum memiliki API aktif; unduhan belum tersedia sampai APK dirilis. Dashboard admin di `/admin/` memerlukan API asli.
+   (`npm run preview` menjalankan workflow yang sama.)
+   Buka http://localhost:8080. Preview memakai mockup HP di desktop; di lebar mobile tampilan memenuhi layar. Akun baru mulai kosong. Data contoh tersedia dari Pengaturan.
+3. Situs produksi ada di repo [web_apk](https://github.com/pratamarafiadytio-star/web_apk) dan folder saudara web_pa.
 4. Semua tes model dan simulasi API:
    ```bash
    npm test
@@ -25,7 +22,7 @@ Nadi menyatukan keuangan, tugas, kebiasaan, membaca, jurnal, target tahunan, dan
 
 ## 2. Jalankan di HP Android
 
-Prasyarat: Flutter SDK stable, Android Studio + Android SDK, Java sesuai Flutter SDK, Node 24, VS Code extension Flutter dan Dart. Aktifkan USB debugging HP sendiri atau emulator. **Android 10+ (API 29)**. Ikuti [Flutter Android setup](https://docs.flutter.dev/platform-integration/android/setup).
+Prasyarat: Flutter SDK 3.50.3, Android Studio + Android SDK, Java sesuai Flutter SDK, Node 24, VS Code extension Flutter dan Dart. Aktifkan USB debugging HP sendiri atau emulator. **Android 10+ (API 29)**. Ikuti [Flutter Android setup](https://docs.flutter.dev/platform-integration/android/setup).
 
 ```bash
 flutter doctor
@@ -54,7 +51,7 @@ flutter build apk --debug
 ```
 File: `mobile/build/app/outputs/flutter-apk/app-debug.apk`.
 
-Untuk build rilis gunakan sertifikat **yang sama pada setiap versi**, `NADI_RELEASE_BUILD=1` dan signing release (lihat [DEPLOYMENT](docs/CLOUDFLARE.md)). Android debug tidak dapat ditimpa dengan APK release jika signing berbeda. Jangan uninstall aplikasi berisi data asli tanpa backup.
+Untuk APK rilis, ikuti [panduan signing dan publikasi](release/README.md). Cadangkan data sebelum berpindah build atau perangkat.
 
 ## 3. Struktur folder — tempat edit UI dan fungsi
 
@@ -91,21 +88,7 @@ Lihat [UI & modul](docs/UI-MODULES.md), [arsitektur dan batas](docs/ARCHITECTURE
 
 ## 4. GitHub dan Cloudflare
 
-Sebaiknya buat repository **private** baru (mis. `nadi-app`) tanpa README awal. Dari folder ini:
-```bash
-git init
-git add .
-git commit -m "Initial Nadi v0.6.0"
-git branch -M main
-git remote add origin https://github.com/USERNAME/nadi-app.git
-git push -u origin main
-```
-
-Jangan commit keystore, token, file Firebase, `.dev.vars` atau backup pengguna; `.gitignore` sudah disiapkan. Buat D1 dan R2, masukkan ID D1 dan origin HTTPS, deploy Worker, lalu isi GitHub variables/secrets sesuai [panduan Cloudflare lengkap](docs/CLOUDFLARE.md). Workflow website hanya aktif setelah `CF_DEPLOY_ENABLED=true` dan release Android hanya setelah `ANDROID_RELEASE_ENABLED=true`.
-
-- Push `main` (perubahan cloudflare) → D1 migration dan deploy website/API.
-- Tag `vX.Y.Z` setelah version/build dan release notes diperbarui → CI build signed APK → upload R2 → publish D1 → notifikasi FCM jika diaktifkan.
-- HP cek update ketika app dibuka, manual melalui Pengaturan, atau saat menerima push. APK didownload dan diverifikasi ukuran/SHA-256 lalu installer Android meminta persetujuan. Tidak ada instalasi diam-diam.
+Lihat [panduan rilis](release/README.md). Sumber aktif ada di pratamarafiadytio-star/apk. Alur lama di docs/CLOUDFLARE.md dan folder cloudflare hanya untuk referensi.
 
 ## 5. Privasi dan data
 
@@ -113,4 +96,4 @@ Aplikasi menyimpan fungsi/data pengguna di perangkat (WebView localStorage + sna
 
 ## 6. Tes dan lisensi
 
-Tes JavaScript model dan API simulasi tersedia via npm test; Flutter analyze/test/build dan tes R2/FCM asli dijalankan setelah SDK dan Cloudflare dikonfigurasi. Jangan menyamakan tes model dengan tes visual/touch Android. Tidak ada klaim deployment atau uji perangkat dari paket ini. Dependency Flutter/Node belum di-resolve di mesin penyusunan; commit lockfile setelah setup. Lisensi ikon/font yang dipakai tersedia di docs/. Kepemilikan kode aplikasi mengikuti proyek pemilik (Daysheet); tidak ada lisensi open-source untuk kode Nadi yang otomatis ditambahkan.
+Jalankan npm test, lalu flutter analyze dan flutter test dari mobile. Verifikasi pemasangan dan update di perangkat Android. Lisensi ikon/font yang dipakai tersedia di docs/. Kepemilikan kode aplikasi mengikuti proyek pemilik (Daysheet); tidak ada lisensi open-source untuk kode Nadi yang otomatis ditambahkan.

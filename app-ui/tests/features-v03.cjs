@@ -7,7 +7,7 @@ const q=s=>vm.runInContext(s,ctx);const eq=(x,v)=>assert.equal(q(x),v);
 function entryData(values,currencies=[]){let e=get('#entry');e.values=values;e.querySelector=()=>null;e.querySelectorAll=()=>currencies.map(c=>({name:c.name,value:c.value,required:true,dataset:{min:c.min??'0',...(c.max?{max:c.max}:{})}}));return e}
 function event(){return {preventDefault(){}}}
 (async()=>{
-assert.match(get('#onboarding').innerHTML,/Pikiran lebih tenang/);q("obGoto(2); obName='Rafi Test';obTheme='lavender';obChoice='keep';finishOnboarding(false)");eq("state.prefs.onboarded",true);eq("state.prefs.name",'Rafi Test');eq("state.prefs.theme",'lavender');assert.equal(JSON.parse(store['nadi.mobile.v1']).prefs.onboarded,true);
+assert.match(get('#onboarding').innerHTML,/Pikiran lebih tenang/);q("obGoto(2); obName='Rafi Test';obTheme='lilac-pink';obChoice='keep';finishOnboarding(false)");eq("state.prefs.onboarded",true);eq("state.prefs.name",'Rafi Test');eq("state.prefs.theme",'lilac-pink');assert.equal(JSON.parse(store['nadi.mobile.v1']).prefs.onboarded,true);
 eq("parseIdr('Rp 12.000')",12000);eq("parseIdr('12.000.500')",12000500);eq("idrDigits('12000')",'12.000');assert.throws(()=>q("parseIdr('12,5')"));assert.match(q("field('Nominal (Rp)','amount',12000,'number','min=\"1\" required')"),/value="12\.000"/);
 let mask={value:'12000',selectionStart:5,setSelectionRange(a,b){this.range=[a,b]},setCustomValidity(){}};
 ctx.mask=mask;q("formatRPInput(mask)");assert.equal(mask.value,'12.000');

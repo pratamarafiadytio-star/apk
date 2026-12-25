@@ -1,0 +1,8 @@
+.tour-preview .ob-step{display:flex;flex-direction:column;justify-content:safe center;gap:12px;padding:20px 4px;overflow:auto}
+.tour-preview .ob-choice{width:100%;min-height:62px;padding:15px;justify-content:space-between}
+.tour-preview progress{accent-color:var(--accent);width:100%;height:8px}
+.tour-preview .ob-actions{display:flex;gap:12px;margin-top:auto;padding:16px 0}
+.tour-preview .ob-actions .btn{flex:1}
+.tour-preview .btn:disabled{opacity:.4}
+.tour-preview .field input{font-size:16px}
+.tour-preview h1{line-height:1.14}

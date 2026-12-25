@@ -1,9 +1,8 @@
 {
-  "version": "0.6.0",
+  "version": "0.8.0",
   "notes": [
-    "Struktur Nadi dipisah menjadi modul yang lebih mudah dikembangkan.",
-    "Tampilan mobile, kartu informasi, navigasi dan tema diperhalus.",
-    "Pengelola pembaruan Android dengan verifikasi APK dan notifikasi opsional.",
-    "Website download dan riwayat versi, API release Cloudflare."
+    "Pilih bahasa dan coba tur interaktif sebelum mengisi nama.",
+    "Pantau agenda, kebiasaan, dan saldo dari Beranda Flutter.",
+    "Cek pembaruan otomatis dan aktifkan notifikasi lewat Pengaturan."
   ]
 }

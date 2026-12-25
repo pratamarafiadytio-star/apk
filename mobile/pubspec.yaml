@@ -1,7 +1,7 @@
 name: nadi
 description: Personal planner dan pengelola kehidupan offline-first.
 publish_to: none
-version: 0.6.0+6
+version: 0.8.0+8
 environment:
   sdk: '>=3.6.0 <4.0.0'
 dependencies:
@@ -11,7 +11,7 @@ dependencies:
   webview_flutter_android: ^4.3.0
   package_info_plus: ^8.3.0
   shared_preferences: ^2.5.3
-  file_picker: ^8.3.7
+  file_picker: ^10.3.10
   sqflite: ^2.4.2
   path: ^1.9.1
   path_provider: ^2.1.5

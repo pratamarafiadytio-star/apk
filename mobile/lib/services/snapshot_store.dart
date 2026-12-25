@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 
 /// Recovery-only copy. The WebView store remains the source of truth.
 class SnapshotStore {
-  static const maxBytes = 12 * 1024 * 1024;
+  static const maxBytes = 48 * 1024 * 1024;
   Future<Database>? _database;
   Future<Database> get database => _database ??= _open();
   Future<Database> _open() async => openDatabase(
@@ -15,7 +15,9 @@ class SnapshotStore {
   );
   Future<void> _tail = Future.value();
   Future<void> save(String state) {
-    if (utf8.encode(state).length > maxBytes) return Future.value();
+    if (utf8.encode(state).length > maxBytes) {
+      return Future<void>.error(StateError('On-device data snapshot exceeds 48 MB.'));
+    }
     final parsed = jsonDecode(state);
     if (parsed is! Map || !parsed.containsKey('prefs')) return Future.value();
     // Preserve submission order even when the previous write fails.
@@ -26,9 +28,13 @@ class SnapshotStore {
     });
     return _tail;
   }
-  Future<String?> read() async {
+  Future<Map<String, String>?> read() async {
     await _tail.catchError((Object _) {});
     final rows = await (await database).query('snapshot', where: 'id = 1');
-    return rows.isEmpty ? null : rows.first['state'] as String;
+    if (rows.isEmpty) return null;
+    return {
+      'state': rows.first['state'] as String,
+      'saved_at': rows.first['saved_at'] as String,
+    };
   }
 }

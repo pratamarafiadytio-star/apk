@@ -1,8 +1,8 @@
 {
-  "version": "0.8.0",
+  "version": "0.8.1",
   "notes": [
-    "Pilih bahasa dan coba tur interaktif sebelum mengisi nama.",
-    "Pantau agenda, kebiasaan, dan saldo dari Beranda Flutter.",
-    "Cek pembaruan otomatis dan aktifkan notifikasi lewat Pengaturan."
+    "Pembaruan aplikasi sekarang menggunakan nadi.daysheet.id.",
+    "Pengguna 0.8.0 perlu memasang APK ini sekali secara manual tanpa menghapus aplikasi lama.",
+    "Buka Nadi setelah pemasangan agar pemeriksaan versi berikutnya memakai server Daysheet."
   ]
 }

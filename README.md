@@ -1,9 +1,9 @@
 # Nadi — Personal Life Planner
-**v0.8.0 / build 8 / Android 10+ / Daysheet**
+**v0.8.1 / build 9 / Android 10+ / Daysheet**
 
 Nadi menyatukan keuangan, tugas, kebiasaan, membaca, jurnal, target tahunan, dan Ramadhan. Satu source repository untuk aplikasi Android, preview desain, website unduhan, API rilis, serta otomasi GitHub → Cloudflare.
 
-> Aplikasi Flutter menggunakan layar pembuka, tur, profil, dan Beranda Flutter. Modul lainnya berjalan offline di WebView lokal. Ikuti [panduan rilis](release/README.md) untuk membuat kandidat APK. [Unduh Nadi](undefined) atau [buka panel rilis](https://sijagoexcel.daysheet.id/admin#nadi).
+> Aplikasi Flutter menggunakan layar pembuka, tur, profil, dan Beranda Flutter. Modul lainnya berjalan offline di WebView lokal. Ikuti [panduan rilis](release/README.md) untuk membuat kandidat APK. [Unduh Nadi](https://nadi.daysheet.id) atau [buka panel rilis](https://sijagoexcel.daysheet.id/admin#nadi).
 
 ## 1. Buka dan coba desain (tanpa Flutter)
 

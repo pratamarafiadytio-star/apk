@@ -234,8 +234,8 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
   Future<void> sendInfo() async {
     if (!pageReady) return;
     final info = {
-      'version': package?.version ?? '0.8.0',
-      'build': package?.buildNumber ?? '8',
+      'version': package?.version ?? '0.8.1',
+      'build': package?.buildNumber ?? '9',
       'channel': releaseChannel,
       'fcm': firebaseReady || !enableFcm
           ? (pushEnabled ? 'Aktif' : 'Nonaktif')

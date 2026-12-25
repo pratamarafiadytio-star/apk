@@ -5,7 +5,7 @@ import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
 
 const releaseOrigin = String.fromEnvironment('NADI_RELEASE_ORIGIN',
-    defaultValue: 'undefined');
+    defaultValue: 'https://nadi.daysheet.id');
 const releaseChannel =
     String.fromEnvironment('NADI_CHANNEL', defaultValue: 'stable');
 const enableFcm = bool.fromEnvironment('NADI_ENABLE_FCM');

@@ -3,7 +3,7 @@
 
 Nadi menyatukan keuangan, tugas, kebiasaan, membaca, jurnal, target tahunan, dan Ramadhan. Satu source repository untuk aplikasi Android, preview desain, website unduhan, API rilis, serta otomasi GitHub → Cloudflare.
 
-> Aplikasi Flutter menggunakan layar pembuka, tur, profil, dan Beranda Flutter. Modul lainnya berjalan offline di WebView lokal. Ikuti [panduan rilis](release/README.md) untuk membuat kandidat APK. [Unduh Nadi](https://nadi-web-apk.ravenzacreative.workers.dev) atau [buka panel rilis](https://sijagoexcel.daysheet.id/admin#nadi).
+> Aplikasi Flutter menggunakan layar pembuka, tur, profil, dan Beranda Flutter. Modul lainnya berjalan offline di WebView lokal. Ikuti [panduan rilis](release/README.md) untuk membuat kandidat APK. [Unduh Nadi](undefined) atau [buka panel rilis](https://sijagoexcel.daysheet.id/admin#nadi).
 
 ## 1. Buka dan coba desain (tanpa Flutter)
 

@@ -26,3 +26,5 @@ service-account*.json
 *.aab
 .DS_Store
 Thumbs.db
+
+.kotlin/

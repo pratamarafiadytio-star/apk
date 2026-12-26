@@ -13,6 +13,7 @@ function pinPad(unlock=false){
 function bindPinPad(entry,steps,button,error){
  const pad=entry.querySelector?.('.pin-pad');
  if(!pad)return;
+ let shownStep=-1;
  let step=0;
  const input=()=>entry.elements.namedItem(steps[step][0]);
  function limits(){
@@ -22,13 +23,17 @@ function bindPinPad(entry,steps,button,error){
  }
  function refresh(){
   const length=input().value.length,[min,max]=limits();
-  pad.querySelector('.pin-hint').textContent=max===6?pickerText('6 digit','6 digits'):pickerText('Gunakan PIN lama','Use your previous PIN');
-  pad.querySelector('h2').textContent=steps[step][1];
   const dots=pad.querySelector('.pin-dots');
   const count=min===max?max:Math.max(6,length);
-  dots.innerHTML=range(count).map(i=>'<i class="'+(i<length?'filled':'')+'"></i>').join('');
+  if(shownStep!==step||dots.children.length!==count){
+   shownStep=step;
+   pad.querySelector('.pin-hint').textContent=max===6?pickerText('6 digit','6 digits'):pickerText('Gunakan PIN lama','Use your previous PIN');
+   pad.querySelector('h2').textContent=steps[step][1];
+   dots.innerHTML='<i></i>'.repeat(count);
+   button.textContent=step<steps.length-1?'Lanjut':'Konfirmasi';
+  }
+  for(let i=0;i<count;i++)dots.children[i].classList.toggle('filled',i<length);
   dots.setAttribute('aria-label',length+' / '+count);
-  button.textContent=step<steps.length-1?'Lanjut':'Konfirmasi';
   button.disabled=length<min||length>max;
  }
  function type(key){
@@ -58,7 +63,7 @@ function bindPinPad(entry,steps,button,error){
   await submit(e);
   if(entry.isConnected){
    for(const [name] of steps)entry.elements.namedItem(name).value='';
-   step=0;refresh();entry.focus();
+   shownStep=-1;step=0;refresh();entry.focus();
   }
  };
  refresh();entry.focus({preventScroll:true});

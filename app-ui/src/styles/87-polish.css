@@ -1,0 +1,34 @@
+﻿.tx-tools{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#main .tx-tools>.btn{flex:1;min-height:41px}
+#entry #catField:empty,#entry #toField:empty,#entry #txCatLook:empty{display:none}
+#main:has(.tx-tools) .heading:has(.tx-tools){flex-wrap:wrap}
+#main .tx-tools{flex:1 0 100%;justify-content:flex-start}
+#providers,#customWallet{min-width:0}
+#customWallet[hidden],#moveSummary[hidden]{display:none!important}
+#moveSummary,.tour-balance,.tour-task{display:grid;gap:8px;padding:13px;background:var(--bg);color:var(--ink);border-radius:17px;border:1px solid var(--line);overflow-wrap:anywhere}
+#moveSummary strong{font-size:20px;color:var(--accent)}
+#deviceShell .pin-keys{grid-template-columns:repeat(3,clamp(47px,7.8dvh,60px));justify-content:center;gap:clamp(7px,1.6dvh,14px) clamp(18px,7vw,34px)}
+#deviceShell .pin-keys button,#deviceShell #bioUnlock{width:100%;height:auto;aspect-ratio:1;border-radius:50%;box-shadow:none;border:0;padding:0;font-size:23px;font-weight:550;font-variant-numeric:tabular-nums}
+#deviceShell .pin-keys button:active,#deviceShell #bioUnlock:active{transform:scale(.94);background:var(--soft)}
+#deviceShell .pin-keys button:last-child,#deviceShell #bioUnlock{background:transparent}
+.tour-progress{display:flex;gap:4px;margin:0 0 12px}
+.tour-progress i{height:4px;flex:1;background:var(--line);border-radius:9px}
+.tour-progress .passed{background:var(--accent)}
+.tour-task,.tour-balance{width:100%;margin-top:14px;font-size:13px}
+.tour-task{grid-template-columns:auto 1fr auto;align-items:center;text-align:left}
+.tour-task[aria-pressed=false] .ic{visibility:hidden}
+.tour-task[aria-pressed=true] b{text-decoration:line-through;color:var(--muted)}
+.tour-balance b{display:block;color:var(--ink);font-size:14px}
+.tour-balance input{display:block;accent-color:var(--accent);width:100%;margin-top:5px;padding:0;height:27px}
+#deviceShell .onboarding[data-stage=success]{background:radial-gradient(ellipse at 50% 35%,var(--surface),var(--bg) 60%,var(--soft))}
+.intro-success{width:min(100%,450px)}
+.intro-success .brand.nadi-logo{display:block;width:56px;height:56px;margin:0 auto 32px}
+.intro-success h1{font-size:clamp(31px,8.6vw,42px);color:var(--accent);letter-spacing:-1.6px;line-height:1.25}
+.welcome-name{font-size:24px;color:var(--ink);font-weight:600;margin:5px auto 36px;overflow-wrap:anywhere}
+@media(prefers-reduced-motion:no-preference){
+ .intro-success h1{animation:welcome-in .65s ease-out both}
+ .welcome-name{animation:welcome-in .55s .25s ease-out both}
+}
+@keyframes welcome-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+body.native-mode .picker-shade{backdrop-filter:none}
+body.native-mode .modal-wrap{backdrop-filter:none}

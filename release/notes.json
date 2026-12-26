@@ -1,11 +1,10 @@
 ﻿{
   "version": "0.9.3",
   "notes": [
-    "Buka Nadi dengan PIN baru enam digit atau aktifkan biometrik Android di Pengaturan. PIN lama tetap dapat digunakan.",
-    "Pilih karakter profil baru dan atur tanggal lahir serta jenis kelamin.",
-    "Ubah dan hapus transaksi dari riwayat. Nadi memeriksa kategori dan saldo sebelum menyimpan perubahan.",
-    "Pemilih tanggal, warna, dan daftar pilihan mengikuti tema. Tombol Simpan tetap di bawah dan tab aktif tetap terlihat.",
-    "Durasi tugas ditampilkan dalam jam dan menit. Kebiasaan baru hanya muncul sejak hari dibuat.",
-    "Penyempurnaan bahasa Indonesia dan Inggris serta pemuatan bertahap untuk riwayat yang panjang."
+    "Catat pindah saldo antarbank atau dompet digital dengan ringkasan asal, tujuan, dan nominal.",
+    "Cari nama bank dan dompet digital Indonesia atau masukkan nama sendiri. Tabungan kini menggunakan ikon koin.",
+    "Pratinjau ukuran tulisan mengikuti pilihan pt. Papan PIN lebih ringkas.",
+    "Coba centang tugas dan atur alokasi tabungan di tur interaktif, lalu masuk dari layar Selamat datang.",
+    "Tabel laporan PDF lebih mudah dibaca, dengan pembungkusan teks panjang serta judul kolom berulang."
   ]
 }

@@ -84,6 +84,17 @@ assert.equal(q("taskMinutes('11:47','12:50')"),63);
 assert.equal(q("taskMinutes('','')"),0);
 
 const daily=session();
+daily("state.prefs.textPt=15");
+assert.match(daily("appearancePanel()"),/15 pt/);
+assert.doesNotMatch(daily("appearancePanel()"),/Rp 12/);
+daily("state.savings[0].icon='PiggyBank';migrate()");
+assert.equal(daily("state.savings[0].icon"),'Coins');
+assert.match(daily("walletProviders('Bank')"),/Bank Mandiri/);
+assert.match(daily("walletProviders('E-Wallet')"),/GoPay/);
+assert.equal(daily("pdfWrap('W'.repeat(300),72,11,true).every(l=>pdfMeasure(l,11,true)<=72)"),true);
+const longPdf=Buffer.from(daily("personalPdfBytes('Agenda',[{columns:['Tanggal','Tugas'],widths:[95,424]},{cells:[TODAY,'W'.repeat(5000)+' END_MARKER']}])")).toString('latin1');
+assert.ok((longPdf.match(/\(Tanggal\)/g)||[]).length>1);
+assert.match(longPdf,/END_MARKER/);
 daily("state.habits[0].weekdays=[];habitDate=TODAY");
 const habits=daily('habit()');
 assert.equal((habits.match(/class="v5-calendar"/g)||[]).length,1);
@@ -126,7 +137,7 @@ for(const route of ['planner','planner','finance','more','settings']){
 }
 firstRun('guideNext()');
 assert.equal(firstRun('guideMode'),'success');
-assert.match(firstRun("$('#onboarding').innerHTML"),/Enjoy Nadi/);
+assert.match(firstRun("$('#onboarding').innerHTML"),/Welcome/);
 firstRun("completeGuide();state.tasks.push({id:'one',date:TODAY,title:'Sample'});openOnboarding(true);guideNext();endGuide();completeGuide()");
 assert.equal(firstRun('state.tasks.length'),1);
 assert.equal(firstRun('state.prefs.name'),'Ana');

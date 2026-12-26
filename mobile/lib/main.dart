@@ -62,7 +62,12 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (pageReady && state == AppLifecycleState.paused) {
+      unawaited(web.runJavaScript(
+          'backgroundNadi(${DateTime.now().millisecondsSinceEpoch})'));
+    }
     if (state == AppLifecycleState.resumed) {
+      if (pageReady) unawaited(web.runJavaScript('resumeNadi()'));
       checkWhenActive();
       if (pageReady) unawaited(refreshAlerts());
     }
@@ -410,9 +415,20 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
           ? tr('Notifikasi pembaruan aktif.', 'Update notifications enabled.')
           : tr('Notifikasi pembaruan nonaktif.',
               'Update notifications disabled.'));
-    } catch (_) {
-      message(tr('Pengaturan notifikasi gagal. Coba lagi saat online.',
-          'Could not update notifications. Try again when online.'));
+    } on PlatformException catch (error) {
+      debugPrint('Update notifications: ${error.code} ${error.message}');
+      if (error.code == 'SCHEDULE') {
+        message(tr(
+            'Android gagal mengubah jadwal pemeriksaan versi. Gunakan Cek pembaruan untuk memeriksa secara manual.',
+            'Android could not change the update schedule. Use Check for updates to check manually.'));
+      } else {
+        message(tr('Periksa izin notifikasi Nadi di pengaturan Android.',
+            'Check Nadi notification permissions in Android settings.'));
+      }
+    } catch (error) {
+      debugPrint('Update notifications: $error');
+      message(tr('Gagal menyimpan pengaturan notifikasi pembaruan.',
+          'Could not save update notification settings.'));
     }
   }
 

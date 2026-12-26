@@ -10,6 +10,14 @@ function session(){
  return s=>vm.runInContext(s,ctx);
 }
 const q=session();
+const grace=session();
+grace("state.journalMeta.pin={digits:6};backgroundNadi(1000);resumeNadi(180999)");
+assert.equal(grace("appLocked"),false);
+grace("backgroundNadi(200000);backgroundNadi(300000);resumeNadi(380000)");
+assert.equal(grace("appLocked"),true);
+const noPin=session();
+noPin("backgroundNadi(1000);resumeNadi(999999)");
+assert.equal(noPin("appLocked"),false);
 const notifications=session();
 notifications("state.prefs.onboarded=true;guideMode='';state.prefs.language='en';window.events=[];window.NadiNativeBridge={postMessage:m=>window.events.push(JSON.parse(m))};nadiAttach();openReminders()");
 assert.doesNotMatch(notifications("$('#modal').innerHTML"),/browser/i);

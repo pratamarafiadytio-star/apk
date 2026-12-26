@@ -21,7 +21,7 @@ Tes otomatis (Node 24): npm test — 5 skrip model/render v0.2-v0.5 + 4 kasus AP
 - [ ] Periksa durasi tugas 59, 60, 90 dan 180 menit. Pastikan jam dan menit mengikuti bahasa pilihan.
 - [ ] Uji PIN lama saat memutakhirkan aplikasi. Pastikan PIN baru memerlukan enam digit dan konfirmasi yang cocok.
 - [ ] Di Android, aktifkan biometrik dengan PIN dan verifikasi sistem. Uji batal, sidik jari salah, berhasil, aplikasi masuk latar belakang, dan perangkat tanpa biometrik. Ganti PIN lalu pastikan biometrik harus diaktifkan ulang.
-- [ ] Simpan gender, tanggal lahir dan karakter. Buat PIN di Pengaturan, pastikan tetap di sana. Uji PIN salah dan benar saat buka ulang dan setelah kembali dari latar belakang.
+- [ ] Simpan gender, tanggal lahir dan karakter. Buat PIN di Pengaturan, pastikan tetap di sana. Uji PIN salah dan benar saat buka ulang. Kembali sebelum 3 menit harus mempertahankan halaman tanpa PIN. Setelah 3 menit atau proses dimulai ulang, PIN wajib diisi.
 - [ ] Pilih beberapa genre, filter koleksi, ganti grafik ke penulis dan pilih tiga buku favorit. Periksa kembali setelah aplikasi dibuka ulang.
 - [ ] Reading: penulis baru/autocomplete, upload cover JPG/PNG/WebP, edit status dan tanggal, halaman terakhir, kutipan/catatan, rating. Target buku sinkron.
 - [ ] Uji mood, pemicu, templat, simpan otomatis, pencarian dan statistik jurnal. Pastikan kalender ada di Ringkasan, ekspor PDF jurnal hanya di Arsip dan jurnal terkunci setelah pengguna meninggalkan modul.

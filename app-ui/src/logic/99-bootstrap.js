@@ -11,10 +11,40 @@ function checkDayRollover(){
  TODAY=next;YEAR=+next.slice(0,4);
  if(!appLocked&&!activePicker&&!$('#modal')?.firstElementChild&&page!=='journal')render();
 }
+// Never persist the grace period. A new WebView always starts locked.
+let hiddenSince=null,minuteTimer;
+function backgroundNadi(now=Date.now()){
+ if(!appLocked&&state.journalMeta?.pin){
+  hiddenSince??=now;
+  document.body.classList.add('pin-away');
+ }
+}
+function resumeNadi(now=Date.now()){
+ if(hiddenSince!==null){
+  const elapsed=now-hiddenSince;
+  if(elapsed<0||elapsed>=180000)lockApp();
+  hiddenSince=null;
+  document.body.classList.remove('pin-away');
+ }
+}
+function scheduleMinute(){
+ clearTimeout(minuteTimer);
+ if(document.hidden&&v6Native())return;
+ minuteTimer=setTimeout(()=>{
+  scheduleMinute();
+  checkDayRollover();
+  reminderTickV5();
+ },60000-Date.now()%60000);
+}
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden&&state.journalMeta?.pin)lockApp();
- else checkDayRollover();
+ if(document.hidden)backgroundNadi();
+ else{
+  resumeNadi();
+  checkDayRollover();
+  reminderTickV5();
+ }
+ scheduleMinute();
 });
-if(typeof setInterval==='function'){setInterval(()=>{checkDayRollover();reminderTickV5()},30000);setTimeout(reminderTickV5,1200)}
+if(typeof setInterval==='function'){scheduleMinute();setTimeout(reminderTickV5,1200)}
 
 if(window.NadiNativeBridge?.postMessage){try{window.NadiNativeBridge.postMessage(JSON.stringify({action:'ready'}))}catch{}}

@@ -1167,6 +1167,8 @@ body:not(.native-mode) #modal:not(:empty)~#homeIndicator{display:none}
 @keyframes welcome-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 body.native-mode .picker-shade{backdrop-filter:none}
 body.native-mode .modal-wrap{backdrop-filter:none}
+body.pin-away{visibility:hidden}
+body.native-mode #deviceScreen .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 
 </style>
 </head>
@@ -2431,6 +2433,32 @@ function ramWrapV5(r){let s=ramStatsV5(r),years=Object.entries(state.ramadan.yea
 function ramadan(){let r=ram(),s=ramStatsV5(r),body='';ramDay=clamp(ramDay,1,r.days);if(ramTab==='Harian')body=ramDailyV5(r);else if(ramTab==='Qadha')body=ramQadhaV5(r);else if(ramTab==='10 Malam')body=ramNightsV5(r);else if(ramTab==='Tilawah')body=ramTilawahV5(r);else if(ramTab==='Sedekah & Zakat')body=ramCharityV5(r);else body=ramWrapV5(r);let years=Object.keys(state.ramadan.years).sort((a,b)=>+b-+a).map(y=>[y,y+' H']);return hdr('Ramadan Tracker','Ibadah, refleksi, dan pencapaian.',v5Btn('Periode','editRam',[],'small'))+'<div class="card stack"><div class="row between"><div class="grow">'+v5Select('Tahun Hijriah',state.ramadan.active,years,'ramYearChangeV5')+'</div>'+v5Btn('+ Tahun','addRamPeriodV5',[],'small secondary')+'</div><div class="row between"><small>'+esc(r.start?fmt(r.start)+' – '+fmt(ramEndV5(r)):'Atur tanggal awal Ramadan terlebih dahulu.')+' · '+r.days+' hari</small>'+v5Link('Atur','editRam')+'</div></div>'+v5Tabs(['Harian','Qadha','10 Malam','Tilawah','Sedekah & Zakat','Rekap'],ramTab,'setRamTab')+body+'<div class="v5-export stack">'+v5Btn('Ekspor laporan PDF','personalReportForm',['ramadan'],'outline full')+v5Btn('Hapus periode','deleteRamPeriodV5',[],'outline danger full')+'</div>'}
 
 
+/* File: 79-reminder-audio.js */
+﻿// Shared by Web Audio and the Android WAV generator. Normalize after mixing.
+globalThis.renderReminderTone=function(name){
+ const rate=24000;
+ const tones={chime:[[0,880,.65,880],[.085,1320,.68,1320]],pulse:[[0,490,.18,490],[.21,490,.18,490]],drop:[[0,420,.35,1560]]};
+ const events=tones[name]||tones.chime;
+ const samples=new Float32Array(Math.ceil(rate*Math.max(...events.map(([start,,duration])=>start+duration))));
+ for(const [start,hz,duration,end] of events){
+  const k=Math.log(end/hz)/duration;
+  for(let i=Math.round(start*rate);i<Math.round((start+duration)*rate);i++){
+   const t=i/rate-start;
+   const phase=2*Math.PI*hz*(k?Math.expm1(k*t)/k:t);
+   const envelope=Math.min(1,t/.008,(duration-t)/.025)*Math.exp(-2.1*t/duration);
+   samples[i]+=Math.sin(phase)*envelope;
+  }
+ }
+ let peak=0;
+ for(let i=0;i<samples.length;i++){
+  samples[i]=Math.tanh(1.4*samples[i]);
+  peak=Math.max(peak,Math.abs(samples[i]));
+ }
+ for(let i=0;i<samples.length;i++)samples[i]/=peak;
+ return {samples,rate};
+};
+
+
 /* File: 80-reports-reminders.js */
 // PDF reports, offline activity reminders and privacy-aware backup.
 function reportText(id,en){return state.prefs.language==='en'?en:v7TranslateText(id)}
@@ -2475,36 +2503,50 @@ function personalReportForm(module){if(module==='journal'&&journalIsLocked()){to
  form('Ekspor '+personalReportNames[module],opts+'<small>PDF dibuat secara lokal dan diunduh ke perangkat.</small>',v=>{let data=personalReportLines(module,v),bytes=personalPdfBytes(personalReportNames[module],data);downloadPdf(bytes,'Nadi-'+module+'-'+(module==='ramadan'?v.ramYear:module==='goals'?v.year:TODAY)+'.pdf')});let b=$('#saveEntry');if(b)b.innerHTML=glyph('Download')+' Unduh PDF'}
 function reportsMenuV5(){sheet('Laporan modul','<div class="stack">'+Object.entries(personalReportNames).filter(([k])=>k!=='journal').map(([k,n])=>'<button class="card row" style="text-align:left" onclick="'+v5Action('personalReportForm',k)+'">'+icon(k==='reading'?'BookOpen':k==='journal'?'NotebookPen':k==='goals'?'Target':k==='ramadan'?'MoonStar':'ListTodo')+'<div class="grow"><h3>'+n+'</h3><small>Ekspor PDF</small></div>'+glyph('ChevronRight')+'</button>').join('')+'<button class="card row" onclick="go(\'finance\');setFinance(\'Laporan\')">'+icon('Wallet')+'<div class="grow"><h3>Laporan keuangan</h3></div>'+glyph('ChevronRight')+'</button></div>')}
 const reminderSounds=[['chime','Lonceng'],['pulse','Denyut'],['drop','Tetes air'],['silent','Senyap']];
-let reminderAudio;
+let reminderAudio,playingReminder;
+const reminderBuffers=new Map();
 function prepareReminderAudio(){
  const Audio=window.AudioContext||window.webkitAudioContext;
  if(!Audio)return;
- reminderAudio??=new Audio();
+ reminderAudio??=new Audio({latencyHint:'interactive'});
  if(reminderAudio.state==='suspended')reminderAudio.resume().catch(()=>{});
  return reminderAudio;
 }
-function playReminderSound(sound='chime',preview=false){
- if(sound==='silent')return;
+function prepareToneBuffer(ctx,sound){
+ if(reminderBuffers.has(sound))return;
+ const {samples,rate}=globalThis.renderReminderTone(sound);
+ const buffer=ctx.createBuffer(1,samples.length,rate);
+ buffer.copyToChannel(samples,0);
+ reminderBuffers.set(sound,buffer);
+}
+function warmReminderAudio(){
  try{
   const ctx=prepareReminderAudio();
+  if(!ctx)return;
+  for(const sound of ['chime','pulse','drop']){
+   if(reminderBuffers.has(sound))continue;
+   const warm=()=>prepareToneBuffer(ctx,sound);
+   if(window.requestIdleCallback)window.requestIdleCallback(warm,{timeout:400});
+   else setTimeout(warm,40);
+  }
+ }catch{}
+}
+function playReminderSound(sound='chime',preview=false){
+ try{
+  playingReminder?.stop();
+  playingReminder=null;
+  if(sound==='silent')return;
+  const ctx=prepareReminderAudio();
   if(!ctx)throw Error();
-  const beep=(hz,delay,seconds,endHz=hz)=>{
-   const osc=ctx.createOscillator(),gain=ctx.createGain(),at=ctx.currentTime+delay;
-   osc.frequency.setValueAtTime(hz,at);
-   osc.frequency.exponentialRampToValueAtTime(endHz,at+seconds);
-   gain.gain.setValueAtTime(0,at);
-   gain.gain.linearRampToValueAtTime(.16,at+.012);
-   gain.gain.exponentialRampToValueAtTime(.0001,at+seconds);
-   osc.connect(gain).connect(ctx.destination);
-   osc.start(at);osc.stop(at+seconds);
-  };
-  if(sound==='pulse'){beep(490,0,.18);beep(490,.21,.18)}
-  else if(sound==='drop')beep(420,0,.35,1560);
-  else{beep(880,0,.65);beep(1320,.085,.68)}
+  prepareToneBuffer(ctx,sound);
+  playingReminder=ctx.createBufferSource();
+  playingReminder.buffer=reminderBuffers.get(sound);
+  playingReminder.connect(ctx.destination);
+  playingReminder.start();
  }catch{if(preview)toast('Suara tidak tersedia di perangkat ini.')}
 }
 document.addEventListener('pointerdown',()=>{
- if(state.reminders?.some(r=>r.active!==false&&r.sound!=='silent')){
+ if(!v6Native()&&reminderAudio?.state!=='running'&&state.reminders?.some(r=>r.active!==false&&r.sound!=='silent')){
   try{prepareReminderAudio()}catch{}
  }
 });
@@ -2515,6 +2557,7 @@ function reminderFrequency(value){
  if(input){input.disabled=!once;input.required=once}
 }
 function editReminderV5(i){
+ warmReminderAudio();
  try{prepareReminderAudio()}catch{}
  let r=state.reminders.find(x=>x.id===i);form(r?'Edit pengingat':'Pengingat aktivitas baru',field('Nama pengingat','title',r?.title||'','text','required maxlength="100"')+sel('Modul','module',[['reading','Reading'],['journal','Journal'],['goals','Goals'],['ramadan','Ramadan'],['habit','Habit'],['planner','Agenda'],['finance','Keuangan']],r?.module||'reading')+sel('Frekuensi','frequency',[['daily','Setiap hari'],['once','Satu tanggal']],r?.frequency||'daily','onchange="reminderFrequency(this.value)"')+
  '<div id="reminderDate" '+(r?.frequency==='once'?'':'hidden')+'>'+field('Tanggal','date',r?.date||TODAY,'date',r?.frequency==='once'?'required':'disabled')+'</div>'+field('Jam','time',r?.time||'20:00','time','required')+
@@ -2528,7 +2571,7 @@ function reminderTickV5(){let date=dateISO(),time=new Date().toTimeString().slic
 function openReminders(){let due=dueSoon(),custom=state.reminders||[],todo=state.tasks.filter(t=>!t.done&&t.date<=TODAY),q=V5Sum(Object.values(state.ramadan.years),r=>ramStatsV5(r).qadhaLeft),gs=state.goals.filter(g=>goalStateV5(g)==='Lewat tenggat');sheet('Pengingat','<div class="stack">'+v5Btn('+ Pengingat aktivitas','editReminderV5',[],'full')+reminderControls()+'</div>'+section('Pengingat terjadwal',v5List(custom.map(r=>'<div class="card"><div class="row between"><h3>'+esc(r.title)+'</h3>'+v5Pill(r.active===false?'Nonaktif':reminderDueV5(r)?'Jatuh tempo':r.lastSeen===dateISO()?'Sudah dibaca':'Terjadwal')+'</div><small>'+esc(r.time)+' · '+(r.frequency==='daily'?'Setiap hari':esc(r.date))+' · '+(reminderSounds.find(([id])=>id===r.sound)?.[1]||'Lonceng')+'</small><div class="v5-actions">'+v5Btn('Buka modul','markReminderV5',[r.id,true])+v5Link('Tandai dibaca','markReminderV5',r.id,false)+v5Link('Edit','editReminderV5',r.id)+'</div></div>'),'Belum ada pengingat aktivitas.'))+section('Jatuh tempo & aktivitas','<div class="stack">'+(due.length?due.map(x=>'<div class="card row">'+icon('Wallet')+'<div class="grow"><h3>'+esc(x.person)+'</h3><small>'+fmt(x.due)+' · '+money(x.remain)+'</small></div>'+v5Btn('Buka','go',['finance'])+'</div>').join(''):'')+(todo.length?'<div class="card row">'+icon('ListTodo')+'<div class="grow"><h3>'+todo.length+' tugas hari ini / terlambat</h3></div>'+v5Btn('Buka','go',['planner'])+'</div>':'')+(q?'<div class="card row">'+icon('MoonStar')+'<div class="grow"><h3>'+q+' qadha tersisa</h3></div>'+v5Btn('Buka','go',['ramadan'])+'</div>':'')+(gs.length?'<div class="card row">'+icon('Target')+'<div class="grow"><h3>'+gs.length+' target lewat tenggat</h3></div>'+v5Btn('Buka','go',['goals'])+'</div>':'')+(!due.length&&!todo.length&&!q&&!gs.length?'<div class="card">'+empty('Tidak ada aktivitas jatuh tempo.')+'</div>':'')+'</div>'))}
 function exportBackupV5(){let msg='Cadangan JSON berisi seluruh data lokal, termasuk isi jurnal dan informasi keuangan. File tidak terenkripsi. Lanjutkan ekspor?';if(state.journalMeta.pin){pinForm('Konfirmasi cadangan pribadi',[['pin','Masukkan PIN']],msg,async v=>{await verifyPin(v.pin);exportData()})}else if(confirm(msg))exportData()}
 async function importData(e){try{let f=e.target.files?.[0];if(!f)return;let v=JSON.parse(await f.text());req(v.prefs&&v.ramadan?.years&&v.journals&&['wallets','cats','tx','savings','debts','invests','tasks','habits','authors','books','goals'].every(k=>Array.isArray(v[k])),'Cadangan tidak sesuai format Nadi.');if(!confirm('Ganti seluruh data lokal dengan isi cadangan ini?'))return;let old=state;try{state=v;migrate();migrateV03();migrateV04();v5Migrate();journalUnlocked=false;let ok=save();render();toast(ok?'Cadangan dipulihkan':'Cadangan aktif sesi ini. Penyimpanan gagal.')}catch(err){state=old;throw err}}catch(err){toast(err.message||'Impor gagal')}finally{if(e.target)e.target.value=''}}
-function v5SettingsExtras(){return section('Pengingat & laporan','<div class="stack"><button class="card row" onclick="openReminders()">'+icon('Bell')+'<div class="grow" style="text-align:left"><h3>Pengingat aktivitas</h3><small>Jam dan frekuensi pilihanmu</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="reportsMenuV5()">'+icon('FileText')+'<div class="grow" style="text-align:left"><h3>Ekspor laporan modul</h3><small>PDF per modul</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="journalPinSettings()">'+icon('ShieldCheck')+'<div class="grow" style="text-align:left"><h3>PIN aplikasi</h3><small>'+(state.journalMeta.pin?'Kunci PIN aktif':'Buat PIN untuk membuka Nadi')+'</small></div>'+glyph('ChevronRight')+'</button></div>')}
+function v5SettingsExtras(){return section('Pengingat & laporan','<div class="stack"><button class="card row" onclick="openReminders()">'+icon('Bell')+'<div class="grow" style="text-align:left"><h3>Pengingat aktivitas</h3><small>Jam dan frekuensi pilihanmu</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="reportsMenuV5()">'+icon('FileText')+'<div class="grow" style="text-align:left"><h3>Ekspor laporan modul</h3><small>PDF per modul</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="journalPinSettings()">'+icon('ShieldCheck')+'<div class="grow" style="text-align:left"><h3>PIN aplikasi</h3><small>'+(state.journalMeta.pin?pickerText('Terkunci setelah 3 menit di latar belakang','Locks after 3 minutes in the background'):'Buat PIN untuk membuka Nadi')+'</small></div>'+glyph('ChevronRight')+'</button></div>')}
 
 
 /* File: 81-report-layout.js */
@@ -2684,10 +2727,11 @@ function syncAlerts(force=false){
  if(v6Request('scheduleReminders',{schedule}))lastSchedule=key;
 }
 function setAlertStatus(status){
+ const changed=status.allowed!==alerts.allowed||status.exact!==alerts.exact;
  alerts=status;
  const panel=$('#androidReminders');
- if(panel)panel.innerHTML=androidAlertControls();
- syncAlerts(true);
+ if(panel&&changed)panel.innerHTML=androidAlertControls();
+ syncAlerts(changed);
 }
 function androidAlertControls(){
  const t=pickerText;
@@ -2711,6 +2755,7 @@ function browserPermissionControls(){
  return v5Btn(t('Izinkan notifikasi browser','Allow browser notifications'),'enableBrowserRemindersV5',[],'outline full');
 }
 function previewAlerts(kind='update'){
+ warmReminderAudio();
  const t=pickerText;
  const examples={
   update:[t('Pembaruan tersedia','Update available'),t('Versi baru Nadi siap diunduh.','A new version of Nadi is ready to download.')],
@@ -4920,11 +4965,41 @@ function checkDayRollover(){
  TODAY=next;YEAR=+next.slice(0,4);
  if(!appLocked&&!activePicker&&!$('#modal')?.firstElementChild&&page!=='journal')render();
 }
+// Never persist the grace period. A new WebView always starts locked.
+let hiddenSince=null,minuteTimer;
+function backgroundNadi(now=Date.now()){
+ if(!appLocked&&state.journalMeta?.pin){
+  hiddenSince??=now;
+  document.body.classList.add('pin-away');
+ }
+}
+function resumeNadi(now=Date.now()){
+ if(hiddenSince!==null){
+  const elapsed=now-hiddenSince;
+  if(elapsed<0||elapsed>=180000)lockApp();
+  hiddenSince=null;
+  document.body.classList.remove('pin-away');
+ }
+}
+function scheduleMinute(){
+ clearTimeout(minuteTimer);
+ if(document.hidden&&v6Native())return;
+ minuteTimer=setTimeout(()=>{
+  scheduleMinute();
+  checkDayRollover();
+  reminderTickV5();
+ },60000-Date.now()%60000);
+}
 document.addEventListener('visibilitychange',()=>{
- if(document.hidden&&state.journalMeta?.pin)lockApp();
- else checkDayRollover();
+ if(document.hidden)backgroundNadi();
+ else{
+  resumeNadi();
+  checkDayRollover();
+  reminderTickV5();
+ }
+ scheduleMinute();
 });
-if(typeof setInterval==='function'){setInterval(()=>{checkDayRollover();reminderTickV5()},30000);setTimeout(reminderTickV5,1200)}
+if(typeof setInterval==='function'){scheduleMinute();setTimeout(reminderTickV5,1200)}
 
 if(window.NadiNativeBridge?.postMessage){try{window.NadiNativeBridge.postMessage(JSON.stringify({action:'ready'}))}catch{}}
 

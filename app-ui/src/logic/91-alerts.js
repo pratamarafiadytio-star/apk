@@ -10,10 +10,11 @@ function syncAlerts(force=false){
  if(v6Request('scheduleReminders',{schedule}))lastSchedule=key;
 }
 function setAlertStatus(status){
+ const changed=status.allowed!==alerts.allowed||status.exact!==alerts.exact;
  alerts=status;
  const panel=$('#androidReminders');
- if(panel)panel.innerHTML=androidAlertControls();
- syncAlerts(true);
+ if(panel&&changed)panel.innerHTML=androidAlertControls();
+ syncAlerts(changed);
 }
 function androidAlertControls(){
  const t=pickerText;
@@ -37,6 +38,7 @@ function browserPermissionControls(){
  return v5Btn(t('Izinkan notifikasi browser','Allow browser notifications'),'enableBrowserRemindersV5',[],'outline full');
 }
 function previewAlerts(kind='update'){
+ warmReminderAudio();
  const t=pickerText;
  const examples={
   update:[t('Pembaruan tersedia','Update available'),t('Versi baru Nadi siap diunduh.','A new version of Nadi is ready to download.')],

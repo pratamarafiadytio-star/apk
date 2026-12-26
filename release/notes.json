@@ -1,9 +1,10 @@
 {
   "version": "0.9.3",
   "notes": [
-    "Nadi menyembunyikan isi layar saat masuk ke Recent Apps.",
+    "Saat berpindah aplikasi, Nadi menyembunyikan isi layar dan mengunci kembali setelah 3 menit. Saat aplikasi dimulai ulang, PIN tetap diperlukan.",
+    "Nada pengingat lebih nyaring dan pratinjau suara lebih responsif.",
     "Atur pengingat Android dengan pilihan nada dan coba langsung dari menu lonceng.",
-    "Kontrol notifikasi pembaruan kini mengikuti tema aplikasi.",
+    "Memperbaiki kegagalan mengaktifkan notifikasi pembaruan di Android 14 dan versi lebih baru.",
     "Ketuk notifikasi unduhan untuk membuka PDF yang tersimpan di Download/Nadi.",
     "Perpindahan halaman lebih sederhana dan layar Selamat datang punya animasi baru."
   ]

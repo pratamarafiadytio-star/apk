@@ -105,9 +105,9 @@ function guideBack(){
 function endGuide(){
  if(guideMode!=='tour')return;
  $('#main').setAttribute?.('data-coach','');
- guideLayer('success','<div class="intro-success" role="status"><div class="brand nadi-logo"></div><h1>'+introText('Selamat datang','Welcome')+'</h1><div class="welcome-name">'+esc(state.prefs.name)+'</div><button type="button" class="guide-next" onclick="completeGuide()">'+introText('Buka Nadi','Open Nadi')+glyph('ChevronRight')+'</button></div>');
+ guideLayer('success','<div class="intro-success" role="status"><div class="welcome-mark" aria-hidden="true"><i></i><i></i><div class="brand nadi-logo"></div></div><h1>'+introText('Selamat datang','Welcome')+'</h1><div class="welcome-name">'+esc(state.prefs.name)+'</div><button type="button" class="guide-next" onclick="completeGuide()">'+introText('Buka Nadi','Open Nadi')+glyph('ChevronRight')+'</button></div>');
  go('home');
- clearTimeout(guideTimer);guideTimer=setTimeout(completeGuide,3200);
+ clearTimeout(guideTimer);guideTimer=setTimeout(completeGuide,3800);
 }
 function completeGuide(){
  if(guideMode!=='success')return;
@@ -115,7 +115,7 @@ function completeGuide(){
  delete state.prefs.guidePending;obReplay=false;
  for(const id of ['#deviceScreen','#nav']){const element=$(id);if(element)element.inert=false}
  const layer=$('#onboarding');layer.classList.remove('open');layer.setAttribute?.('aria-hidden','true');layer.innerHTML='';
- lockAppScroll(false);save();notifyFlutter();
+ lockAppScroll(false);save();notifyFlutter();if(pendingReminderTap)nadiReminderTap();
 }
 function previewFinish(){if(guideMode==='name')startGuide();else if(guideMode==='tour')endGuide()}
 function initGuide(){

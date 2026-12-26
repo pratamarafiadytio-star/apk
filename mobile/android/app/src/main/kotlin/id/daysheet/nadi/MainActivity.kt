@@ -16,6 +16,46 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private val alerts by lazy { NadiNotifications(this) }
+    private var privacy: android.view.View? = null
+    private var reminderTap = false
+
+    override fun onCreate(savedInstanceState: android.os.Bundle?) {
+        super.onCreate(savedInstanceState)
+        if (Build.VERSION.SDK_INT >= 33) setRecentsScreenshotEnabled(false)
+        reminderTap = intent.action == "id.daysheet.nadi.REMINDERS"
+    }
+
+    private fun showPrivacyCover() {
+        if (privacy == null) {
+            val cover = android.view.View(this).apply {
+                setBackgroundResource(R.drawable.recents_background)
+                isClickable = true
+                elevation = 100f
+            }
+            addContentView(cover, android.view.ViewGroup.LayoutParams(-1,-1))
+            privacy = cover
+        }
+        if (Build.VERSION.SDK_INT < 33) window.addFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
+    override fun onUserLeaveHint() {
+        showPrivacyCover()
+        super.onUserLeaveHint()
+    }
+
+    override fun onPause() {
+        showPrivacyCover()
+        super.onPause()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        privacy?.let { (it.parent as? android.view.ViewGroup)?.removeView(it) }
+        privacy = null
+        if (Build.VERSION.SDK_INT < 33) window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)
+    }
+
     private val unlock by lazy { BiometricUnlock(this) }
     override fun onStop() {
         unlock.cancel()
@@ -29,6 +69,10 @@ class MainActivity : FlutterActivity() {
     private var channel: MethodChannel? = null
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (intent.action == "id.daysheet.nadi.REMINDERS") {
+            reminderTap = true
+            channel?.invokeMethod("showReminders", null)
+        }
         if (intent.action == "id.daysheet.nadi.UPDATE") channel?.invokeMethod("showUpdate", null)
     }
     override fun onRequestPermissionsResult(requestCode: Int, permissions: Array<out String>, grantResults: IntArray) {
@@ -46,6 +90,39 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "id.daysheet.nadi/files")
             .also { channel = it }
             .setMethodCallHandler { call, result ->
+                when (call.method) {
+                    "reminderTap" -> {
+                        result.success(reminderTap)
+                        reminderTap = false
+                        return@setMethodCallHandler
+                    }
+                    "testAlert" -> {
+                        result.success(runCatching {
+                            alerts.test(call.argument<Boolean>("english")==true,call.argument<String>("sound")?:"chime")
+                        }.getOrDefault(false))
+                        return@setMethodCallHandler
+                    }
+                    "alertStatus" -> {
+                        result.success(mapOf("allowed" to notifications.areNotificationsEnabled(),
+                            "exact" to alerts.exact()))
+                        return@setMethodCallHandler
+                    }
+                    "scheduleReminders" -> {
+                        try {
+                            alerts.sync(call.arguments as String)
+                            result.success(true)
+                        } catch (e: Exception) { result.error("REMINDER",e.message,null) }
+                        return@setMethodCallHandler
+                    }
+                    "alertSettings" -> {
+                        val settings = if (call.arguments == "exact" && Build.VERSION.SDK_INT >= 31)
+                            Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM,Uri.parse("package:$packageName"))
+                        else Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE,packageName)
+                        try { startActivity(settings); result.success(null) }
+                        catch(e: Exception) { result.error("SETTINGS",e.message,null) }
+                        return@setMethodCallHandler
+                    }
+                }
                 if (call.method == "biometric") {
                     unlock.request(call.argument<String>("mode") ?: "", call.argument<String>("salt") ?: "",
                         call.argument<Boolean>("english") == true, result)
@@ -126,7 +203,14 @@ class MainActivity : FlutterActivity() {
                     contentResolver.update(uri, ContentValues().apply {
                         put(MediaStore.MediaColumns.IS_PENDING, 0)
                     }, null, null)
-                    result.success("Download/Nadi/$name")
+                    val saved = uri
+                    val actual = runCatching {
+                        contentResolver.query(saved, arrayOf(MediaStore.MediaColumns.DISPLAY_NAME),null,null,null)
+                            ?.use { if (it.moveToFirst()) it.getString(0) else null }
+                    }.getOrNull() ?: name
+                    val path = "Download/Nadi/$actual"
+                    if (mime == "application/pdf") runCatching { alerts.pdf(saved,path,call.argument<Boolean>("english")==true) }
+                    result.success(path)
                 } catch (e: Exception) {
                     uri?.let { contentResolver.delete(it, null, null) }
                     result.error("SAVE_FAILED", e.message, null)

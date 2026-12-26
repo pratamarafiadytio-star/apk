@@ -1,0 +1,9 @@
+﻿<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+ <item><shape><solid android:color="#FFF6F8"/></shape></item>
+ <item android:gravity="center" android:bottom="44dp" android:width="76dp" android:height="76dp" android:drawable="@drawable/nadi_mark"/>
+ <item android:gravity="center" android:top="154dp" android:width="82dp" android:height="32dp">
+  <vector android:width="82dp" android:height="32dp" android:viewportWidth="82" android:viewportHeight="32">
+   <path android:strokeColor="#61273D" android:strokeWidth="4.4" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M5,27 V6 L21,27 V6 M42,13 V27 M42,20 A7,7 0,1 1,28 20 A7,7 0,1 1,42 20 M64,5 V27 M64,20 A7,7 0,1 1,50 20 A7,7 0,1 1,64 20 M74,13 V27 M74,5 V5.5"/>
+  </vector>
+ </item>
+</layer-list>

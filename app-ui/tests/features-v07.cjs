@@ -10,6 +10,20 @@ function session(){
  return s=>vm.runInContext(s,ctx);
 }
 const q=session();
+const notifications=session();
+notifications("state.prefs.onboarded=true;guideMode='';state.prefs.language='en';window.events=[];window.NadiNativeBridge={postMessage:m=>window.events.push(JSON.parse(m))};nadiAttach();openReminders()");
+assert.doesNotMatch(notifications("$('#modal').innerHTML"),/browser/i);
+notifications("setAlertStatus({allowed:true,exact:false})");
+assert.match(notifications("androidAlertControls()"),/Send test notification.*Set up exact alarms/);
+notifications("v6Notifications();updateAlertChoice(true);testAndroidAlert()");
+assert.equal(notifications("window.events.some(e=>e.action==='notificationSettings'&&e.enabled)"),true);
+assert.equal(notifications("window.events.some(e=>e.action==='testAlert')"),true);
+notifications("state.reminders=[{id:'sample',title:'Private note',frequency:'daily',time:'10:15',sound:'drop'}];state.journalMeta.pin={};syncAlerts()");
+const schedule=()=>notifications("window.events.filter(e=>e.action==='scheduleReminders').at(-1).schedule");
+assert.equal(schedule().items[0].title,'');
+assert.equal(schedule().items[0].sound,'drop');
+notifications("state.reminders[0].active=false;syncAlerts()");
+assert.equal(schedule().items.length,0);
 const forms=session();
 forms("state.debts.push({...state.debts[0],id:'receipt',person:'Toko Salwa',type:'receivable'});payDebt('receipt')");
 const receipt=forms("$('#modal').innerHTML");

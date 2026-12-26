@@ -81,8 +81,8 @@ class _DockState extends State<NadiDock> {
                                         AnimatedPositioned(
                                             duration: Duration(
                                                 milliseconds:
-                                                    drag == null ? 220 : 75),
-                                            curve: Curves.easeOutCubic,
+                                                    drag == null ? 130 : 0),
+                                            curve: Curves.easeOut,
                                             left: active * width,
                                             width: width,
                                             top: 0,

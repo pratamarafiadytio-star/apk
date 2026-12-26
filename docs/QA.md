@@ -31,7 +31,11 @@ Tes otomatis (Node 24): npm test — 5 skrip model/render v0.2-v0.5 + 4 kasus AP
 - [ ] Force stop/restart; verify data; recovery snapshot diuji pada perangkat uji terpisah, bukan pengguna.
 - [ ] Coba update stable build lebih tinggi signed dengan key sama; lihat changelog, verify SHA, installer Android; tolak izin, coba lagi; data lama tetap ada.
 - [ ] Beta isolation, versi lama tidak didowngrade, APK rusak/hash salah tidak dipasang; server offline tidak crash.
-- [ ] FCM: izin aktif/nonaktif, foreground/background pada perangkat yang mendukung Play services; push diterima ketika ada rilis baru. Reminder aktivitas saat app ditutup **belum** merupakan native alarm.
+- [ ] Uji Aktifkan, Batal dan Nonaktifkan pada notifikasi pembaruan. Tolak izin, lalu buka pengaturan Android dan izinkan kembali.
+- [ ] Dari lonceng, kirim notifikasi uji. Uji setiap nada dan mode senyap. Coba pengingat sekali dan harian saat aplikasi terbuka, di latar belakang, dan setelah restart. Pastikan tidak ada duplikat dan jadwal yang dihapus tidak berbunyi.
+- [ ] Aktifkan PIN dan periksa bahwa judul pengingat disembunyikan. Ketuk notifikasi dan buka kunci untuk melihat pengingat.
+- [ ] Periksa privasi Recent Apps dari halaman transaksi dan jurnal, lalu kembali ke Nadi. Uji animasi sambutan dengan dan tanpa pengurangan gerakan.
+- [ ] Ekspor dua PDF bernama sama. Ketuk notifikasi masing-masing untuk membuka file yang sesuai. Saat izin ditolak, periksa lokasi file di pesan dalam aplikasi.
 - [ ] Website di desktop, Android, serta responsif; link unduh muncul hanya setelah release asli; admin token salah ditolak; changelog, download, riwayat, retry push.
 - [ ] Security: tidak ada keystore/token/backup asli dalam git; keystore release dicadangkan, API admin dilindungi; jurnal belum terenkripsi, informasikan ke pengguna.
 

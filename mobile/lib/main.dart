@@ -62,7 +62,10 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) checkWhenActive();
+    if (state == AppLifecycleState.resumed) {
+      checkWhenActive();
+      if (pageReady) unawaited(refreshAlerts());
+    }
   }
 
   static const files = MethodChannel('id.daysheet.nadi/files');
@@ -83,6 +86,7 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
     refresh =
         Timer.periodic(const Duration(minutes: 15), (_) => checkWhenActive());
     files.setMethodCallHandler((call) async {
+      if (call.method == 'showReminders' && pageReady) await openReminderTap();
       if (call.method == 'showUpdate' && screen != 'welcome')
         await checkUpdate(manual: true);
     });
@@ -200,6 +204,8 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
     await sendInfo();
     try {
       await web.runJavaScript('nadiAttach()');
+      await refreshAlerts();
+      await openReminderTap();
     } catch (_) {
       if (mounted)
         setState(() =>
@@ -214,6 +220,7 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
       'build': package?.buildNumber ?? '14',
       'channel': releaseChannel,
       'fcm': pushEnabled ? 'Aktif' : 'Nonaktif',
+      'updates': pushEnabled,
       'server': releases.origin?.host ?? 'Belum dikonfigurasi'
     };
     try {
@@ -274,8 +281,30 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
         case 'checkUpdate':
           await checkUpdate(manual: true);
           break;
+        case 'scheduleReminders':
+          await files.invokeMethod<bool>(
+              'scheduleReminders', jsonEncode(d['schedule']));
+          break;
+        case 'testAlert':
+          if (await requestAlerts()) {
+            final sent = await files.invokeMethod<bool>('testAlert', {
+              'english': english,
+              'sound': d['sound'],
+            });
+            if (sent != true) {
+              message(tr('Aktifkan kanal pengingat di Pengaturan Android.',
+                  'Enable the reminder channel in Android settings.'));
+            }
+          }
+          break;
+        case 'allowReminders':
+          await requestAlerts();
+          break;
+        case 'alertSettings':
+          await files.invokeMethod<void>('alertSettings', d['target']);
+          break;
         case 'notificationSettings':
-          await notificationSettings();
+          await notificationSettings(d['enabled'] == true);
           break;
       }
     } catch (_) {
@@ -291,12 +320,33 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
       var data = d['data'] as String;
       if (data.contains(',')) data = data.substring(data.indexOf(',') + 1);
       if (data.length > 64 * 1024 * 1024) throw const FormatException();
+      final pdf = d['mime'] == 'application/pdf' || d['mime'] == null;
+      if (pdf && prefs?.getBool('pdf_alert_asked') != true) {
+        await prefs?.setBool('pdf_alert_asked', true);
+        try {
+          await files.invokeMethod<bool>('allowUpdates');
+        } catch (_) {}
+      }
       final result = await files.invokeMethod<String>('saveFile', {
+        'english': english,
         'name': d['filename'],
         'mime': d['mime'] ?? 'application/pdf',
         'bytes': base64Decode(data),
       });
-      message(tr('Tersimpan: $result', 'Saved: $result'));
+      if (pdf && mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+            behavior: SnackBarBehavior.floating,
+            duration: const Duration(seconds: 6),
+            content: Row(children: [
+              const Icon(Icons.picture_as_pdf_rounded, color: Colors.white),
+              const SizedBox(width: 12),
+              Expanded(
+                  child:
+                      Text(tr('PDF tersimpan\n$result', 'PDF saved\n$result'))),
+            ])));
+      } else {
+        message(tr('Tersimpan: $result', 'Saved: $result'));
+      }
     } catch (_) {
       message(tr('Gagal menyimpan file. Coba ekspor ulang.',
           'Could not save the file. Try exporting again.'));
@@ -313,39 +363,53 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
     });
   }
 
-  Future<void> notificationSettings() async {
-    final enabled = await showDialog<bool>(
-        context: context,
-        builder: (ctx) => AlertDialog(
-              title: Text(tr('Notifikasi versi baru', 'Update notifications')),
-              content: Text(pushEnabled
-                  ? tr('Notifikasi pembaruan saat ini aktif.',
-                      'Update notifications are on.')
-                  : tr(
-                      'Periksa versi setiap 6 jam saat online dan beri tahu jika ada versi baru? Waktu pemeriksaan mengikuti pengaturan baterai Android.',
-                      'Check for updates every 6 hours when online and notify you of new versions? Timing depends on Android battery settings.')),
-              actions: [
-                TextButton(
-                    onPressed: () => Navigator.pop(ctx),
-                    child: Text(tr('Batal', 'Cancel'))),
-                FilledButton(
-                    onPressed: () => Navigator.pop(ctx, !pushEnabled),
-                    child: Text(pushEnabled
-                        ? tr('Nonaktifkan', 'Turn off')
-                        : tr('Aktifkan', 'Turn on'))),
-              ],
-            ));
-    if (enabled == null) return;
+  Future<void> openReminderTap() async {
+    if (await files.invokeMethod<bool>('reminderTap') == true && mounted) {
+      await web.runJavaScript('nadiReminderTap()');
+    }
+  }
+
+  Future<void> refreshAlerts() async {
+    if (!pageReady || !mounted) return;
     try {
-      if (enabled && await files.invokeMethod<bool>('allowUpdates') != true) {
-        message(tr('Izinkan notifikasi Nadi di pengaturan Android.',
-            'Allow Nadi notifications in Android settings.'));
-        return;
+      final status =
+          await files.invokeMapMethod<String, dynamic>('alertStatus');
+      if (mounted && status != null) {
+        await web.runJavaScript('setAlertStatus(${jsonEncode(status)})');
       }
+    } catch (_) {
+      message(tr('Tidak dapat membaca izin notifikasi.',
+          'Could not check notification permission.'));
+    }
+  }
+
+  Future<bool> requestAlerts() async {
+    final allowed = await files.invokeMethod<bool>('allowUpdates') == true;
+    await refreshAlerts();
+    if (!allowed && mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(tr('Notifikasi Nadi belum diizinkan.',
+              'Nadi notifications are disabled.')),
+          action: SnackBarAction(
+              label: tr('Pengaturan', 'Settings'),
+              onPressed: () {
+                files.invokeMethod<void>('alertSettings', 'notifications');
+              })));
+    }
+    return allowed;
+  }
+
+  Future<void> notificationSettings(bool enabled) async {
+    try {
+      if (enabled && !await requestAlerts()) return;
       await scheduleUpdates(enabled);
       pushEnabled = enabled;
       await prefs?.setBool('release_notifications_$releaseChannel', enabled);
       await sendInfo();
+      message(enabled
+          ? tr('Notifikasi pembaruan aktif.', 'Update notifications enabled.')
+          : tr('Notifikasi pembaruan nonaktif.',
+              'Update notifications disabled.'));
     } catch (_) {
       message(tr('Pengaturan notifikasi gagal. Coba lagi saat online.',
           'Could not update notifications. Try again when online.'));

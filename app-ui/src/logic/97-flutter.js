@@ -24,6 +24,7 @@ render=function(){
  if(appLocked){notifyFlutter();return}
  nadiRender();
  notifyFlutter();
+ if(pendingReminderTap)nadiReminderTap();
 };
 function nadiOpen(target){
  if(appLocked||guideMode||activePicker)return;

@@ -221,7 +221,7 @@ settings=function(){
 save=function(){
  v5Migrate();let raw=JSON.stringify(state),localSaved=false,markerError,savedAt=String(Date.now());
  try{localStorage.setItem(STORE+'.savedAt',savedAt);localStorage.setItem(STORE,raw);localSaved=true}catch{}
- let nativeSaved=v6MirrorState(raw);
+ let nativeSaved=v6MirrorState(raw);syncAlerts();
  if(!localSaved&&nativeSaved)try{localStorage.setItem(STORE+'.savedAt',savedAt)}catch(error){markerError=error}
  storageAvailable=localSaved||nativeSaved;updateStudio();
  if(!storageAvailable){toast('Penyimpanan penuh atau tidak tersedia. Ekspor cadangan.');return false}
@@ -286,24 +286,20 @@ function restoreTabs(route){
   else if(a.right>r.right)row.scrollLeft+=a.right-r.right+8;
  });
 }
-function v7RenderFrame(previous,animateFallback){
+function v7RenderFrame(previous){
  rememberTabs(previous);
  v7BaseRender();v7LastPage=page;
  let main=$('#main');if(main){
   main.setAttribute?.('data-page',page);
-  if(animateFallback&&previous&&previous!==page&&main.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-   main._arrival?.cancel();
-   main._arrival=main.animate([{opacity:.86,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:155,easing:'ease-out'});
-  }
  }
  v7NavCapsule($('#nav'));v7TranslateDom(document.body);
  // The full pass above already covered these pending DOM mutations.
  labelObserver?.takeRecords();restoreTabs(page);
 }
 render=function(){
- let previous=v7LastPage,changing=previous&&previous!==page;
+ let previous=v7LastPage;
  // Commit the destination before notifying Flutter. Async snapshots could show the previous tab.
- v7RenderFrame(previous,!!changing);
+ v7RenderFrame(previous);
 };
 v7NormalizePrefs();
 if(document.documentElement)document.documentElement.lang=state.prefs.language;

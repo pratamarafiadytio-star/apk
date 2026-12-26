@@ -1149,11 +1149,22 @@ body:not(.native-mode) #modal:not(:empty)~#homeIndicator{display:none}
 .intro-success .brand.nadi-logo{display:block;width:56px;height:56px;margin:0 auto 32px}
 .intro-success h1{font-size:clamp(31px,8.6vw,42px);color:var(--accent);letter-spacing:-1.6px;line-height:1.25}
 .welcome-name{font-size:24px;color:var(--ink);font-weight:600;margin:5px auto 36px;overflow-wrap:anywhere}
+#deviceShell #main,#deviceShell #main.page-morph{animation:none;transition:none}
+.welcome-mark{position:relative;isolation:isolate;width:72px;height:72px;margin:0 auto 46px}
+.welcome-mark .brand.nadi-logo{margin:0;width:100%;height:100%;border-radius:24px;box-shadow:0 10px 25px color-mix(in srgb,var(--accent) 21%,transparent)}
+.welcome-mark i{position:absolute;inset:0;z-index:-1;border:1px solid var(--accent);opacity:0;border-radius:50%}
 @media(prefers-reduced-motion:no-preference){
- .intro-success h1{animation:welcome-in .65s ease-out both}
- .welcome-name{animation:welcome-in .55s .25s ease-out both}
+ .intro-success{animation:none}
+ .welcome-mark .brand{animation:welcome-logo .68s cubic-bezier(.2,.75,.27,1) both}
+ .welcome-mark i{animation:welcome-ring 1.55s .34s ease-out both}
+ .welcome-mark i+i{animation-delay:.62s}
+ .intro-success h1{animation:welcome-in .65s .35s cubic-bezier(.2,.7,.3,1) both}
+ .welcome-name{animation:welcome-in .58s .58s ease-out both}
+ .intro-success .guide-next{animation:welcome-in .4s .88s ease-out both}
 }
-@keyframes welcome-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes welcome-logo{0%{opacity:0;transform:translateY(32px) scale(.66)}70%{opacity:1;transform:translateY(-3px) scale(1.04)}100%{transform:none}}
+@keyframes welcome-ring{0%{opacity:.32;transform:scale(.95)}100%{opacity:0;transform:scale(2.75)}}
+@keyframes welcome-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 body.native-mode .picker-shade{backdrop-filter:none}
 body.native-mode .modal-wrap{backdrop-filter:none}
 
@@ -2489,7 +2500,7 @@ function playReminderSound(sound='chime',preview=false){
   };
   if(sound==='pulse'){beep(490,0,.18);beep(490,.21,.18)}
   else if(sound==='drop')beep(420,0,.35,1560);
-  else{beep(880,0,1.1);beep(1762,0,.42)}
+  else{beep(880,0,.65);beep(1320,.085,.68)}
  }catch{if(preview)toast('Suara tidak tersedia di perangkat ini.')}
 }
 document.addEventListener('pointerdown',()=>{
@@ -2508,13 +2519,13 @@ function editReminderV5(i){
  let r=state.reminders.find(x=>x.id===i);form(r?'Edit pengingat':'Pengingat aktivitas baru',field('Nama pengingat','title',r?.title||'','text','required maxlength="100"')+sel('Modul','module',[['reading','Reading'],['journal','Journal'],['goals','Goals'],['ramadan','Ramadan'],['habit','Habit'],['planner','Agenda'],['finance','Keuangan']],r?.module||'reading')+sel('Frekuensi','frequency',[['daily','Setiap hari'],['once','Satu tanggal']],r?.frequency||'daily','onchange="reminderFrequency(this.value)"')+
  '<div id="reminderDate" '+(r?.frequency==='once'?'':'hidden')+'>'+field('Tanggal','date',r?.date||TODAY,'date',r?.frequency==='once'?'required':'disabled')+'</div>'+field('Jam','time',r?.time||'20:00','time','required')+
  sel('Suara notifikasi','sound',reminderSounds,r?.sound||'chime','onchange="playReminderSound(this.value,true)"')+
- '<button type="button" class="btn outline" onclick="playReminderSound(this.form.elements.sound.value,true)">Coba suara</button>'+sel('Status','active',[['yes','Aktif'],['no','Nonaktif']],r?.active===false?'no':'yes'),v=>{let title=cleanText(v.title);req(title&&/^\d{2}:\d{2}$/.test(v.time),'Isi nama dan jam.');let h=Number(v.time.slice(0,2)),m=Number(v.time.slice(3));req(h<24&&m<60,'Jam tidak valid.');if(v.frequency==='once')checkDate(v.date);let obj={title,sound:v.sound||'chime',module:v.module,frequency:v.frequency,date:v.frequency==='once'?v.date:'',time:v.time,active:v.active==='yes',lastSeen:r&&r.frequency===v.frequency&&r.time===v.time&&r.date===(v.frequency==='once'?v.date:'')?r.lastSeen||'':''};if(r)Object.assign(r,obj);else state.reminders.push({id:id(),...obj})},r?()=>state.reminders=state.reminders.filter(x=>x.id!==i):null)}
+ '<button type="button" class="btn outline" onclick="playReminderSound(this.form.elements.sound.value,true)">Coba suara</button>'+sel('Status','active',[['yes','Aktif'],['no','Nonaktif']],r?.active===false?'no':'yes'),v=>{let title=cleanText(v.title);req(title&&/^\d{2}:\d{2}$/.test(v.time),'Isi nama dan jam.');let h=Number(v.time.slice(0,2)),m=Number(v.time.slice(3));req(h<24&&m<60,'Jam tidak valid.');if(v.frequency==='once')checkDate(v.date);let obj={title,sound:v.sound||'chime',module:v.module,frequency:v.frequency,date:v.frequency==='once'?v.date:'',time:v.time,active:v.active==='yes',lastSeen:r&&r.frequency===v.frequency&&r.time===v.time&&r.date===(v.frequency==='once'?v.date:'')?r.lastSeen||'':''};if(r)Object.assign(r,obj);else state.reminders.push({id:id(),...obj});if(obj.active&&v6Native()&&!alerts.allowed)requestAndroidAlerts()},r?()=>state.reminders=state.reminders.filter(x=>x.id!==i):null)}
 function reminderDueV5(r,date=dateISO(),time=new Date().toTimeString().slice(0,5)){return r.active!==false&&(r.frequency==='daily'?r.time<=time&&r.lastSeen!==date:!r.lastSeen&&r.date&&(r.date<date||r.date===date&&r.time<=time))}
 function markReminderV5(i,open=false){let r=state.reminders.find(x=>x.id===i);if(!r)return;r.lastSeen=dateISO();save();if(open)go(r.module);else openReminders()}
-async function enableBrowserRemindersV5(){if(typeof Notification==='undefined'||typeof Notification.requestPermission!=='function'){toast('Notifikasi sistem tidak tersedia. Pengingat dalam aplikasi tetap aktif.');return}try{let p=await Notification.requestPermission();state.prefs.browserReminders=p==='granted';save();toast(p==='granted'?'Notifikasi aktif selama aplikasi terbuka.':'Izin notifikasi belum diberikan.');openReminders()}catch{toast('Notifikasi browser tidak tersedia.')}}
+async function enableBrowserRemindersV5(){if(typeof Notification==='undefined'||typeof Notification.requestPermission!=='function'){toast('Notifikasi sistem tidak tersedia. Pengingat dalam aplikasi tetap aktif.');return}const panel=$('#alertPreview');try{let p=await Notification.requestPermission();state.prefs.browserReminders=p==='granted';save();toast(p==='granted'?'Notifikasi aktif selama aplikasi terbuka.':'Izin notifikasi belum diberikan.');if(panel){if(panel.isConnected)previewAlerts(panel.dataset.kind)}else if($('#modal')?.querySelector?.('[onclick*="enableBrowserRemindersV5"]'))openReminders()}catch{toast('Notifikasi browser tidak tersedia.')}}
 let notifiedReminders=new Set();
-function reminderTickV5(){let date=dateISO(),time=new Date().toTimeString().slice(0,5);let due=state.reminders.filter(r=>reminderDueV5(r,date,time));let pending=due.filter(r=>!notifiedReminders.has(r.id+'-'+date));if(pending.length){const audible=pending.find(r=>r.sound!=='silent');if(audible)playReminderSound(audible.sound);for(let r of pending){notifiedReminders.add(r.id+'-'+date);if(state.prefs.browserReminders&&typeof Notification!=='undefined'&&Notification.permission==='granted'){try{new Notification('Nadi — '+v7TranslateText('Pengingat aktivitas'),{body:v7TranslateText('Buka Nadi untuk melihat pengingat.'),silent:true})}catch{}}}toast(pending.length+' pengingat aktivitas jatuh tempo. Buka ikon lonceng.')}let top=$('#topHeader');if(top?.setAttribute)top.setAttribute('data-reminder-count',String(due.length))}
-function openReminders(){let due=dueSoon(),custom=state.reminders||[],todo=state.tasks.filter(t=>!t.done&&t.date<=TODAY),q=V5Sum(Object.values(state.ramadan.years),r=>ramStatsV5(r).qadhaLeft),gs=state.goals.filter(g=>goalStateV5(g)==='Lewat tenggat');sheet('Pengingat','<div class="stack">'+v5Btn('+ Pengingat aktivitas','editReminderV5',[],'full')+'<div class="notice">Pengingat berjalan selama aplikasi terbuka. Notifikasi sistem opsional jika browser mengizinkan.</div>'+v5Btn('Izinkan notifikasi browser','enableBrowserRemindersV5',[],'outline full')+'</div>'+section('Pengingat terjadwal',v5List(custom.map(r=>'<div class="card"><div class="row between"><h3>'+esc(r.title)+'</h3>'+v5Pill(r.active===false?'Nonaktif':reminderDueV5(r)?'Jatuh tempo':r.lastSeen===dateISO()?'Sudah dibaca':'Terjadwal')+'</div><small>'+esc(r.time)+' · '+(r.frequency==='daily'?'Setiap hari':esc(r.date))+' · '+(reminderSounds.find(([id])=>id===r.sound)?.[1]||'Lonceng')+'</small><div class="v5-actions">'+v5Btn('Buka modul','markReminderV5',[r.id,true])+v5Link('Tandai dibaca','markReminderV5',r.id,false)+v5Link('Edit','editReminderV5',r.id)+'</div></div>'),'Belum ada pengingat aktivitas.'))+section('Jatuh tempo & aktivitas','<div class="stack">'+(due.length?due.map(x=>'<div class="card row">'+icon('Wallet')+'<div class="grow"><h3>'+esc(x.person)+'</h3><small>'+fmt(x.due)+' · '+money(x.remain)+'</small></div>'+v5Btn('Buka','go',['finance'])+'</div>').join(''):'')+(todo.length?'<div class="card row">'+icon('ListTodo')+'<div class="grow"><h3>'+todo.length+' tugas hari ini / terlambat</h3></div>'+v5Btn('Buka','go',['planner'])+'</div>':'')+(q?'<div class="card row">'+icon('MoonStar')+'<div class="grow"><h3>'+q+' qadha tersisa</h3></div>'+v5Btn('Buka','go',['ramadan'])+'</div>':'')+(gs.length?'<div class="card row">'+icon('Target')+'<div class="grow"><h3>'+gs.length+' target lewat tenggat</h3></div>'+v5Btn('Buka','go',['goals'])+'</div>':'')+(!due.length&&!todo.length&&!q&&!gs.length?'<div class="card">'+empty('Tidak ada aktivitas jatuh tempo.')+'</div>':'')+'</div>'))}
+function reminderTickV5(){let date=dateISO(),time=new Date().toTimeString().slice(0,5);let due=state.reminders.filter(r=>reminderDueV5(r,date,time));let pending=due.filter(r=>!notifiedReminders.has(r.id+'-'+date));if(pending.length&&(!v6Native()||!alerts.allowed)){const audible=pending.find(r=>r.sound!=='silent');if(audible)playReminderSound(audible.sound);for(let r of pending){notifiedReminders.add(r.id+'-'+date);if(state.prefs.browserReminders&&typeof Notification!=='undefined'&&Notification.permission==='granted'){try{new Notification('Nadi — '+v7TranslateText('Pengingat aktivitas'),{body:v7TranslateText('Buka Nadi untuk melihat pengingat.'),silent:true})}catch{}}}toast(pending.length+' pengingat aktivitas jatuh tempo. Buka ikon lonceng.')}let top=$('#topHeader');if(top?.setAttribute)top.setAttribute('data-reminder-count',String(due.length))}
+function openReminders(){let due=dueSoon(),custom=state.reminders||[],todo=state.tasks.filter(t=>!t.done&&t.date<=TODAY),q=V5Sum(Object.values(state.ramadan.years),r=>ramStatsV5(r).qadhaLeft),gs=state.goals.filter(g=>goalStateV5(g)==='Lewat tenggat');sheet('Pengingat','<div class="stack">'+v5Btn('+ Pengingat aktivitas','editReminderV5',[],'full')+reminderControls()+'</div>'+section('Pengingat terjadwal',v5List(custom.map(r=>'<div class="card"><div class="row between"><h3>'+esc(r.title)+'</h3>'+v5Pill(r.active===false?'Nonaktif':reminderDueV5(r)?'Jatuh tempo':r.lastSeen===dateISO()?'Sudah dibaca':'Terjadwal')+'</div><small>'+esc(r.time)+' · '+(r.frequency==='daily'?'Setiap hari':esc(r.date))+' · '+(reminderSounds.find(([id])=>id===r.sound)?.[1]||'Lonceng')+'</small><div class="v5-actions">'+v5Btn('Buka modul','markReminderV5',[r.id,true])+v5Link('Tandai dibaca','markReminderV5',r.id,false)+v5Link('Edit','editReminderV5',r.id)+'</div></div>'),'Belum ada pengingat aktivitas.'))+section('Jatuh tempo & aktivitas','<div class="stack">'+(due.length?due.map(x=>'<div class="card row">'+icon('Wallet')+'<div class="grow"><h3>'+esc(x.person)+'</h3><small>'+fmt(x.due)+' · '+money(x.remain)+'</small></div>'+v5Btn('Buka','go',['finance'])+'</div>').join(''):'')+(todo.length?'<div class="card row">'+icon('ListTodo')+'<div class="grow"><h3>'+todo.length+' tugas hari ini / terlambat</h3></div>'+v5Btn('Buka','go',['planner'])+'</div>':'')+(q?'<div class="card row">'+icon('MoonStar')+'<div class="grow"><h3>'+q+' qadha tersisa</h3></div>'+v5Btn('Buka','go',['ramadan'])+'</div>':'')+(gs.length?'<div class="card row">'+icon('Target')+'<div class="grow"><h3>'+gs.length+' target lewat tenggat</h3></div>'+v5Btn('Buka','go',['goals'])+'</div>':'')+(!due.length&&!todo.length&&!q&&!gs.length?'<div class="card">'+empty('Tidak ada aktivitas jatuh tempo.')+'</div>':'')+'</div>'))}
 function exportBackupV5(){let msg='Cadangan JSON berisi seluruh data lokal, termasuk isi jurnal dan informasi keuangan. File tidak terenkripsi. Lanjutkan ekspor?';if(state.journalMeta.pin){pinForm('Konfirmasi cadangan pribadi',[['pin','Masukkan PIN']],msg,async v=>{await verifyPin(v.pin);exportData()})}else if(confirm(msg))exportData()}
 async function importData(e){try{let f=e.target.files?.[0];if(!f)return;let v=JSON.parse(await f.text());req(v.prefs&&v.ramadan?.years&&v.journals&&['wallets','cats','tx','savings','debts','invests','tasks','habits','authors','books','goals'].every(k=>Array.isArray(v[k])),'Cadangan tidak sesuai format Nadi.');if(!confirm('Ganti seluruh data lokal dengan isi cadangan ini?'))return;let old=state;try{state=v;migrate();migrateV03();migrateV04();v5Migrate();journalUnlocked=false;let ok=save();render();toast(ok?'Cadangan dipulihkan':'Cadangan aktif sesi ini. Penyimpanan gagal.')}catch(err){state=old;throw err}}catch(err){toast(err.message||'Impor gagal')}finally{if(e.target)e.target.value=''}}
 function v5SettingsExtras(){return section('Pengingat & laporan','<div class="stack"><button class="card row" onclick="openReminders()">'+icon('Bell')+'<div class="grow" style="text-align:left"><h3>Pengingat aktivitas</h3><small>Jam dan frekuensi pilihanmu</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="reportsMenuV5()">'+icon('FileText')+'<div class="grow" style="text-align:left"><h3>Ekspor laporan modul</h3><small>PDF per modul</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="journalPinSettings()">'+icon('ShieldCheck')+'<div class="grow" style="text-align:left"><h3>PIN aplikasi</h3><small>'+(state.journalMeta.pin?'Kunci PIN aktif':'Buat PIN untuk membuka Nadi')+'</small></div>'+glyph('ChevronRight')+'</button></div>')}
@@ -2656,8 +2667,102 @@ function v6RestoreSnapshot(raw,savedAt=0,force=false){
 let nativeInfoV6={version:'0.9.3',build:14,channel:'stable',fcm:'Belum dikonfigurasi',server:'Belum dikonfigurasi'};
 function v6SetNativeInfo(info){if(info&&typeof info==='object'){nativeInfoV6={...nativeInfoV6,...info};if(page==='settings')render()}}
 function v6CheckUpdate(){if(!v6Request('checkUpdate'))sheet('Pembaruan aplikasi','<div class="card stack"><h3>Preview internal</h3><p class="muted">Preview ini bukan APK yang terinstal. Update Manager berjalan pada Flutter Android setelah endpoint Cloudflare dikonfigurasi.</p>'+v5Btn('Tutup','closeModal',[],'full')+'</div>')}
-function v6Notifications(){if(!v6Request('notificationSettings'))toast('Notifikasi sistem tersedia di aplikasi Android.')}
-function v6UpdatePanel(){return section('Pembaruan & aplikasi','<div class="stack"><button class="card row" onclick="v6CheckUpdate()">'+icon('Download')+'<div class="grow" style="text-align:left"><h3>Cek pembaruan</h3><small>Versi '+esc(nativeInfoV6.version)+' · '+esc(nativeInfoV6.channel)+'</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="v6Notifications()">'+icon('Bell')+'<div class="grow" style="text-align:left"><h3>Notifikasi pembaruan</h3><small>'+esc(v6Native()?nativeInfoV6.fcm:'Memerlukan aplikasi Android')+'</small></div>'+glyph('ChevronRight')+'</button><div class="card"><div class="statline"><span>Mode aplikasi</span><b>'+esc(v6Native()?'Offline-first · Android':'Pratinjau browser')+'</b></div><div class="statline"><span>Build</span><b>'+esc(nativeInfoV6.build)+'</b></div><div class="statline"><span>Server release</span><b>'+esc(v6Native()?nativeInfoV6.server:'Belum terhubung')+'</b></div></div></div>')}
+function v6Notifications(){if(v6Native())showUpdateAlerts();else previewAlerts()}
+function v6UpdatePanel(){return section('Pembaruan & aplikasi','<div class="stack"><button class="card row" onclick="v6CheckUpdate()">'+icon('Download')+'<div class="grow" style="text-align:left"><h3>Cek pembaruan</h3><small>Versi '+esc(nativeInfoV6.version)+' · '+esc(nativeInfoV6.channel)+'</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="v6Notifications()">'+icon('Bell')+'<div class="grow" style="text-align:left"><h3>Notifikasi pembaruan</h3><small>'+esc(v6Native()?nativeInfoV6.fcm:pickerText('Coba tampilan dan suara','Preview notifications and sounds'))+'</small></div>'+glyph('ChevronRight')+'</button><div class="card"><div class="statline"><span>Mode aplikasi</span><b>'+esc(v6Native()?'Offline-first · Android':'Pratinjau browser')+'</b></div><div class="statline"><span>Build</span><b>'+esc(nativeInfoV6.build)+'</b></div><div class="statline"><span>Server release</span><b>'+esc(v6Native()?nativeInfoV6.server:'Belum terhubung')+'</b></div></div></div>')}
+
+
+/* File: 91-alerts.js */
+﻿let alerts={allowed:false,exact:false},lastSchedule='',pendingReminderTap=false;
+function syncAlerts(force=false){
+ if(!v6Native()||!nadiAttached||!state.prefs.onboarded||guideMode)return;
+ const schedule={english:state.prefs.language==='en',private:!!state.journalMeta?.pin,
+  items:(state.reminders||[]).filter(r=>r.active!==false).map(r=>({
+   id:r.id,title:state.journalMeta?.pin?'':r.title,time:r.time,date:r.date||'',frequency:r.frequency,sound:r.sound,lastSeen:r.lastSeen||''
+  }))};
+ const key=JSON.stringify(schedule);
+ if(!force&&lastSchedule===key)return;
+ if(v6Request('scheduleReminders',{schedule}))lastSchedule=key;
+}
+function setAlertStatus(status){
+ alerts=status;
+ const panel=$('#androidReminders');
+ if(panel)panel.innerHTML=androidAlertControls();
+ syncAlerts(true);
+}
+function androidAlertControls(){
+ const t=pickerText;
+ return '<div class="notice">'+(alerts.allowed?t('Notifikasi aktif, termasuk saat Nadi ditutup.','Notifications are on, even when Nadi is closed.'):t('Izinkan notifikasi agar pengingat muncul di HP.','Allow notifications to receive reminders on your phone.'))+'</div>'+
+  (alerts.allowed?v5Btn(t('Kirim notifikasi uji','Send test notification'),'testAndroidAlert',[],'full'):v5Btn(t('Izinkan notifikasi','Allow notifications'),'requestAndroidAlerts',[],'full'))+
+  (alerts.allowed&&!alerts.exact?'<small>'+t('Android bisa menunda pengingat. Izinkan alarm tepat waktu untuk jadwal yang lebih akurat.','Android may delay reminders. Allow exact alarms for more accurate timing.')+'</small>'+v5Btn(t('Atur alarm tepat waktu','Set up exact alarms'),'openAlertSettings',['exact'],'outline full'):'')+
+  v5Btn(t('Pengaturan notifikasi Android','Android notification settings'),'openAlertSettings',['notifications'],'outline full');
+}
+function reminderControls(){
+ if(v6Native())return '<div id="androidReminders" class="stack">'+androidAlertControls()+'</div>';
+ return '<div class="notice">'+pickerText('Biarkan tab Nadi terbuka agar pengingat berjalan.','Keep the Nadi tab open for reminders.')+'</div>'+browserPermissionControls()+v5Btn(pickerText('Coba notifikasi','Try notifications'),'previewAlerts',['reminder'],'outline full');
+}
+function browserPermissionControls(){
+ const t=pickerText;
+ if(typeof Notification==='undefined'||!Notification.requestPermission)
+  return '<small>'+t('Browser ini hanya mendukung pratinjau dalam aplikasi.','Only in-app previews are available in this browser.')+'</small>';
+ if(Notification.permission==='denied')
+  return '<small>'+t('Notifikasi diblokir. Buka pengaturan situs di sebelah alamat browser, lalu izinkan notifikasi.','Notifications blocked. Allow notifications in site settings next to the address bar.')+'</small>';
+ if(Notification.permission==='granted'&&state.prefs.browserReminders)
+  return '<small>'+t('Notifikasi browser aktif.','Browser notifications enabled.')+'</small>';
+ return v5Btn(t('Izinkan notifikasi browser','Allow browser notifications'),'enableBrowserRemindersV5',[],'outline full');
+}
+function previewAlerts(kind='update'){
+ const t=pickerText;
+ const examples={
+  update:[t('Pembaruan tersedia','Update available'),t('Versi baru Nadi siap diunduh.','A new version of Nadi is ready to download.')],
+  reminder:[t('Pengingat aktivitas','Activity reminder'),t('Saatnya cek agenda hari ini.','Time to check today’s planner.')],
+  pdf:[t('PDF berhasil disimpan','PDF saved'),'Download/Nadi/'+t('Laporan','Report')+'.pdf']
+ };
+ const [title,body]=examples[kind];
+ sheet(t('Pratinjau notifikasi','Notification preview'),'<div class="stack" id="alertPreview" data-kind="'+kind+'"><div class="row">'+
+  Object.keys(examples).map(k=>v5Btn({update:t('Pembaruan','Update'),reminder:t('Pengingat','Reminder'),pdf:'PDF'}[k],'previewAlerts',[k],k===kind?'small':'small secondary')).join('')+
+  '</div><div class="card row">'+icon(kind==='pdf'?'Download':'Bell')+'<div class="grow"><small>Nadi · '+t('Contoh','Sample')+'</small><h3>'+title+'</h3><div>'+body+'</div></div></div>'+
+  '<small>'+t('Ketuk nada untuk mencoba notifikasi. Contoh ini tidak mengunduh file atau memasang pembaruan.','Tap a sound to test a notification. This sample won’t download files or install updates.')+'</small>'+
+  '<div class="row">'+['chime','pulse','drop'].map((sound,i)=>v5Btn([t('Lonceng','Chime'),t('Denyut','Pulse'),t('Tetes air','Water drop')][i],'testBrowserAlert',[title,body,sound],'small secondary')).join('')+'</div>'+
+  '<div role="status" id="alertResult"></div>'+browserPermissionControls()+'</div>');
+}
+function testBrowserAlert(title,body,sound){
+ const t=pickerText;
+ playReminderSound(sound,true);
+ let sent=false;
+ if(state.prefs.browserReminders&&typeof Notification!=='undefined'&&Notification.permission==='granted'){
+  try{
+   new Notification('Nadi · '+t('Uji','Test')+' — '+title,{body,silent:true,tag:'nadi-preview'});
+   sent=true;
+  }catch{}
+ }
+ const result=$('#alertResult');
+ result.className='notice';
+ result.textContent=sent?t('Notifikasi uji dikirim ke browser.','Test notification sent to browser.'):t('Pratinjau dalam aplikasi saja.','In-app preview only.');
+}
+function testAndroidAlert(){
+ const sound=state.reminders.find(r=>r.active!==false&&r.sound&&r.sound!=='silent')?.sound||'chime';
+ v6Request('testAlert',{sound});
+}
+function openAlertSettings(target){v6Request('alertSettings',{target})}
+function requestAndroidAlerts(){v6Request('allowReminders')}
+function updateAlertChoice(enabled){
+ closeModal();
+ v6Request('notificationSettings',{enabled});
+}
+function showUpdateAlerts(){
+ const on=!!nativeInfoV6.updates,t=pickerText;
+ sheet(t('Notifikasi pembaruan','Update notifications'),'<div class="stack"><div class="notice">'+
+  (on?t('Pemeriksaan versi otomatis aktif.','Automatic update checks are on.'):t('Periksa versi baru setiap 6 jam saat online. Android dapat menyesuaikan waktunya untuk menghemat baterai.','Check every 6 hours when online. Android may adjust timing to save battery.'))+'</div>'+
+  v5Btn(on?t('Nonaktifkan','Turn off'):t('Aktifkan','Turn on'),'updateAlertChoice',[!on],'full')+
+  v5Btn(t('Pengaturan notifikasi Android','Android notification settings'),'openAlertSettings',['notifications'],'outline full')+
+  v5Btn(t('Batal','Cancel'),'closeModal',[],'secondary full')+'</div>');
+}
+function nadiReminderTap(){
+ pendingReminderTap=true;
+ if(appLocked||guideMode||activePicker||$('#entry')?.isConnected)return;
+ pendingReminderTap=false;
+ openReminders();
+}
 
 
 /* File: 95-requested-features.js */
@@ -2884,7 +2989,7 @@ settings=function(){
 save=function(){
  v5Migrate();let raw=JSON.stringify(state),localSaved=false,markerError,savedAt=String(Date.now());
  try{localStorage.setItem(STORE+'.savedAt',savedAt);localStorage.setItem(STORE,raw);localSaved=true}catch{}
- let nativeSaved=v6MirrorState(raw);
+ let nativeSaved=v6MirrorState(raw);syncAlerts();
  if(!localSaved&&nativeSaved)try{localStorage.setItem(STORE+'.savedAt',savedAt)}catch(error){markerError=error}
  storageAvailable=localSaved||nativeSaved;updateStudio();
  if(!storageAvailable){toast('Penyimpanan penuh atau tidak tersedia. Ekspor cadangan.');return false}
@@ -2949,24 +3054,20 @@ function restoreTabs(route){
   else if(a.right>r.right)row.scrollLeft+=a.right-r.right+8;
  });
 }
-function v7RenderFrame(previous,animateFallback){
+function v7RenderFrame(previous){
  rememberTabs(previous);
  v7BaseRender();v7LastPage=page;
  let main=$('#main');if(main){
   main.setAttribute?.('data-page',page);
-  if(animateFallback&&previous&&previous!==page&&main.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
-   main._arrival?.cancel();
-   main._arrival=main.animate([{opacity:.86,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:155,easing:'ease-out'});
-  }
  }
  v7NavCapsule($('#nav'));v7TranslateDom(document.body);
  // The full pass above already covered these pending DOM mutations.
  labelObserver?.takeRecords();restoreTabs(page);
 }
 render=function(){
- let previous=v7LastPage,changing=previous&&previous!==page;
+ let previous=v7LastPage;
  // Commit the destination before notifying Flutter. Async snapshots could show the previous tab.
- v7RenderFrame(previous,!!changing);
+ v7RenderFrame(previous);
 };
 v7NormalizePrefs();
 if(document.documentElement)document.documentElement.lang=state.prefs.language;
@@ -4657,6 +4758,7 @@ render=function(){
  if(appLocked){notifyFlutter();return}
  nadiRender();
  notifyFlutter();
+ if(pendingReminderTap)nadiReminderTap();
 };
 function nadiOpen(target){
  if(appLocked||guideMode||activePicker)return;
@@ -4785,9 +4887,9 @@ function guideBack(){
 function endGuide(){
  if(guideMode!=='tour')return;
  $('#main').setAttribute?.('data-coach','');
- guideLayer('success','<div class="intro-success" role="status"><div class="brand nadi-logo"></div><h1>'+introText('Selamat datang','Welcome')+'</h1><div class="welcome-name">'+esc(state.prefs.name)+'</div><button type="button" class="guide-next" onclick="completeGuide()">'+introText('Buka Nadi','Open Nadi')+glyph('ChevronRight')+'</button></div>');
+ guideLayer('success','<div class="intro-success" role="status"><div class="welcome-mark" aria-hidden="true"><i></i><i></i><div class="brand nadi-logo"></div></div><h1>'+introText('Selamat datang','Welcome')+'</h1><div class="welcome-name">'+esc(state.prefs.name)+'</div><button type="button" class="guide-next" onclick="completeGuide()">'+introText('Buka Nadi','Open Nadi')+glyph('ChevronRight')+'</button></div>');
  go('home');
- clearTimeout(guideTimer);guideTimer=setTimeout(completeGuide,3200);
+ clearTimeout(guideTimer);guideTimer=setTimeout(completeGuide,3800);
 }
 function completeGuide(){
  if(guideMode!=='success')return;
@@ -4795,7 +4897,7 @@ function completeGuide(){
  delete state.prefs.guidePending;obReplay=false;
  for(const id of ['#deviceScreen','#nav']){const element=$(id);if(element)element.inert=false}
  const layer=$('#onboarding');layer.classList.remove('open');layer.setAttribute?.('aria-hidden','true');layer.innerHTML='';
- lockAppScroll(false);save();notifyFlutter();
+ lockAppScroll(false);save();notifyFlutter();if(pendingReminderTap)nadiReminderTap();
 }
 function previewFinish(){if(guideMode==='name')startGuide();else if(guideMode==='tour')endGuide()}
 function initGuide(){

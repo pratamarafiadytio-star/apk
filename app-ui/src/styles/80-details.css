@@ -1,0 +1,68 @@
+/* Schedule and daily habits */
+#main[data-page="planner"] .tab{flex:1;padding-inline:8px}
+.calendar-scroller{scroll-margin-top:78px}
+.calendar-inner .time-gutter{position:sticky;left:0;z-index:4}
+.calendar-inner .cal-sticky:first-child{left:0;z-index:6}
+.allocation-ring{width:min(68%,210px);aspect-ratio:1;border-radius:50%;margin:8px auto 12px;display:grid;place-items:center}
+.allocation-ring div{width:74%;aspect-ratio:1;background:var(--surface);border-radius:50%;display:grid;align-content:center;text-align:center}
+.allocation-ring b{font-size:1.6em}
+.allocation-item i{width:12px;height:12px;flex:none;border-radius:4px}
+.allocation-item b{min-width:5em;text-align:right}
+.allocation-item span{overflow-wrap:anywhere}
+.habit-calendar{margin-bottom:16px}
+.habit-calendar .v5-date{position:relative;min-height:36px;gap:0;padding-bottom:8px}
+.habit-calendar .v5-date span{position:absolute;bottom:1px;font-size:10px;line-height:10px;height:10px;color:var(--accent)}
+.habit-calendar .v5-date.selected{background:var(--accent);color:var(--navtext,#fff)}
+.habit-calendar .v5-date.selected span{color:inherit}
+.habit-line.card{padding:14px}
+.habit-line .square.cat{width:42px;height:42px;border-radius:14px}
+.habit-line .grow{min-width:0;overflow-wrap:anywhere}
+.habit-line .habit-progress{margin-top:10px}
+.habit-line .habit-progress button{width:34px;height:34px;flex:none;touch-action:manipulation}
+.habit-line .habit-progress .caption{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.habit-line .habit-progress .bar{min-width:30px}
+.habit-stats{margin-top:13px}
+.habit-stats small{text-align:right}
+.habit-stats .pill{display:inline-flex;align-items:center;gap:4px}
+.habit-stats .ic{--icon-size:13px}
+.habit-line button:disabled{opacity:.45}
+#entry [hidden],#appLock[hidden]{display:none!important}
+
+/* Profile and library selectors */
+.avatar-choice,.genre-choice{border:0;min-width:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
+.avatar-choice{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.avatar-choice legend,.genre-choice legend{margin-bottom:10px;font-weight:600;font-size:13px}
+.avatar-choice label,.genre-choice label{position:relative;cursor:pointer}
+.avatar-choice input,.genre-choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.avatar-choice span,.genre-choice span{display:grid;place-items:center;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:16px}
+.avatar-choice span{aspect-ratio:1;font-size:24px}
+.genre-choice span{padding:7px 12px;font-size:12px}
+.avatar-choice input:checked+span,.genre-choice input:checked+span{color:var(--accent);background:var(--soft);border-color:var(--accent);font-weight:700}
+.avatar-choice input:focus-visible+span,.genre-choice input:focus-visible+span{outline:2px solid var(--ink)}
+.book-genres{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.book-genres span{border-radius:8px;padding:3px 7px;background:var(--bg);font-size:11px;overflow-wrap:anywhere}
+.favorite-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
+.favorite-shelf button{display:flex;align-items:center;flex-direction:column;gap:5px;min-width:0}
+.favorite-shelf .v5-cover{width:min(100%,78px);margin-bottom:3px}
+.favorite-shelf button>b{width:100%;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.favorite-shelf small{font-weight:700;color:var(--accent)}
+
+/* PIN verification */
+.app-locked #deviceScreen,.app-locked #nav,.app-locked #modal,.app-locked #onboarding,.app-locked #toast,.app-locked #report{display:none!important}
+.app-locked #studioControls button[onclick="openAppearance()"]{visibility:hidden}
+#appLock{position:fixed;inset:0;background:var(--surface);z-index:400;display:flex;overflow:auto;padding:40px 22px 28px}
+#unlockApp{margin:auto;width:min(100%,320px);text-align:center}
+#unlockApp>b{color:var(--accent);font-size:18px;display:block;margin-bottom:24px}
+#unlockApp .error{min-height:24px;margin:6px auto}
+#unlockApp:focus,#entry:focus{outline:none}
+.pin-pad{text-align:center;margin:0 auto;width:min(100%,300px)}
+.pin-pad>.square{margin:0 auto 12px;width:54px;height:54px;border-radius:20px}
+.pin-pad h2{font-size:19px}
+.pin-dots{display:flex;justify-content:center;gap:12px;margin:19px 0 10px}
+.pin-dots i{width:13px;height:13px;border-radius:50%;border:1.5px solid var(--accent)}
+.pin-dots .filled{background:var(--accent)}
+.pin-keys{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px auto 0}
+.pin-keys button{height:clamp(44px,7.6dvh,62px);font-size:22px;font-weight:600;color:var(--ink);background:var(--bg);border-radius:20px;touch-action:manipulation}
+.pin-keys button:active{background:var(--soft);color:var(--accent);transform:scale(.96)}
+.pin-keys button:last-child{background:transparent;color:var(--accent)}
+.btn:disabled{opacity:.48;cursor:default}

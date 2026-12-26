@@ -1,9 +1,9 @@
 # Nadi — Personal Life Planner
-**v0.8.1 / build 9 / Android 10+ / Daysheet**
+**v0.9.1 / build 12 / Android 10+ / Daysheet**
 
-Nadi menyatukan keuangan, tugas, kebiasaan, membaca, jurnal, target tahunan, dan Ramadhan. Satu source repository untuk aplikasi Android, preview desain, website unduhan, API rilis, serta otomasi GitHub → Cloudflare.
+Nadi menyatukan keuangan, tugas, kebiasaan, membaca, jurnal, target tahunan, dan Ramadhan. Proyek ini berisi aplikasi Android dan pratinjau desain. Situs unduhan dan API rilis di web_pa menggunakan Cloudflare Pages, R2 dan D1.
 
-> Aplikasi Flutter menggunakan layar pembuka, tur, profil, dan Beranda Flutter. Modul lainnya berjalan offline di WebView lokal. Ikuti [panduan rilis](release/README.md) untuk membuat kandidat APK. [Unduh Nadi](https://nadi.daysheet.id) atau [buka panel rilis](https://sijagoexcel.daysheet.id/admin#nadi).
+> Flutter menangani layar pembuka dan navigasi bawah. Pengenalan, tur, Beranda, dan seluruh modul berjalan dalam satu WebView lokal yang tetap aktif. Ikuti [panduan rilis](release/README.md) untuk membuat kandidat APK. [Unduh Nadi](https://nadi.daysheet.id) atau [buka panel rilis](https://sijagoexcel.daysheet.id/admin#nadi).
 
 ## 1. Buka dan coba desain (tanpa Flutter)
 
@@ -63,7 +63,7 @@ Nadi_Project/
 │   └── logic/                   # logika per modul, migrasi/bridge/boot
 ├── preview/index.html            # output hasil build, mockup HP
 ├── mobile/
-│   ├── lib/main.dart             # Flutter host, izin, export, update, FCM
+│   ├── lib/main.dart             # Flutter host, izin, export, update, navigasi
 │   ├── lib/services/             # release + recovery SQLite
 │   ├── assets/index.html         # output build lokal (jangan edit langsung)
 │   ├── platform_templates/       # Android native bridge, icon, FileProvider
@@ -75,7 +75,7 @@ Nadi_Project/
 │   ├── migrations/              # D1 release metadata
 │   ├── tests/
 │   └── wrangler.jsonc            # bindings D1/R2/ASSETS
-├── .github/workflows/            # checks, deploy website, release APK
+├── .github/workflows/            # pemeriksaan kode
 ├── .vscode/                      # launch + tasks
 ├── release/notes.json            # catatan versi release
 ├── scripts/                      # build UI, setup, preview, release, test
@@ -86,13 +86,13 @@ Nadi_Project/
 
 Lihat [UI & modul](docs/UI-MODULES.md), [arsitektur dan batas](docs/ARCHITECTURE.md), [cek manual](docs/QA.md).
 
-## 4. GitHub dan Cloudflare
+## 4. Rilis lewat Cloudflare Daysheet
 
-Lihat [panduan rilis](release/README.md). Sumber aktif ada di pratamarafiadytio-star/apk. Alur lama di docs/CLOUDFLARE.md dan folder cloudflare hanya untuk referensi.
+Lihat [panduan rilis](release/README.md). Worker dan web aktif ada di ../web_pa. Folder cloudflare dan docs/CLOUDFLARE.md hanya referensi lama.
 
 ## 5. Privasi dan data
 
-Aplikasi menyimpan fungsi/data pengguna di perangkat (WebView localStorage + snapshot recovery SQLite terbatas). Cloudflare D1/R2 hanya untuk rilis publik, bukan transaksi, journal, atau akun pengguna. Backup/restore JSON dan PDF ada pada menu terkait. Data dapat hilang saat uninstall, clear data perangkat, atau penyimpanan rusak: buat backup. PIN journal merupakan pengunci tampilan, bukan enkripsi database. Reminder lama berjalan saat app aktif, bukan alarm/background scheduling native. Push khusus versi baru opsional; Firebase mendapatkan data teknis push, bukan catatan pribadi. Belum ada sinkronisasi cloud/akun multi-device.
+Aplikasi menyimpan fungsi/data pengguna di perangkat (WebView localStorage + snapshot recovery SQLite terbatas). Cloudflare D1/R2 hanya untuk rilis publik, bukan transaksi, journal, atau akun pengguna. Backup/restore JSON dan PDF ada pada menu terkait. Data dapat hilang saat uninstall, clear data perangkat, atau penyimpanan rusak: buat backup. PIN di Pengaturan mengunci tampilan saat aplikasi dibuka atau kembali dari latar belakang. Jika sebelumnya sudah ada PIN jurnal, gunakan PIN yang sama. Data lokal dan cadangan tetap tidak terenkripsi. Ekspor PDF jurnal ada di Jurnal → Arsip. Pengingat aktivitas dan suara pilihan berjalan selama aplikasi aktif, sesuai izin audio perangkat. Notifikasi pembaruan opsional menggunakan Android JobScheduler. Belum ada sinkronisasi cloud/akun multi-device.
 
 ## 6. Tes dan lisensi
 

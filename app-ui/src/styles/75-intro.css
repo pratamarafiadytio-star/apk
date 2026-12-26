@@ -1,0 +1,65 @@
+.onboarding.open[data-stage]{display:flex;flex-direction:column;overflow-y:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);text-align:center;z-index:300;scrollbar-width:none}
+.intro-shell{display:flex;flex-direction:column;width:min(100%,490px);margin:auto;flex:1 0 auto;padding:clamp(18px,4vh,44px) 25px max(30px,env(safe-area-inset-bottom));box-sizing:border-box}
+.intro-header,.guide-meta,.guide-actions,.guide-card h2{display:flex;align-items:center;gap:11px}
+.intro-header{height:44px;font-size:23px;letter-spacing:-1px}
+.intro-header .brand.nadi-logo{display:block;width:37px;height:37px}
+.intro-header button{margin-left:auto}
+.intro-body{display:flex;align-items:center;flex-direction:column;flex:1;justify-content:center;gap:13px;padding:14px 0 23px;animation:guide-rise .35s ease-out}
+.intro-body h1,.intro-success h1{font-size:clamp(25px,7.3vw,33px);font-weight:800;letter-spacing:-1.15px;line-height:1.17;max-width:345px;text-wrap:balance;overflow-wrap:anywhere;margin:8px auto 0}
+.intro-body p,.guide-card p{font-size:15px;line-height:1.55;max-width:345px;text-wrap:pretty;color:var(--muted);margin:0}
+.intro-languages,.intro-dots{display:flex;justify-content:center;gap:7px}
+.intro-languages{background:var(--bg);border:1px solid var(--line);margin:6px 0 0;padding:4px;border-radius:22px}
+.intro-languages button{padding:0 14px;height:42px;font-size:13px;font-weight:650;border-radius:18px;color:var(--muted)}
+.intro-languages button[aria-pressed=true]{background:var(--soft);color:var(--ink)}
+.intro-dots{padding-bottom:21px}
+.intro-dots i{width:7px;height:7px;background:var(--line);border-radius:8px}
+.intro-dots .on{width:26px;background:var(--accent)}
+.guide-next,.guide-back{display:flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:var(--navtext);height:54px;border-radius:18px;font-weight:750;font-size:16px;width:100%}
+.guide-back{background:var(--bg);color:var(--accent);width:48px;height:48px;border-radius:50%;flex-shrink:0}
+.guide-next:disabled{opacity:.45}
+.guide-next:active,.guide-back:active{transform:scale(.98)}
+.intro-art{--pop:#ad3964;--mist:#ffdfeb;position:relative;display:grid;place-items:center;height:clamp(180px,33vh,306px);width:min(100%,320px);margin:0 0 18px;color:#372535;isolation:isolate}
+.intro-art.art-1{--mist:#d7f6ec;--pop:#23705b}
+.intro-art.art-2{--mist:#e8dffb;--pop:#775299}
+.intro-art:before,.intro-orbit{content:"";position:absolute;inset:8% 10%;border-radius:58% 42% 46% 54% / 61% 55% 45% 39%;transform:rotate(-14deg);background:var(--mist);z-index:-2}
+.intro-orbit{border:1.5px dashed var(--pop);opacity:.33;transform:rotate(19deg);inset:13% 2%;background:transparent}
+.day-card{display:grid;gap:14px;background:#fff;border-radius:24px;transform:rotate(-5deg);padding:21px 22px;text-align:left;width:68%;box-shadow:0 20px 36px #5125331a,0 2px 8px #5012280d;font-size:13px}
+.day-card strong{font-size:17px;color:var(--pop)}
+.day-card span{display:flex;gap:8px;align-items:center}
+.day-card .ic{color:var(--pop)}
+.day-card b{font-size:clamp(17px,5vw,22px)}
+.float-badge,.float-chip,.intro-avatar,.success-burst{display:grid;place-items:center;border-radius:27px;width:69px;height:69px;background:var(--pop);color:#fff;box-shadow:0 9px 22px #34172a26}
+.float-badge,.float-chip{position:absolute;right:7%;top:10%;transform:rotate(10deg)}
+.float-badge .ic,.intro-avatar .ic,.success-burst .ic{font-size:32px;width:32px;height:32px}
+.float-chip{width:54px;height:49px;background:#fff;color:var(--pop);top:auto;right:auto;left:5%;bottom:11%;transform:rotate(-11deg);font-weight:800;font-size:14px;border-radius:19px}
+.shine{position:absolute;left:14%;top:10%;font-size:30px;color:var(--pop)}
+.intro-meter,.ink-lines,.intro-meter i{height:9px;border-radius:8px;background:var(--mist)}
+.intro-meter i{display:block;background:var(--pop);width:60%}
+.ink-lines{height:5px;box-shadow:0 10px var(--mist);margin:0 0 13px}
+.intro-field{display:grid;gap:8px;width:100%;text-align:left;font-size:14px;font-weight:650;margin-top:15px}
+.intro-field input{border-radius:17px;padding:16px;border:1.5px solid var(--line);width:100%;font-size:17px;color:var(--ink);background:var(--bg)}
+.intro-field input:focus{outline:2px solid var(--accent)}
+.intro-avatar,.success-burst{background:var(--accent);color:var(--navtext);margin-bottom:12px}
+#deviceShell .onboarding.open[data-stage=tour]{background:linear-gradient(180deg,#22152705 12%,#2215271f 40%,#22152791 85%);padding:14px 14px max(28px,env(safe-area-inset-bottom));justify-content:flex-end}
+.guide-card{width:min(100%,465px);max-height:100%;overflow:auto;background:var(--surface);box-shadow:0 14px 48px #29132325;border-radius:28px;text-align:left;padding:18px 21px 21px;margin:0 auto;animation:guide-rise .26s ease}
+.guide-meta{justify-content:space-between;color:var(--accent);font-size:12px;letter-spacing:1.4px}
+.guide-meta button{min-height:36px;color:var(--muted);font-size:13px}
+.guide-card h2{margin:6px 0 9px;font-size:23px}
+.guide-card p{max-width:100%;font-size:14px}
+.guide-card h2 .ic,.guide-demo .ic{color:var(--accent)}
+.guide-demo{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:15px}
+.guide-demo button{padding:7px 1px;border-radius:12px;color:inherit;background:transparent;border:none;display:grid;justify-items:center;gap:6px;font-size:11px;overflow-wrap:anywhere;min-width:0}
+.guide-actions{margin-top:18px}
+.guide-actions .guide-next{height:48px}
+#main[data-coach="0"] .home-progress,#main[data-coach="1"] .daygrid,#main[data-coach="3"] .hero,#main[data-coach="4"] .grid2.section,#main[data-coach="5"] .card.row{outline:2px solid var(--accent);outline-offset:3px;border-radius:20px}
+.intro-success{margin:auto;padding:22px;animation:guide-rise .38s ease}
+.success-burst{margin:0 auto 47px;border-radius:50%;width:88px;height:88px;animation:guide-burst .8s ease-out both}
+@keyframes guide-burst{0%{transform:scale(.45)}60%{transform:scale(1.1)}100%{transform:scale(1);box-shadow:0 0 0 16px color-mix(in srgb,var(--soft) 54%,transparent),0 0 0 33px color-mix(in srgb,var(--soft) 25%,transparent)}}
+@keyframes guide-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+@media(max-height:640px){.intro-shell{padding:10px 18px 23px}.intro-body{gap:7px;padding:7px 0 12px}.intro-art{height:157px;width:min(255px,100%);margin-bottom:4px}.day-card{padding:14px;gap:9px}.float-badge{width:53px;height:53px;border-radius:19px;right:5%}.intro-body p{font-size:13px}.intro-dots{padding-bottom:10px}.intro-body h1{font-size:24px}.intro-shell .guide-next{height:46px}.intro-languages button{font-size:12px;padding:0 10px}}
+@media(prefers-reduced-motion:reduce){.intro-body,.guide-card,.intro-success,.success-burst{animation:none}}
+
+.onboarding.open[data-stage=intro],.onboarding.open[data-stage=name]{--accent:#b43c68;--navtext:#fff}
+.guide-demo button[aria-pressed=true]{background:var(--bg);box-shadow:inset 0 0 0 1.5px var(--accent)}
+#guideExample{font-size:13px;line-height:1.5;margin:10px auto 0;text-align:center}
+body.native-mode #homeIndicator{display:none!important}

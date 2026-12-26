@@ -1,8 +1,9 @@
 {
-  "version": "0.8.1",
+  "version": "0.9.1",
   "notes": [
-    "Pembaruan aplikasi sekarang menggunakan nadi.daysheet.id.",
-    "Pengguna 0.8.0 perlu memasang APK ini sekali secara manual tanpa menghapus aplikasi lama.",
-    "Buka Nadi setelah pemasangan agar pemeriksaan versi berikutnya memakai server Daysheet."
+    "Perpindahan Beranda, Agenda, dan Keuangan menggunakan satu tampilan yang tetap aktif.",
+    "Tiga layar pengenalan, pengisian nama, tur aplikasi, dan sambutan baru.",
+    "Bahasa Indonesia dan Inggris tersedia di formulir, pengingat, templat jurnal, dan laporan PDF.",
+    "Coba pintasan tambah cepat selama tur tanpa menyimpan data contoh."
   ]
 }

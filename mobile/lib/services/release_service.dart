@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'dart:ffi' show Abi;
 import 'package:crypto/crypto.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
@@ -8,7 +9,6 @@ const releaseOrigin = String.fromEnvironment('NADI_RELEASE_ORIGIN',
     defaultValue: 'https://nadi.daysheet.id');
 const releaseChannel =
     String.fromEnvironment('NADI_CHANNEL', defaultValue: 'stable');
-const enableFcm = bool.fromEnvironment('NADI_ENABLE_FCM');
 
 class ReleaseInfo {
   ReleaseInfo(
@@ -43,7 +43,8 @@ class ReleaseInfo {
         download.scheme != 'https' ||
         download.origin != origin.origin ||
         download.userInfo.isNotEmpty ||
-        download.path != '/downloads/$channel/$build' ||
+        (download.path != '/downloads/$channel/$build' &&
+            download.path != '/downloads/$channel/$build/$apkAbi') ||
         download.hasQuery ||
         download.hasFragment) {
       throw const FormatException('Metadata pembaruan tidak valid.');
@@ -58,6 +59,13 @@ class ReleaseInfo {
         notes: (j['changelog'] as List).whereType<String>().take(20).toList());
   }
 }
+
+String get apkAbi => switch (Abi.current()) {
+      Abi.androidArm64 => 'arm64-v8a',
+      Abi.androidArm => 'armeabi-v7a',
+      Abi.androidX64 => 'x86_64',
+      _ => 'universal'
+    };
 
 class ReleaseService {
   Uri? get origin {
@@ -81,8 +89,8 @@ class ReleaseService {
     if (base == null) throw StateError('Server pembaruan belum dikonfigurasi.');
     final client = _client();
     try {
-      final request = await client
-          .getUrl(base.resolve('/api/version?channel=$releaseChannel'));
+      final request = await client.getUrl(
+          base.resolve('/api/version?channel=$releaseChannel&abi=$apkAbi'));
       request.followRedirects = false;
       final response =
           await request.close().timeout(const Duration(seconds: 20));

@@ -20,11 +20,11 @@ function session(){
  a.eq('state.demo',false);
  a.q('openAppearance()');assert.match(a.get('#main').innerHTML,/Jenis font/);assert.match(a.get('#main').innerHTML,/Warna sendiri/);assert.match(a.get('#main').innerHTML,/DM Sans/);
  for (const font of ['poppins','nunito','manrope','dm-sans','system','inter']){a.q(`chooseFont('${font}')`);a.eq('state.prefs.font',font);assert.equal(a.ctx.document.documentElement.style.values['--font-family'],a.q('fontCatalog.find(f=>f.id===state.prefs.font).family'))}
- a.q("chooseFont('nunito');chooseFontSize('large');setAccent('#e9d7fc',false);setCustomColor('customBg','#e4e0f5');setCustomColor('customSurface','#ffffff');render()");
+ a.q("chooseFont('nunito');chooseFontSize(14);setAccent('#e9d7fc',false);setCustomColor('customBg','#e4e0f5');setCustomColor('customSurface','#ffffff');render()");
  let prefs=JSON.parse(store['nadi.mobile.v1']).prefs;
- assert.equal(prefs.font,'nunito');assert.equal(prefs.fontSize,'large');assert.equal(prefs.accent,'#e9d7fc');assert.equal(prefs.customBg,'#e4e0f5');assert.equal(prefs.customSurface,'#ffffff');
+ assert.equal(prefs.font,'nunito');assert.equal(prefs.textPt,14);assert.equal(prefs.accent,'#e9d7fc');assert.equal(prefs.customBg,'#e4e0f5');assert.equal(prefs.customSurface,'#ffffff');
  a.eq("appearanceColors().bg",'#e4e0f5');a.eq("appearanceColors().surface",'#ffffff');assert(a.q('contrast(appearanceColors().accent,appearanceColors().surface)>=4.5'));
- assert.equal(a.ctx.document.documentElement.style.values['--font-scale'],'1.12');assert.equal(a.get('#studioFont').textContent,'Nunito');assert.match(a.get('#studioTheme').textContent,/Kustom/);
+ assert.equal(a.ctx.document.documentElement.style.values['--font-scale'],String(14/12));assert.equal(a.get('#studioFont').textContent,'Nunito');assert.match(a.get('#studioTheme').textContent,/Kustom/);
  a.q("switchPreview('full')");assert(a.ctx.document.body.classList.contains('preview-full'));a.q("switchPreview('mock')");assert(!a.ctx.document.body.classList.contains('preview-full'));
  a.q("go('finance');setFinance('Dompet');editWallet()");assert.equal(a.get('#deviceScreen').style.overflowY,'hidden');
  await a.submit({name:'Dompet internal',type:'Bank',balance:'12.000',icon:'Landmark',color:'#5387bb'},[{name:'balance',value:'12.000'}]);

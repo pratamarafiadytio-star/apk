@@ -10,9 +10,14 @@ Tes otomatis (Node 24): npm test — 5 skrip model/render v0.2-v0.5 + 4 kasus AP
 - [ ] Investasi: tambah modal dengan dan tanpa potongan kas, tarik, update nilai; modal/profit/loss konsisten.
 - [ ] Laporan filter tanggal/dompet/jenis; buka PDF dari Download/Nadi; backup JSON dan restore setelah backup aman.
 - [ ] Tugas dan checklist, prioritas, jam mulai/akhir, daftar/papan status/kalender bulanan-mingguan-harian, drag/drop/resize pada touch; geser task tanpa menyebabkan scroll liar.
-- [ ] Habit frekuensi hari tertentu dan streak; reminder saat app terbuka.
+- [ ] Pilih tanggal pada kalender kebiasaan. Pastikan hanya kebiasaan terjadwal yang muncul dan progres tersimpan per tanggal.
+- [ ] Coba suara pengingat, termasuk mode senyap. Kolom tanggal hanya muncul untuk jadwal satu kali.
+- [ ] Cek perubahan durasi dari jam mulai dan selesai, kolom jam saat kalender digeser, dan pembagian waktu untuk tugas bersamaan.
+- [ ] Pastikan keuangan menolak pemasukan dan pengeluaran tanpa kategori. Ubah transaksi di riwayat dan periksa saldo kedua dompet.
+- [ ] Simpan gender, tanggal lahir dan karakter. Buat PIN di Pengaturan, pastikan tetap di sana. Uji PIN salah dan benar saat buka ulang dan setelah kembali dari latar belakang.
+- [ ] Pilih beberapa genre, filter koleksi, ganti grafik ke penulis dan pilih tiga buku favorit. Periksa kembali setelah aplikasi dibuka ulang.
 - [ ] Reading: penulis baru/autocomplete, upload cover JPG/PNG/WebP, edit status dan tanggal, halaman terakhir, kutipan/catatan, rating. Target buku sinkron.
-- [ ] Journal: mood, trigger, template, autosave, PIN, kalender, pencarian, statistik; pastikan jurnal terkunci saat berpindah/tutup.
+- [ ] Uji mood, pemicu, templat, simpan otomatis, pencarian dan statistik jurnal. Pastikan kalender ada di Ringkasan, ekspor PDF jurnal hanya di Arsip dan jurnal terkunci setelah pengguna meninggalkan modul.
 - [ ] Goals: manual + link ke modul; milestone; persentase/tahun/tenggat.
 - [ ] Ramadan: 29 atau 30 hari, qadha, ibadah, 10 malam, tilawah, target, sedekah/zakat linked transaction, wrap-up/export.
 - [ ] Mode pesawat: seluruh fungsi offline utama tetap dapat digunakan. Update error tidak memblokir app.

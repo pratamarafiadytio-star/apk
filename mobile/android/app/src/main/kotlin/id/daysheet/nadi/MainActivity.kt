@@ -49,7 +49,7 @@ class MainActivity : FlutterActivity() {
                 }
                 if (call.method == "scheduleUpdates") {
                     try {
-                        UpdateJob.schedule(this, call.argument<String>("endpoint")!!, call.argument<Boolean>("enabled") == true)
+                        UpdateJob.schedule(this, call.argument<String>("endpoint")!!, call.argument<Boolean>("enabled") == true, call.argument<String>("language") ?: "id")
                         result.success(null)
                     } catch (e: Exception) { result.error("SCHEDULE", e.message, null) }
                     return@setMethodCallHandler

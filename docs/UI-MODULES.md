@@ -10,12 +10,14 @@ Tampilan mobile menggunakan palet sage, cream, aksen lavender dan pilihan tema s
 | styles/30-personalization.css | themes, phone mock, responsive |
 | styles/40-personal-modules.css | reading, journal, annual goals, Ramadan |
 | styles/50-polish.css | penyesuaian visual v0.6 |
+| styles/80-details.css | kalender, grafik harian, profil, koleksi, keypad PIN |
 | logic/00-core-legacy.js | state, utilities, legacy views |
 | logic/10-finance-planner-habits.js | pembayaran, transaksi, kalender, habit, PDF |
 | logic/20-onboarding-finance.js | onboarding, format rupiah, wallet, investasi, papan status |
 | logic/30-appearance.js | tema, font, profil, persistent save |
-| logic/40-reading.js | author database, book, progress, quote, notes, rating |
+| logic/40-reading.js | buku, penulis, genre, favorit, progres, catatan, rating |
 | logic/50-journal.js | mood, journal, template, PIN, autosave |
+| logic/51-pin.js | keypad PIN dan kunci aplikasi |
 | logic/60-annual-goals.js | milestone, unit, integrasi progres |
 | logic/70-ramadan.js | periode, puasa/qadha, ibadah, tilawah, zakat, wrap-up |
 | logic/80-reports-reminders.js | filter, report, reminder saat aktif, settings |

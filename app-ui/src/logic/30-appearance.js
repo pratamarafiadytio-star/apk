@@ -13,7 +13,7 @@ try{if(typeof localStorage.removeItem==='function'){localStorage.setItem(STORE+'
 function migrateV04(){
  let p=state.prefs;
  if(!fontCatalog.some(f=>f.id===p.font))p.font='inter';
- if(!['small','normal','large'].includes(p.fontSize))p.fontSize='normal';
+ if(!Number.isInteger(p.textPt)||p.textPt<10||p.textPt>16)p.textPt=({small:11,normal:12,large:14})[p.fontSize]||12;
  p.customBg=/^#[0-9a-f]{6}$/i.test(p.customBg||'')?p.customBg:null;
  p.customSurface=/^#[0-9a-f]{6}$/i.test(p.customSurface||'')?p.customSurface:null;
 }
@@ -50,9 +50,9 @@ function appearanceColors(){
 function setTheme(){
  let p=state.prefs,c=appearanceColors(),root=document.documentElement.style,body=document.body;
  body.classList.toggle('dark',c.dark);
- let vals={'bg':c.bg,'surface':c.surface,'ink':c.ink,'muted':c.muted,'line':c.line,'soft':c.soft,'outer':c.outer,'hero':c.hero,'hero-end':c.heroEnd,'peach':c.peach,'accent':c.accent,'accent-raw':c.raw,'navtext':c.navtext,'font-family':fontCatalog.find(f=>f.id===p.font).family,'font-scale':{small:.93,normal:1,large:1.12}[p.fontSize]};
+ let vals={'bg':c.bg,'surface':c.surface,'ink':c.ink,'muted':c.muted,'line':c.line,'soft':c.soft,'outer':c.outer,'hero':c.hero,'hero-end':c.heroEnd,'peach':c.peach,'accent':c.accent,'accent-raw':c.raw,'navtext':c.navtext,'font-family':fontCatalog.find(f=>f.id===p.font).family,'font-scale':p.textPt/12};
  for(let [k,v] of Object.entries(vals)){root.setProperty('--'+k,String(v));body.style.setProperty?.('--'+k,String(v))}
- let profile=$('#profile');if(profile)profile.textContent=(p.name||'N').slice(0,1).toUpperCase();
+ let profile=$('#profile');if(profile)profile.textContent=profileAvatar();
  let clock=$('#deviceTime');if(clock)clock.textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
  let themeMeta=document.querySelector('meta[name="theme-color"]');themeMeta?.setAttribute?.('content',c.bg);
  updateStudio();
@@ -71,7 +71,7 @@ function save(){
 }
 function chooseTheme(k){let t=themeCatalog.find(x=>x.id===k);if(!t)return;Object.assign(state.prefs,{theme:k,accent:t.accent,customBg:null,customSurface:null});redraw()}
 function chooseFont(id){if(!fontCatalog.some(f=>f.id===id))return;state.prefs.font=id;redraw()}
-function chooseFontSize(v){if(!['small','normal','large'].includes(v))return;state.prefs.fontSize=v;redraw()}
+function chooseFontSize(v){let n=Number(v);if(!Number.isInteger(n)||n<10||n>16)return;state.prefs.textPt=n;redraw()}
 function setAccent(v,renderNow=true){if(!/^#[0-9a-f]{6}$/i.test(v))return;state.prefs.accent=v;save();setTheme();refreshColorLabels();if(renderNow)render()}
 function setCustomColor(key,v){if(!['customBg','customSurface'].includes(key)||!/^#[0-9a-f]{6}$/i.test(v))return;state.prefs[key]=v;save();setTheme();refreshColorLabels()}
 function resetAppearanceColors(){let t=themeCatalog.find(x=>x.id===state.prefs.theme)||themeCatalog[0];chooseTheme(t.id)}
@@ -84,7 +84,7 @@ function appearancePanel(){
  const colorRow=(name,desc,id,value,handler,first=false)=>'<div class="color-control '+(first?'first':'')+'"><div class="grow"><h3>'+name+'</h3><small>'+desc+' · <span class="hex" id="'+id+'">'+value.toUpperCase()+'</span></small></div><input aria-label="'+name+'" type="color" value="'+value+'" oninput="'+handler+'" onchange="render()"></div>';
  return '<div class="card appearance-card"><div class="appearance-sample"><div class="sample-aa">Aa</div><div class="sample-body"><h3>Hari yang lebih rapi.</h3><small>'+esc(font.name)+' · Rp 12.000</small></div><div class="sample-cta">'+glyph('Check')+'</div></div>'
  +'<div><div class="appearance-title"><h3>Jenis font</h3><small>Offline</small></div><div class="font-grid" style="margin-top:9px">'+fontCatalog.map(f=>'<button type="button" class="font-choice '+(p.font===f.id?'active':'')+'" aria-pressed="'+(p.font===f.id)+'" onclick="chooseFont(\''+f.id+'\')"><span class="font-aa" style="font-family:'+esc(f.family)+'">Aa</span><span class="font-name" style="font-family:'+esc(f.family)+'">'+esc(f.name)+'</span><span class="font-check">'+(p.font===f.id?glyph('CircleCheck'):'')+'</span></button>').join('')+'</div></div>'
- +'<div><h3>Ukuran tulisan</h3><div class="tabs" style="margin:8px 0 0">'+[['small','Kecil'],['normal','Normal'],['large','Besar']].map(([v,l])=>'<button class="tab '+(p.fontSize===v?'active':'')+'" aria-pressed="'+(p.fontSize===v)+'" onclick="chooseFontSize(\''+v+'\')">'+l+'</button>').join('')+'</div></div>'
+ +'<div class="row between"><h3>Ukuran tulisan</h3><div class="pt-control"><button aria-label="Perkecil" '+(p.textPt===10?'disabled':'')+' onclick="chooseFontSize('+(p.textPt-1)+')">−</button><output>'+p.textPt+' pt</output><button aria-label="Perbesar" '+(p.textPt===16?'disabled':'')+' onclick="chooseFontSize('+(p.textPt+1)+')">+</button></div></div>'
  +'<div class="softline"></div><div><div class="appearance-title"><h3>Mode layar</h3>'+glyph('Palette')+'</div><div class="tabs" style="margin:9px 0 0">'+['light','dark','system'].map((s,i)=>'<button class="tab '+(p.mode===s?'active':'')+'" onclick="state.prefs.mode=\''+s+'\';redraw()">'+glyph(['Sun','MoonStar','Monitor'][i])+' '+['Terang','Gelap','Sistem'][i]+'</button>').join('')+'</div></div>'
  +'<div><h3>Tema warna</h3><div class="theme-grid" style="margin-top:9px">'+themeCatalog.map(t=>'<button class="theme-card '+(p.theme===t.id?'active':'')+'" aria-pressed="'+(p.theme===t.id)+'" onclick="chooseTheme(\''+t.id+'\')"><div class="theme-sample" style="--sample-bg:'+t.bg+';--sample-accent:'+t.accent+'"><div></div><div></div><div></div></div><div class="theme-name">'+t.name+(p.theme===t.id?glyph('CircleCheck'):'')+'</div></button>').join('')+'</div></div>'
  +'<div class="softline"></div><div><div class="appearance-title" style="margin-bottom:9px"><h3>Warna sendiri</h3>'+link('Reset warna','resetAppearanceColors()')+'</div>'

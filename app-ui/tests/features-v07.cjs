@@ -20,6 +20,7 @@ assert.deepEqual(JSON.parse(JSON.stringify(q('themeCatalog.map(t=>[t.name,t.bg,t
  ['🌸 Sakura Milk','#FFF5F8','#FFCDDF','#BA426E'],
  ['🍑 Peach Blush','#FFF6EF','#FFC8B8','#B65345'],
  ['🌷 Rose Latte','#FAF2F0','#DCB2B6','#844858'],
+ ['🌙 Navy','#EFF4FC','#C8DBF7','#233F70'],
  ['🪻 Lilac Pink','#FBF5FF','#EDC8F3','#8E499A']
 ]);
 q("state.ramadan.years={'1447':{days:30,start:'2026-02-01',mushafPages:604,target:1,logs:{},tilawah:[{date:'2026-03-01',juz:'30',surah:'Al-Ikhlas',pages:604}],charities:[],custom:[]},'1448':{days:30,start:'2026-03-01',mushafPages:604,target:1,logs:{},tilawah:[{date:'2026-03-02',juz:'2',surah:'Al-Baqarah',pages:302},{date:'2026-03-02',juz:'3',surah:'Ali Imran',pages:302}],charities:[],custom:[]}};state.ramadan.active='1448'");
@@ -39,13 +40,85 @@ assert.throws(()=>q("v7ParseSqlBackup('DROP TABLE users;')"));
 assert.equal(q('v7ValidBackup(state)'),true);
 console.log('PASS v0.7: full-day free-time calculation, requested palettes, dated cross-period Quran totals, Ramadan PDF date filtering, language selection mapping, and safe SQL backup parsing.');
 
+assert.deepEqual(JSON.parse(q('JSON.stringify(allocationMinutes(state.tasks))')),[['Istirahat',420],['Kerja',120]]);
+assert.match(agenda,/62,5%/);
+assert.doesNotMatch(agenda,/Efisiensi blok|Kelola nama/);
+assert.throws(()=>q("taskMinutes('09:00','')"),/jam selesai/);
+assert.throws(()=>q("taskMinutes('12:00','11:50')"),/setelah/);
+assert.equal(q("taskMinutes('11:47','12:50')"),63);
+assert.equal(q("taskMinutes('','')"),0);
+
+const daily=session();
+daily("state.habits[0].weekdays=[];habitDate=TODAY");
+const habits=daily('habit()');
+assert.equal((habits.match(/class="v5-calendar"/g)||[]).length,1);
+assert.ok(!habits.includes(daily("state.habits[0].title")));
+assert.doesNotMatch(habits,/class="heat"/);
+daily("state.habits=[{id:'wake',title:'Bangun jam 6 WIB',frequency:'Harian',weekdays:range(7),unit:'kali',target:1,logs:[],counts:{}}]");
+const card=()=>daily('habitCard(state.habits[0])');
+assert.match(card(),/Harian · 1 kali/);
+assert.match(card(),/Kurangi progres.*0\/1 kali.*Tambah progres/);
+assert.match(card(),/Streak 0.*Rekor 0 hari terjadwal/);
+daily("adjustHabit('wake',1)");
+assert.match(card(),/aria-pressed="true".*1\/1 kali.*Streak 1.*Rekor 1 hari terjadwal/);
+daily("setHabitDate(shift(TODAY,-1))");
+assert.match(card(),/0\/1 kali.*Streak 0.*Rekor 0 hari terjadwal/);
+daily("toggleHabit('wake');setHabitDate(TODAY)");
+assert.match(card(),/Streak 2.*Rekor 2 hari terjadwal/);
+daily("adjustHabit('wake',-1)");
+assert.match(card(),/0\/1 kali.*Streak 1.*Rekor 1 hari terjadwal/);
+daily("editReminderV5()");
+assert.match(daily("$('#modal').innerHTML"),/id="reminderDate" hidden/);
+assert.match(daily("$('#modal').innerHTML"),/name="sound"/);
+daily("reminderFrequency('once')");
+assert.equal(daily("$('#reminderDate').hidden"),false);
+daily("reminderFrequency('daily')");
+assert.equal(daily("$('#reminderDate').hidden"),true);
+
 const firstRun=session();
-firstRun("tourLanguage='en';previewStep(1)");
-assert.match(firstRun("$('#onboarding').innerHTML"),/Drink water/);
-firstRun("previewStep(7);obName=' ';previewFinish()");
+firstRun("introLanguage('en')");
+for(const [step,title] of ['Plan your day','Know your spending','Make time for yourself','What should we call you?'].entries()){
+ firstRun('previewStep('+step+')');
+ assert.ok(firstRun("$('#onboarding').innerHTML").includes(title));
+}
+firstRun("obName=' ';startGuide()");
 assert.ok(!firstRun('state.prefs.onboarded'));
-firstRun("obName='Ana';previewFinish()");
+firstRun("obName='Ana';startGuide()");
 assert.equal(firstRun("state.prefs.language+'|'+state.prefs.name+'|'+page"),'en|Ana|home');
 assert.equal(firstRun("nadiSummary().total"),0);
-firstRun("state.tasks.push({id:'one',date:TODAY,title:'Sample'});openOnboarding(true);previewStep(6);previewFinish()");
+for(const route of ['planner','planner','finance','more','settings']){
+ firstRun('guideNext()');assert.equal(firstRun('page'),route);
+}
+firstRun('guideNext()');
+assert.equal(firstRun('guideMode'),'success');
+assert.match(firstRun("$('#onboarding').innerHTML"),/Enjoy Nadi/);
+firstRun("completeGuide();state.tasks.push({id:'one',date:TODAY,title:'Sample'});openOnboarding(true);guideNext();endGuide();completeGuide()");
 assert.equal(firstRun('state.tasks.length'),1);
+assert.equal(firstRun('state.prefs.name'),'Ana');
+assert.equal(firstRun('guideMode'),'');
+assert.equal(firstRun('page'),'home');
+firstRun("Object.assign(state.tasks[0],{title:'Tugas hari ini',priority:'Tinggi'});useJournalTemplateV5('gratitude')");
+assert.match(firstRun("entry().text"),/^Three things I am grateful for/);
+const report=firstRun("JSON.stringify(personalReportLines('planner'))");
+assert.match(report,/Schedule and tasks/);
+assert.match(report,/Tugas hari ini/);
+assert.match(report,/No time/);
+assert.match(Buffer.from(firstRun("pdfBytes(reportData({start:TODAY,end:TODAY}))")).toString('latin1'),/FINANCIAL REPORT/);
+assert.equal(firstRun("v7TranslateText('Jumlah tugas')"),'Total tasks');
+assert.equal(firstRun("state.prefs.language='id';v7TranslateText('Journal & Mood')"),'Jurnal & suasana hati');
+assert.match(firstRun("JSON.stringify(personalReportLines('planner'))"),/Agenda terjadwal dan tugas/);
+console.log('PASS 0.9.1: three intro pages, name, tour, replay, localized templates and PDF labels');
+
+q("state.prefs.language='id';plannerView='List';state.tasks[0].done=true");
+const list=q('planner()');
+for (const [label,n] of [['Jumlah tugas',2],['Belum selesai',1],['Sudah selesai',1]]) {
+ assert.ok(list.includes(label+'</small><div class="metric">'+n+'</div>'),label);
+}
+assert.doesNotMatch(list,/00:00|08:00|06:00|09:00/);
+const prefs=session();
+assert.equal(prefs('journalPacks.length'),4);
+prefs("chooseStickers('cats'); chooseFontSize(15); chooseFontSize(22)");
+assert.equal(prefs('v5moods[0][0]'),'😻');
+assert.equal(prefs('nadiSummary().pt'),15);
+assert.equal(prefs("state.prefs.stickers='invalid';stickerPack().id"),'classic');
+console.log('PASS 0.9: counts without hours, sticker themes and point size');

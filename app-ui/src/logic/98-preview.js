@@ -1,34 +1,107 @@
-// Browser equivalent of the Flutter first run. Practice has no write access to the model.
-let tourLanguage='id',tourTried=false;
-function previewStep(step){
- obStep=step;tourTried=false;renderOnboarding();
+// One first-run flow for Android and the browser preview.
+let tourLanguage='id',guideMode='',guideIndex=0,guideTimer;
+const introPages=[
+ ['Susun harimu','Plan your day','Atur agenda dan tandai tugas yang sudah selesai.','Plan your schedule and check off completed tasks.'],
+ ['Kenali arus uangmu','Know your spending','Catat pengeluaran dan sisihkan uang untuk tujuanmu.','Track spending and set money aside for your goals.'],
+ ['Luangkan waktu untukmu','Make time for yourself','Bangun kebiasaan kecil dan simpan cerita harian di jurnal.','Build small habits and keep your daily stories in a journal.']
+];
+const guideSteps=[
+ ['home','Home','Beranda','Home','Cek progres hari ini. Akses cepat membantumu mencatat uang atau menambah tugas.','Check today’s progress. Use shortcuts to record spending or add a task.'],
+ ['planner','CalendarDays','Agenda','Planner','Pilih tanggal, lalu ketuk + Tugas. Tandai yang selesai di Daftar atau atur waktunya di Kalender.','Pick a date, then tap + Task. Check things off in List or schedule them in Calendar.'],
+ ['planner','Plus','Tambah cepat','Quick add','Tombol + di tengah menu bawah membuka pilihan tugas, transaksi, kebiasaan, dan buku.','Use the + in the bottom bar to add a task, transaction, habit or book.'],
+ ['finance','Wallet','Keuangan','Finance','Buat dompet pertama dan isi saldo awal. Uang yang disisihkan untuk tabungan terpisah dari saldo bebas pakai.','Add a wallet and its opening balance. Your available balance excludes money set aside for savings.'],
+ ['more','LayoutGrid','Lainnya','More','Buka kebiasaan, bacaan, jurnal, target tahunan, dan Ramadan dari sini.','Find your habits, books, journal, yearly goals and Ramadan tracker here.'],
+ ['settings','Settings','Pengaturan','Settings','Atur bahasa dan tema. Ekspor cadangan sebelum pindah HP agar catatanmu tetap aman.','Change the language and theme. Export a backup before switching phones to keep your notes safe.']
+];
+function introText(id,en){return tourLanguage==='en'?en:id}
+function introIllustration(i){
+ const t=introText;
+ const art=[
+  '<div class="day-card"><strong>'+t('Hari ini','Today')+'</strong><span>'+glyph('CircleCheck')+t('Jalan pagi','Morning walk')+'</span><span>'+glyph('Clock3')+t('Baca buku','Read a book')+'</span></div>',
+  '<div class="day-card"><strong>'+t('Dana liburan','Trip fund')+'</strong><b>Rp 1.800.000</b><div class="intro-meter"><i></i></div></div>',
+  '<div class="day-card"><strong>'+t('Jurnal hari ini','Today’s journal')+'</strong><span>'+glyph('Heart')+t('Aku bersyukur','I’m grateful')+'</span><i class="ink-lines"></i></div>'
+ ][i];
+ return '<div aria-hidden="true" class="intro-art art-'+i+'"><div class="intro-orbit"></div>'+art+'<div class="float-badge">'+glyph(['CalendarDays','Wallet','NotebookPen'][i])+'</div><div class="float-chip">'+(i===1?'60%':glyph(i===0?'CircleCheck':'MoonStar'))+'</div><b class="shine">✦</b></div>';
 }
-function previewFinish(){
- if(!obReplay&&!obName.trim())return;
- state.prefs.language=tourLanguage;
- if(!obReplay&&nadiNewDevice&&state.demo)obChoice='blank';
- finishOnboarding();
- if(obReplay)go('home');
+function guideLayer(mode,html){
+ guideMode=mode;
+ const layer=$('#onboarding');
+ layer.classList.add('open');layer.setAttribute?.('aria-hidden','false');
+ layer.setAttribute?.('data-stage',mode);layer.setAttribute?.('lang',tourLanguage);
+ layer.setAttribute?.('role','dialog');layer.setAttribute?.('aria-modal','true');
+ layer.innerHTML=html;layer.scrollTop=0;
+ for(const id of ['#deviceScreen','#nav']){const element=$(id);if(element)element.inert=true}
+ lockAppScroll(true);
+}
+function introLanguage(lang){
+ if(!['id','en'].includes(lang))return;
+ tourLanguage=lang;renderOnboarding();
+}
+function previewStep(step){
+ obStep=clamp(step,0,3);renderOnboarding()
 }
 function renderOnboarding(){
- const t=(id,en)=>tourLanguage==='en'?en:id;
- const steps=[
- ['Home',t('Beranda','Home'),t('Centang tugas untuk menambah progres harian.','Check off tasks to increase your daily progress.'),t('Minum air','Drink water'),t('1 dari 1 selesai','1 of 1 complete')],
- ['CalendarDays','Agenda',t('Atur jam mulai dan selesai. Coba ketuk jadwal ini.','Set start and end times. Try opening this time slot.'),t('09.00 · Jalan pagi','09:00 · Morning walk'),t('09.00 – 09.30 · 30 menit','09:00 – 09:30 · 30 minutes')],
- ['Plus',t('Tambah cepat','Quick add'),t('Ketuk + di tengah navigasi untuk membuka pintasan.','Tap + in the middle of the navigation bar to open shortcuts.'),'+',t('Tugas · Transaksi · Jurnal','Task · Transaction · Journal')],
- ['Wallet',t('Keuangan','Money'),t('Buat dompet dan pisahkan tabungan dari saldo bebas pakai.','Set up a wallet and separate savings from spending money.'),'Rp150.000',t('Tabungan Rp50.000 · Tersedia Rp100.000','Saved Rp50.000 · Available Rp100.000')],
- ['LayoutGrid',t('Lainnya','More'),t('Temukan jurnal, bacaan, target, dan Ramadhan. Coba buka Kebiasaan.','Find your journal, books, goals and Ramadan. Try opening Habits.'),t('Kebiasaan','Habits'),t('Minum air · 3 hari beruntun','Drink water · 3 day streak')],
- ['Settings',t('Pengaturan','Settings'),t('Ubah bahasa dan tema. Ekspor cadangan sebelum pindah HP.','Change language and theme. Export a backup before switching phones.'),t('Pengaturan','Settings'),t('Bahasa · Cadangan · Cek pembaruan','Language · Backup · Check updates')]
+ const t=introText,i=obStep,profile=i===3;
+ const brand='<header class="intro-header"><div class="brand nadi-logo"></div><b>Nadi</b>'+
+ (i?'<button class="guide-back" onclick="previewStep('+(i-1)+')" aria-label="'+t('Kembali','Back')+'">'+glyph('ChevronLeft')+'</button>':'')+'</header>';
+ const languages=i===0?'<div class="intro-languages" role="group" aria-label="'+t('Pilih bahasa','Choose a language')+'">'+['id','en'].map((l,j)=>'<button lang="'+l+'" aria-pressed="'+(l===tourLanguage)+'" onclick="introLanguage(this.lang)">'+(j?'English':'Bahasa Indonesia')+'</button>').join('')+'</div>':'';
+ const dots=profile?'':'<div class="intro-dots" aria-label="'+(i+1)+' / 3">'+[0,1,2].map(n=>'<i class="'+(n===i?'on':'')+'"></i>').join('')+'</div>';
+ const action='<button id="tourNext" class="guide-next" '+(profile&&!obName.trim()?'disabled ':'')+'onclick="'+(profile?'startGuide()':'previewStep('+(i+1)+')')+'">'+(profile?t('Mulai tur','Start tour'):i===2?t('Isi nama','Set your name'):t('Lanjut','Next'))+glyph('ChevronRight')+'</button>';
+ const body=profile?'<div class="intro-avatar">'+glyph('Heart')+'</div><h1>'+t('Mau dipanggil siapa?','What should we call you?')+'</h1><p>'+t('Namamu muncul di Beranda dan tersimpan di HP ini.','Your name appears on Home and stays on this phone.')+'</p><label class="intro-field">'+t('Nama pengguna','Username')+'<input id="introName" name="onboard_name" autocomplete="nickname" maxlength="32" value="'+esc(obName)+'" placeholder="'+t('Misalnya, Dita','For example, Alex')+'" enterkeyhint="done" oninput="introInput(this.value)" onkeydown="if(event.key===\'Enter\'&&!event.isComposing)startGuide()"></label>':
+ introIllustration(i)+'<h1>'+t(...introPages[i].slice(0,2))+'</h1><p>'+t(...introPages[i].slice(2))+'</p>'+languages;
+ guideLayer(profile?'name':'intro','<div class="intro-shell">'+brand+'<section class="intro-body">'+body+'</section><footer>'+dots+action+'</footer></div>');
+}
+function introInput(v){obName=v;$('#tourNext').disabled=!v.trim()}
+function startGuide(){
+ if(guideMode!=='name'||!obName.trim())return;
+ document.activeElement?.blur?.();
+ state.prefs.language=tourLanguage;
+ state.prefs.guidePending=true;
+ obChoice=nadiNewDevice&&state.demo?'blank':'keep';
+ guideMode='tour';finishOnboarding();showGuide(0);
+}
+function showGuide(n){
+ guideIndex=n;guideMode='tour';
+ const t=introText,[route,icon,id,en,desc,copy]=guideSteps[n];
+ go(route);
+ const main=$('#main');main.setAttribute?.('data-coach',String(n));
+ const next=n===guideSteps.length-1?t('Selesai','Finish'):t('Lanjut','Next');
+ const demo=n===2?'<div class="guide-demo">'+['ListTodo','Wallet','CircleCheck','BookOpen'].map((ic,k)=>'<button type="button" aria-pressed="false" onclick="guideTry('+k+')">'+glyph(ic)+t(['Tugas','Transaksi','Kebiasaan','Buku'][k],['Task','Transaction','Habit','Book'][k])+'</button>').join('')+'</div><div id="guideExample" aria-live="polite">'+t('Pilih ikon untuk melihat contoh.','Tap an icon to see an example.')+'</div>':'';
+ guideLayer('tour','<div class="guide-card"><div class="guide-meta"><b>'+t('TUR NADI','NADI TOUR')+' · '+(n+1)+' / '+guideSteps.length+'</b><button onclick="endGuide()">'+t('Lewati','Skip')+'</button></div><h2>'+glyph(icon)+t(id,en)+'</h2><p>'+t(desc,copy)+'</p>'+demo+'<div class="guide-actions">'+(n?'<button class="guide-back" aria-label="'+t('Kembali','Back')+'" onclick="guideBack()">'+glyph('ChevronLeft')+'</button>':'')+'<button class="guide-next" onclick="guideNext()">'+next+glyph('ChevronRight')+'</button></div></div>');
+}
+function guideTry(k){
+ if(guideMode!=='tour'||guideIndex!==2)return;
+ const examples=[
+  ['Tugas · Kirim proposal besok','Task · Send proposal tomorrow'],
+  ['Transaksi · Makan siang Rp 25.000','Transaction · Lunch Rp 25.000'],
+  ['Kebiasaan · Jalan pagi 15 menit','Habit · Walk for 15 minutes'],
+  ['Buku · Baca 10 halaman','Book · Read 10 pages']
  ];
- let body='',finish=obStep===7||obReplay&&obStep===6;
- if(obStep===0){
-  body='<h1>'+t('Pilih bahasa','Choose your language')+'</h1><p>'+t('Hari lebih rapi. Pikiran lebih tenang.','A clearer plan for a calmer day.')+'</p>'+
-   ['id','en'].map((l,i)=>'<button class="ob-choice '+(l===tourLanguage?'active':'')+'" onclick="tourLanguage=\''+l+'\';renderOnboarding()"><b>'+(i?'English':'Bahasa Indonesia')+'</b><span class="radio-dot"></span></button>').join('');
- }else if(obStep===7){
-  body='<h1>'+t('Mau dipanggil siapa?','What should we call you?')+'</h1><p>'+t('Namamu hanya tersimpan di perangkat ini.','Your name stays on this device.')+'</p>'+field(t('Nama pengguna','Username'),'onboard_name',obName,'text','maxlength="32" oninput="obName=this.value;document.querySelector(\'#tourNext\').disabled=!obName.trim()"');
- }else{
-  const [icon,title,copy,action,result]=steps[obStep-1];
-  body='<progress value="'+obStep+'" max="6"></progress><h1>'+title+'</h1><p>'+copy+'</p><button class="ob-choice active" onclick="tourTried=!tourTried;renderOnboarding()">'+glyph(tourTried?'CircleCheck':icon)+'<b>'+action+'</b></button><p>'+(tourTried?result:t('Ketuk untuk mencoba. Contoh tidak disimpan.','Tap to try. Examples are not saved.'))+'</p>';
- }
- $('#onboarding').innerHTML='<div class="onboarding-shell tour-preview"><div class="ob-top"><div class="ob-logo"><div class="brand">n.</div><b>nadi</b></div>'+(obReplay?'<button onclick="finishOnboarding(true)">'+t('Tutup','Close')+'</button>':obStep>0&&obStep<7?obStep+' / 6':'')+'</div><div class="ob-step">'+body+'</div><div class="ob-actions">'+(obStep?'<button class="ob-back" onclick="previewStep('+(obStep-1)+')" aria-label="'+t('Kembali','Back')+'">'+glyph('ChevronLeft')+'</button>':'')+'<button class="btn" id="tourNext" '+(obStep===7&&!obName.trim()?'disabled':'')+' onclick="'+(finish?'previewFinish()':'previewStep('+(obStep+1)+')')+'">'+(obStep===0?t('Mulai tur','Start tour'):obStep===6?t('Selesai tur','Finish tour'):obStep===7?t('Masuk ke Beranda','Go to Home'):t('Lanjut','Next'))+glyph('ChevronRight')+'</button></div></div>';
+ document.querySelectorAll('.guide-demo button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===k)));
+ $('#guideExample').textContent=introText(...examples[k]);
+}
+function guideNext(){if(guideMode==='tour')guideIndex<guideSteps.length-1?showGuide(guideIndex+1):endGuide()}
+function guideBack(){
+ if(guideMode==='intro'||guideMode==='name'){if(obStep)previewStep(obStep-1)}
+ else if(guideMode==='tour'){if(guideIndex)showGuide(guideIndex-1);else if(obReplay)endGuide()}
+}
+function endGuide(){
+ if(guideMode!=='tour')return;
+ $('#main').setAttribute?.('data-coach','');
+ guideLayer('success','<div class="intro-success" role="status"><div class="success-burst">'+glyph('CircleCheck')+'</div><h1>'+introText('Selamat mencoba','Enjoy Nadi')+',<br>'+esc(state.prefs.name)+'!</h1></div>');
+ go('home');
+ clearTimeout(guideTimer);guideTimer=setTimeout(completeGuide,1750);
+}
+function completeGuide(){
+ if(guideMode!=='success')return;
+ clearTimeout(guideTimer);guideMode='';
+ delete state.prefs.guidePending;obReplay=false;
+ for(const id of ['#deviceScreen','#nav']){const element=$(id);if(element)element.inert=false}
+ const layer=$('#onboarding');layer.classList.remove('open');layer.setAttribute?.('aria-hidden','true');layer.innerHTML='';
+ lockAppScroll(false);save();go('home');
+}
+function previewFinish(){if(guideMode==='name')startGuide();else if(guideMode==='tour')endGuide()}
+function initGuide(){
+ if(!state.prefs.onboarded)openOnboarding(false);
+ else if(state.prefs.guidePending){tourLanguage=state.prefs.language;showGuide(0)}
 }

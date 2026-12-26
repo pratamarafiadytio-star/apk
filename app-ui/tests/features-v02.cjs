@@ -24,8 +24,8 @@ q("savingMove(newSaving.id,'withdraw');submit({wallet:'w2',amount:'30000',date:T
 q("editInvest();submit({title:'Emas',type:'Emas',capital:'100000',value:'105000',date:TODAY,wallet:'',icon:'Gem',color:'#C69246'});globalThis.newInvest=state.invests.at(-1)");
 q("investMove(newInvest.id,'capital');submit({amount:'50000',date:TODAY,wallet:'w1'})");equals("newInvest.capital",150000);equals("newInvest.value",155000);equals("wallet('w1').balance",5300000);equals("state.tx.at(-1).type",'investment');
 q("investMove(newInvest.id,'value');submit({amount:'165000',date:TODAY})");equals("newInvest.value-newInvest.capital",15000);equals("(newInvest.value-newInvest.capital)/newInvest.capital*100",10);equals("wallet('w1').balance",5300000);
-// Subtask, duration-estimated schedule, undated time queue and calendar day move.
-q("editTask();submit({title:'Audit',desc:'Detail',date:TODAY,category:'Study',priority:'Tinggi',start:'09:00',end:'',est:'150',sub:'First\\nSecond'.replace(/\\\\n/g,'\\n'),done:'false'});globalThis.nt=state.tasks.at(-1)");
+// Subtask, duration from time range, undated time queue and calendar day move.
+q("editTask();submit({title:'Audit',desc:'Detail',date:TODAY,category:'Study',priority:'Tinggi',start:'09:00',end:'11:30',est:'1',sub:'First\\nSecond'.replace(/\\\\n/g,'\\n'),done:'false'});globalThis.nt=state.tasks.at(-1)");
 equals("nt.end",'11:30');equals("nt.est",150);q("toggleSubtask(nt.id,nt.sub[0].id)");equals("nt.sub[0].done",true);
 q("placeTask(nt,shift(TODAY,1),600,90)");equals("nt.start",'10:00');equals("nt.end",'11:30');equals("nt.date===shift(TODAY,1)",true);
 q("go('planner');setPlanner('Kalender');setCalendarMode('Harian')");assert.match(get('#main').innerHTML,/data-cal-day/);assert.match(get('#main').innerHTML,/23:00/);assert.match(get('#main').innerHTML,/resize-handle/);q("setCalendarMode('Mingguan')");assert.equal((get('#main').innerHTML.match(/data-cal-day=/g)||[]).length,7);q("setCalendarMode('Bulanan')");assert.equal((get('#main').innerHTML.match(/month-cell /g)||[]).length,42);

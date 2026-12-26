@@ -2,6 +2,7 @@ const v7Palettes=[
  {id:'sakura',name:'🌸 Sakura Milk',accent:'#BA426E',hero:'#8E3155',bg:'#FFF5F8',surface:'#FFFCFD',soft:'#FFCDDF',ink:'#482735',muted:'#876B78',line:'#F0D8E1',outer:'#F3E2E8',peach:'#F7E5D9'},
  {id:'peach-blush',name:'🍑 Peach Blush',accent:'#B65345',hero:'#8E3F37',bg:'#FFF6EF',surface:'#FFFCF8',soft:'#FFC8B8',ink:'#49302B',muted:'#8D7068',line:'#F1DDD4',outer:'#F3E5DD',peach:'#F8E3D7'},
  {id:'rose-latte',name:'🌷 Rose Latte',accent:'#844858',hero:'#683643',bg:'#FAF2F0',surface:'#FFFCFB',soft:'#DCB2B6',ink:'#402B30',muted:'#806B6D',line:'#EAD9D7',outer:'#EFE2DF',peach:'#F5E5DC'},
+ {id:'navy',name:'🌙 Navy',accent:'#233F70',hero:'#162A50',bg:'#EFF4FC',surface:'#FBFDFF',soft:'#C8DBF7',ink:'#142744',muted:'#546883',line:'#CFDCED',outer:'#DCE6F3',peach:'#FFE9D3'},
  {id:'lilac-pink',name:'🪻 Lilac Pink',accent:'#8E499A',hero:'#6E3979',bg:'#FBF5FF',surface:'#FFFCFF',soft:'#EDC8F3',ink:'#3C2B42',muted:'#78677D',line:'#E9DCEB',outer:'#EEE4F0',peach:'#F7E4E5'}
 ];
 themeCatalog.splice(0,themeCatalog.length,...v7Palettes);
@@ -24,16 +25,37 @@ function v7FreeMinutes(tasks){
  for(let [start,finish] of blocks){let left=Math.max(start,end);if(finish>left)used+=finish-left;end=Math.max(end,finish)}
  return Math.max(0,1440-used);
 }
-const v7OriginalPlanner=planner;
-planner=function(){
- let start=state.prefs.start,end=state.prefs.end,html;
- state.prefs.start='00:00';state.prefs.end='24:00';
- try{html=v7OriginalPlanner()}finally{state.prefs.start=start;state.prefs.end=end}
- let tasks=tasksFor(selectedDate),free=hours(v7FreeMinutes(tasks)),planned=tasks.reduce((s,t)=>s+duration(t),0),oldFree=hours(Math.max(0,1440-planned));
- html=html.replace('<small>Waktu kosong</small><div class="metric">'+oldFree+'</div>','<small>Waktu kosong · 24 jam</small><div class="metric">'+free+'</div>');
- html=html.replace('<small>Waktu kosong (total blok)</small><b>'+oldFree+'</b>','<small>Waktu kosong dari 24 jam</small><b>'+free+'</b>');
- return html.replace('Jam aktif 00:00–24:00','Rencana seluruh hari · 24 jam');
-};
+// Split each overlapping interval equally so the day always adds up to 24 hours.
+function allocationMinutes(tasks){
+ const events=new Map(),active=new Set(),totals=new Map();
+ for(const t of tasks.filter(t=>duration(t)>0)){
+  for(const at of [min(t.start),min(t.end)]){
+   if(!events.has(at))events.set(at,[]);
+   events.get(at).push(t);
+  }
+ }
+ let last=0;
+ for(const at of [...events.keys()].sort((a,b)=>a-b)){
+  for(const t of active)totals.set(t.category,(totals.get(t.category)||0)+(at-last)/active.size);
+  for(const t of events.get(at))active.has(t)?active.delete(t):active.add(t);
+  last=at;
+ }
+ return [...totals].sort((a,b)=>b[1]-a[1]);
+}
+function allocationChart(tasks,overlap){
+ const rows=allocationMinutes(tasks).map(([name,value])=>[name,value,safeColor(taskCat({category:name}).color)]);
+ const free=v7FreeMinutes(tasks);
+ rows.push(['Waktu kosong · 24 jam',free,'var(--line)']);
+ let offset=0;
+ const stops=rows.map(([,v,color])=>{
+  const from=offset;offset+=v/1440*100;
+  return color+' '+from+'% '+offset+'%';
+ });
+ return '<div class="card stack"><h2>Alokasi waktu</h2><small>Rencana seluruh hari · 24 jam</small>'+
+  '<div class="allocation-ring" aria-hidden="true" style="background:conic-gradient('+stops.join(',')+')"><div><b>'+hours(1440-free)+'</b><small>Terjadwal</small></div></div>'+
+  rows.map(([name,v,color])=>'<div class="row allocation-item"><i style="background:'+color+'"></i><span class="grow">'+esc(name)+'</span><small>'+hours(v)+'</small><b>'+fmtN(v/14.4)+'%</b></div>').join('')+
+  (overlap?'<small>Waktu yang bertumpuk dibagi rata antar tugas.</small>':'')+'</div>';
+}
 
 const v7BaseMigrate=v5Migrate;
 v5Migrate=function(){
@@ -73,7 +95,7 @@ personalReportLines=function(module,opts={}){
   r.logs=Object.fromEntries(Object.entries(logs).filter(([d])=>{let date=ramDateV5(+d,r);return date&&date>=from&&date<=to}));
   r.tilawah=tilawah.filter(t=>t.date&&t.date>=from&&t.date<=to);
   r.charities=charities.filter(c=>{let date=c.date||(r.start&&c.day?shift(r.start,c.day-1):'');return date&&date>=from&&date<=to});
-  return [{text:'Rentang tanggal: '+from+' s.d. '+to},...v7BaseReportLines(module,opts)];
+  return [{text:reportText('Rentang tanggal: ','Date range: ')+from+reportText(' s.d. ',' to ')+to},...v7BaseReportLines(module,opts)];
  }finally{r.logs=logs;r.tilawah=tilawah;r.charities=charities}
 };
 personalReportForm=function(module){
@@ -113,7 +135,7 @@ function v7SqlText(value=state){
 function v7SqlBackup(){
  let run=()=>v7DownloadFile('Nadi-Backup-'+TODAY+'.sql',v7SqlText(),'application/sql');
  let message='File SQL berisi semua data lokal, termasuk jurnal dan informasi keuangan, tanpa enkripsi.';
- if(state.journalMeta?.pin)form('Konfirmasi cadangan pribadi',field('PIN jurnal','pin','','password','inputmode="numeric" required')+'<div class="notice">'+message+'</div>',async v=>{req(await pinHashV5(v.pin,state.journalMeta.pin.salt)===state.journalMeta.pin.hash,'PIN salah.');run()});
+ if(state.journalMeta?.pin)pinForm('Konfirmasi cadangan pribadi',[['pin','Masukkan PIN']],message,async v=>{await verifyPin(v.pin);run()});
  else if(confirm(message+' Lanjutkan ekspor?'))run();
 }
 importData=async function(e){
@@ -127,13 +149,14 @@ importData=async function(e){
   try{
    state=value;migrate();migrateV03();migrateV04();v5Migrate();journalUnlocked=false;
    req(save(),'Data tidak dapat disimpan ke penyimpanan lokal. Data sebelumnya dipertahankan.');
-   render();toast('Cadangan dipulihkan ke perangkat ini.');
+   if(state.journalMeta.pin)lockApp();else render();toast('Cadangan dipulihkan ke perangkat ini.');
   }catch(error){state=old;throw error}
  }catch(error){toast(error.message||'Impor gagal')}
  finally{if(e.target)e.target.value=''}
 };
 
 const v7Translations={
+ 'Jumlah tugas':'Total tasks','Belum selesai':'Pending','Sudah selesai':'Completed','Tema stiker':'Sticker theme','Pilih warna sendiri':'Choose your colors','Pilih tema stiker':'Choose sticker theme',
  'Beranda':'Home','Agenda':'Planner','Tambah':'Add','Keuangan':'Finance','Lainnya':'More','Pengaturan':'Settings',
  'Tampilan & personalisasi':'Appearance & personalization','Tampilan':'Appearance','Tema warna':'Color themes',
  'Pilih tema':'Choose a theme','Jenis font':'Font family','Ukuran tulisan':'Text size','Mode layar':'Display mode',
@@ -176,27 +199,6 @@ const v7Translations={
  'Tema saat ini':'Current theme','Penyimpanan lokal aktif':'Local storage is active',
  'Data tersimpan di browser ini. Ekspor cadangan dari Pengaturan untuk memindahkan data.':'Data is stored in this browser. Export a backup from Settings to move it.'
 };
-function v7TranslateText(value){
- if((state.prefs.language||'id')!=='en')return value;
- let trimmed=String(value||'').trim(),translated=v7Translations[trimmed];
- return translated===undefined?value:String(value).replace(trimmed,translated);
-}
-function v7TranslateDom(root=document.body){
- if((state.prefs.language||'id')!=='en'){if(document.documentElement)document.documentElement.lang='id';return}
- if(document.documentElement)document.documentElement.lang='en';
- if(!root||!document.createTreeWalker)return;
- let walker=document.createTreeWalker(root,4),node;
- while((node=walker.nextNode())){
-  const text=v7TranslateText(node.nodeValue);
-  if(text!==node.nodeValue)node.nodeValue=text;
- }
- for(let element of root.querySelectorAll?.('[placeholder],[aria-label],[title],[alt]')||[]){
-  for(let attr of ['placeholder','aria-label','title','alt'])if(element.hasAttribute(attr)){
-   const original=element.getAttribute(attr),translated=v7TranslateText(original);
-   if(original!==translated)element.setAttribute(attr,translated);
-  }
- }
-}
 function setAppLanguageV7(language){
  if(!['id','en'].includes(language))return;
  state.prefs.language=language;document.documentElement.lang=language;save();render();
@@ -212,7 +214,7 @@ settings=function(){
  let importAt=html.indexOf('Impor JSON / SQL<input');
  if(importAt>=0)html=html.slice(0,importAt)+btn('Unduh cadangan SQL','v7SqlBackup()','outline full')+html.slice(importAt);
  let versionAt=html.indexOf('<p class="muted" style="text-align:center;margin:22px 0">Nadi v0.6');
- if(versionAt>=0)html=html.slice(0,versionAt)+section('Info aplikasi','<div class="card"><div class="statline"><span>Versi</span><b>'+esc(nativeInfoV6.version)+'</b></div><div class="statline"><span>Build</span><b>'+esc(nativeInfoV6.build)+'</b></div></div>')+html.slice(versionAt);
+ if(versionAt>=0)html=html.slice(0,versionAt)+section('Info aplikasi','<div class="card"><div class="statline"><span>Versi</span><b>'+esc(nativeInfoV6.version)+'</b></div><div class="statline"><span>Build</span><b>'+esc(nativeInfoV6.build)+'</b></div></div>')+html.slice(html.indexOf('</p>',versionAt)+4);
  return html;
 };
 
@@ -227,7 +229,7 @@ save=function(){
  return true;
 };
 function v7NavCapsule(nav){
- if(!nav)return;
+ if(!nav||v6Native())return;
  if(!nav._v7ClickGuard&&nav.addEventListener){
   nav.addEventListener('click',e=>{if(nav._v7DidDrag){e.preventDefault();e.stopImmediatePropagation();nav._v7DidDrag=false}},true);
   nav._v7ClickGuard=true;
@@ -243,11 +245,12 @@ function v7NavCapsule(nav){
   if(index<0||!button.classList.contains('active'))return;
   nav._v7Drag={pointer:e.pointerId,x:e.clientX,y:e.clientY,moved:false,route:routes[index]};
   nav.classList.add('is-dragging');
-  try{nav.setPointerCapture(e.pointerId)}catch{}
+
  };
  nav.onpointermove=e=>{
   let drag=nav._v7Drag;if(!drag||drag.pointer!==e.pointerId)return;
   if(!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<7)return;
+  if(!drag.moved)try{nav.setPointerCapture(e.pointerId)}catch{}
   drag.moved=true;e.preventDefault();
   let target=document.elementFromPoint?.(e.clientX,e.clientY)?.closest?.('.nav button'),idx=buttons.indexOf(target);
   if(idx<0)return;
@@ -269,20 +272,17 @@ function v7RenderFrame(previous,animateFallback){
  v7BaseRender();v7LastPage=page;
  let main=$('#main');if(main){
   main.setAttribute?.('data-page',page);
-  if(animateFallback&&previous&&previous!==page){main.classList.add?.('page-morph');setTimeout(()=>main.classList.remove?.('page-morph'),240)}
+  if(animateFallback&&previous&&previous!==page&&main.animate&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+   main._arrival?.cancel();
+   main._arrival=main.animate([{opacity:.86,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:155,easing:'ease-out'});
+  }
  }
  v7NavCapsule($('#nav'));v7TranslateDom(document.body);
 }
 render=function(){
  let previous=v7LastPage,changing=previous&&previous!==page;
- if(changing&&typeof document.startViewTransition==='function'){
-  try{document.startViewTransition(()=>v7RenderFrame(previous,false));return}
-  catch(error){if(error?.name!=='InvalidStateError')throw error}
- }
+ // Commit the destination before notifying Flutter. Async snapshots could show the previous tab.
  v7RenderFrame(previous,!!changing);
 };
-if(typeof MutationObserver!=='undefined'&&document.body){
- new MutationObserver(()=>v7TranslateDom(document.body)).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt']});
-}
 v7NormalizePrefs();
 if(document.documentElement)document.documentElement.lang=state.prefs.language;

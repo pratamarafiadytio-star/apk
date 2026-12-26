@@ -11,7 +11,6 @@ if (nadiKeyFile.exists()) nadiKeyFile.inputStream().use { nadiKeyProps.load(it) 
 if (System.getenv("NADI_RELEASE_BUILD") == "1" && !nadiKeyFile.exists()) {
     throw GradleException("Release memerlukan key.properties")
 }
-if (file("google-services.json").exists()) apply(plugin = "com.google.gms.google-services")
 
 android {
     signingConfigs {
@@ -24,6 +23,8 @@ android {
             }
         }
     }
+    // Compress Flutter libraries for direct APK delivery.
+    packaging { jniLibs { useLegacyPackaging = true } }
     namespace = "id.daysheet.nadi"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion

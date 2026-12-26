@@ -28,7 +28,7 @@ Primary key data lama disimpan dalam format JSON dengan key `nadi.mobile.v1`. Ek
 - UI asset lokal saja; WebView menolak navigasi website eksternal dan tidak mengunggah konten user ke Cloudflare.
 - HTTPS origin ditentukan saat compile, metadata validasi channel, build dan URL; APK ukuran/hash diverifikasi; Android package installer memvalidasi signature sesuai instalasi.
 - SHA-256 dari backend bukan pengganti signing; lindungi signing key dan admin token. Backend tidak menyimpan keystore.
-- PIN journal mengunci UI, bukan enkripsi database. Tidak ada sync otomatis atau backup cloud; Android backup dimatikan pada template untuk mengurangi kebocoran data.
+- PIN aplikasi menggunakan PIN jurnal yang tersimpan. Kunci tampilan aktif saat membuka aplikasi dan saat kembali dari latar belakang. Database lokal tetap tidak terenkripsi. Tidak ada sync otomatis atau backup cloud; Android backup dimatikan pada template untuk mengurangi kebocoran data.
 - R2 object key memuat hash; API immutable download, channel stable dan beta terpisah metadata. Admin publish butuh Bearer token, file harus ada dan ukuran cocok. SHA benar dihitung CI; APK diverifikasi client. Publish tidak melakukan verifikasi signature APK di Worker.
 - FCM hanya untuk release, tidak ada analytics tracker atau upload transaksi.
 

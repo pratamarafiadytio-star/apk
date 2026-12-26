@@ -1,7 +1,7 @@
 name: nadi
 description: Personal planner dan pengelola kehidupan offline-first.
 publish_to: none
-version: 0.8.1+9
+version: 0.9.1+12
 environment:
   sdk: '>=3.6.0 <4.0.0'
 dependencies:
@@ -16,8 +16,6 @@ dependencies:
   path: ^1.9.1
   path_provider: ^2.1.5
   crypto: ^3.0.6
-  firebase_core: ^3.13.0
-  firebase_messaging: ^15.2.5
 dev_dependencies:
   flutter_test:
     sdk: flutter

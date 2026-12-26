@@ -6,7 +6,7 @@
     <application android:allowBackup="false" android:usesCleartextTraffic="false"
         android:label="Nadi"
         android:name="${applicationName}"
-        android:icon="@drawable/nadi_mark">
+        android:icon="@mipmap/nadi">
         <service android:name=".UpdateJob" android:exported="true" android:permission="android.permission.BIND_JOB_SERVICE" />
         <activity
             android:name=".MainActivity"
@@ -39,7 +39,6 @@
             android:authorities="${applicationId}.nadi.files" android:exported="false" android:grantUriPermissions="true">
           <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/nadi_file_paths" />
         </provider>
-        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="nadi_updates" />
     </application>
     <!-- Required to query activities that can process text, see:
          https://developer.android.com/training/package-visibility and

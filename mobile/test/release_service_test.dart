@@ -20,6 +20,21 @@ void main() {
       'valid release',
       () =>
           expect(ReleaseInfo.fromJson(metadata(), origin, 'stable').build, 7));
+  test('accepts the current ABI and rejects mismatched packages', () {
+    final matching = metadata()
+      ..['download_url'] =
+          'https://nadi.example.org/downloads/stable/7/$apkAbi';
+    expect(ReleaseInfo.fromJson(matching, origin, 'stable').build, 7);
+    final other = apkAbi == 'arm64-v8a' ? 'x86_64' : 'arm64-v8a';
+    expect(
+        () => ReleaseInfo.fromJson(
+            metadata()
+              ..['download_url'] =
+                  'https://nadi.example.org/downloads/stable/7/$other',
+            origin,
+            'stable'),
+        throwsFormatException);
+  });
   test(
       'rejects another origin',
       () => expect(

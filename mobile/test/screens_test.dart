@@ -1,21 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nadi/screens.dart';
+import 'package:nadi/navigation.dart';
 
 void main() {
-  testWidgets('tour, validation, then English home on a small screen',
+  testWidgets(
+      'persistent navigation handles taps and dragging on narrow screens',
       (tester) async {
     tester.view.physicalSize = const Size(320, 568);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
     String result = '';
-    await tester.pumpWidget(MaterialApp(
-        home: Scaffold(
-            body: Welcome(
-                initial: const {},
-                onCancel: () {},
-                onFinish: (name, lang) => result = '$lang:$name'))));
     Future<void> tap(String text) async {
       await tester.ensureVisible(find.text(text).first);
       await tester.pumpAndSettle();
@@ -23,36 +19,35 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tap('English');
-    await tap('Start tour');
-    await tap('Drink water');
-    expect(find.textContaining('100%'), findsOneWidget);
-    for (int i = 0; i < 5; i++) {
-      await tap('Next');
-    }
-    expect(find.text('Settings'), findsWidgets);
-    await tap('Finish tour');
-    await tester.enterText(find.byType(TextField), '  ');
-    await tester.pump();
-    expect(
-        tester.widget<FilledButton>(find.byType(FilledButton)).enabled, false);
-    await tester.enterText(find.byType(TextField), '  Ana  ');
-    await tester.pump();
-    await tap('Go to Home');
-    expect(result, 'en:Ana');
+    await tester
+        .pumpWidget(const MaterialApp(home: Scaffold(body: SplashScreen())));
+    await tester.pump(const Duration(milliseconds: 800));
+    expect(find.byType(NadiMark), findsOneWidget);
     await tester.pumpWidget(MaterialApp(
-        home: HomeScreen(data: const {
-      'language': 'en',
-      'date': 'Friday',
-      'name': 'Ana',
-      'tasks': [],
-      'done': 0,
-      'total': 0,
-      'balance': 'Rp 0',
-      'due': 0
-    }, open: (s) => result = s, toggle: (_) {})));
+        home: Scaffold(
+            bottomNavigationBar: NadiDock(
+                route: 'home',
+                data: const {'language': 'en'},
+                open: (s) => result = s))));
     await tester.pumpAndSettle();
+    for (int i = 0; i < 8; i++) {
+      await tap('Planner');
+      expect(result, 'planner');
+      await tap('Home');
+      expect(result, 'home');
+    }
+    await tap('Finance');
+    expect(result, 'finance');
+    await tap('Home');
+    expect(result, 'home');
     await tap('More');
     expect(result, 'more');
+    await tester.dragFrom(
+        tester.getCenter(find.text('Home')),
+        tester.getCenter(find.text('Finance')) -
+            tester.getCenter(find.text('Home')));
+    await tester.pumpAndSettle();
+    expect(result, 'finance');
+    expect(tester.takeException(), isNull);
   });
 }

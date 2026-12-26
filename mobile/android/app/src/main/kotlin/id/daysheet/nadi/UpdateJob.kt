@@ -11,15 +11,16 @@ import javax.net.ssl.HttpsURLConnection
 class UpdateJob : JobService() {
     companion object {
         private const val JOB = 8008
-        fun schedule(context: Context, url: String, enabled: Boolean) {
+        fun schedule(context: Context, url: String, enabled: Boolean, language: String) {
             val scheduler = context.getSystemService(JobScheduler::class.java)
             if (!enabled) {
                 scheduler.cancel(JOB)
                 context.getSystemService(NotificationManager::class.java).cancel(JOB)
                 return
             }
-            val data = PersistableBundle().apply { putString("endpoint", url) }
-            if (scheduler.getPendingJob(JOB)?.extras?.getString("endpoint") == url) return
+            val data = PersistableBundle().apply { putString("endpoint", url); putString("language", language) }
+            val pending = scheduler.getPendingJob(JOB)?.extras
+            if (pending?.getString("endpoint") == url && pending.getString("language") == language) return
             val request = JobInfo.Builder(JOB, ComponentName(context, UpdateJob::class.java))
                 .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
                 .setExtras(data).setPersisted(true)
@@ -50,10 +51,11 @@ class UpdateJob : JobService() {
                     build <= prefs.getInt("last", 0)) return@Thread
                 val open = Intent(this, MainActivity::class.java).apply { action = "id.daysheet.nadi.UPDATE" }
                 val tap = PendingIntent.getActivity(this, JOB, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
+                val english = params.extras.getString("language") == "en"
                 val note = Notification.Builder(this, "nadi_updates")
-                    .setSmallIcon(android.R.drawable.stat_sys_download_done)
-                    .setContentTitle("Nadi " + release.getString("version") + " tersedia")
-                    .setContentText("Ketuk untuk melihat detail pembaruan.")
+                    .setSmallIcon(R.drawable.nadi_foreground)
+                    .setContentTitle("Nadi " + release.getString("version") + (if (english) " is available" else " tersedia"))
+                    .setContentText(if (english) "Tap for update details." else "Ketuk untuk melihat detail pembaruan.")
                     .setAutoCancel(true).setContentIntent(tap).build()
                 manager.notify(JOB, note)
                 prefs.edit().putInt("last", build).apply()

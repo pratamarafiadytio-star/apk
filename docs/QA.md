@@ -14,6 +14,13 @@ Tes otomatis (Node 24): npm test — 5 skrip model/render v0.2-v0.5 + 4 kasus AP
 - [ ] Coba suara pengingat, termasuk mode senyap. Kolom tanggal hanya muncul untuk jadwal satu kali.
 - [ ] Cek perubahan durasi dari jam mulai dan selesai, kolom jam saat kalender digeser, dan pembagian waktu untuk tugas bersamaan.
 - [ ] Pastikan keuangan menolak pemasukan dan pengeluaran tanpa kategori. Ubah transaksi di riwayat dan periksa saldo kedua dompet.
+- [ ] Hapus transaksi biasa, batalkan konfirmasi lalu ulangi sampai selesai. Pastikan transfer mengembalikan kedua saldo dan gagal tanpa perubahan bila dana penerima sudah terpakai. Coba hapus dompet kosong serta dompet yang masih terhubung.
+- [ ] Dengan 1.000 transaksi, uji tombol Tampilkan lagi pada Riwayat dan Detail dompet. Periksa halaman pertama memuat 30 transaksi.
+- [ ] Coba dropdown, warna dan tanggal di kedua bahasa dan mode gelap. Di Koleksi, pastikan fokus pencarian mengelilingi seluruh kolom.
+- [ ] Buat kebiasaan hari ini. Pastikan tanggal kemarin kosong dan perubahan nama besok tidak memundurkan tanggal mulai. Periksa catatan lama setelah migrasi.
+- [ ] Periksa durasi tugas 59, 60, 90 dan 180 menit. Pastikan jam dan menit mengikuti bahasa pilihan.
+- [ ] Uji PIN lama saat memutakhirkan aplikasi. Pastikan PIN baru memerlukan enam digit dan konfirmasi yang cocok.
+- [ ] Di Android, aktifkan biometrik dengan PIN dan verifikasi sistem. Uji batal, sidik jari salah, berhasil, aplikasi masuk latar belakang, dan perangkat tanpa biometrik. Ganti PIN lalu pastikan biometrik harus diaktifkan ulang.
 - [ ] Simpan gender, tanggal lahir dan karakter. Buat PIN di Pengaturan, pastikan tetap di sana. Uji PIN salah dan benar saat buka ulang dan setelah kembali dari latar belakang.
 - [ ] Pilih beberapa genre, filter koleksi, ganti grafik ke penulis dan pilih tiga buku favorit. Periksa kembali setelah aplikasi dibuka ulang.
 - [ ] Reading: penulis baru/autocomplete, upload cover JPG/PNG/WebP, edit status dan tanggal, halaman terakhir, kutipan/catatan, rating. Target buku sinkron.

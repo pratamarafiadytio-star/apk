@@ -16,9 +16,9 @@ function nadiSummary(){
   balance:money(totalCash()-totalLocked()),due:dueSoon().length};
 }
 function notifyFlutter(){
- if(nadiAttached)v6Request('screen',{page,appearance:nadiAppearance(),ready:!appLocked&&!!state.prefs.onboarded,guide:!!guideMode,modal:!!$('#modal')?.firstElementChild});
+ if(nadiAttached)v6Request('screen',{page,appearance:nadiAppearance(),ready:!appLocked&&!!state.prefs.onboarded,guide:!!guideMode,modal:!!activePicker||!!$('#modal')?.firstElementChild});
 }
-function nadiAttach(){nadiAttached=true;notifyFlutter()}
+function nadiAttach(){nadiAttached=true;notifyFlutter();syncBiometric()}
 const nadiRender=render;
 render=function(){
  if(appLocked){notifyFlutter();return}
@@ -26,7 +26,7 @@ render=function(){
  notifyFlutter();
 };
 function nadiOpen(target){
- if(appLocked||guideMode)return;
+ if(appLocked||guideMode||activePicker)return;
  document.activeElement?.blur?.();
  if(target==='add'){closeModal();quickAdd()}
  else if(target==='task'){go('planner');editTask()}
@@ -36,7 +36,8 @@ function nadiOpen(target){
 }
 function nadiBack(){
  if(appLocked)return;
- if(guideMode)guideBack();
+ if(activePicker)closePicker();
+ else if(guideMode)guideBack();
  else if($('#modal')?.firstElementChild)closeModal();
  else if(page!=='home')go('home');
 }

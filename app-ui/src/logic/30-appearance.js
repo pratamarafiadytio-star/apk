@@ -52,7 +52,7 @@ function setTheme(){
  body.classList.toggle('dark',c.dark);
  let vals={'bg':c.bg,'surface':c.surface,'ink':c.ink,'muted':c.muted,'line':c.line,'soft':c.soft,'outer':c.outer,'hero':c.hero,'hero-end':c.heroEnd,'peach':c.peach,'accent':c.accent,'accent-raw':c.raw,'navtext':c.navtext,'font-family':fontCatalog.find(f=>f.id===p.font).family,'font-scale':p.textPt/12};
  for(let [k,v] of Object.entries(vals)){root.setProperty('--'+k,String(v));body.style.setProperty?.('--'+k,String(v))}
- let profile=$('#profile');if(profile)profile.textContent=profileAvatar();
+ let profile=$('#profile');if(profile)profile.innerHTML=profileAvatar();
  let clock=$('#deviceTime');if(clock)clock.textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
  let themeMeta=document.querySelector('meta[name="theme-color"]');themeMeta?.setAttribute?.('content',c.bg);
  updateStudio();

@@ -32,6 +32,18 @@ eq("moved.id===originalTx.id",true);
 q("recordTx(originalTx,moved)");
 eq("state.tx.length",q('beforeCount'));eq("wallet('w2').balance",q('beforeOther'));
 eq("walletLedger(testWid).opening",12000);eq("walletLedger(testWid).rows.at(-1).after",88000);q("walletDetails(testWid)");assert.match(get('#modal').innerHTML,/Saldo akhir saat ini/);assert.match(get('#modal').innerHTML,/Rp 88\.000/);
+// Deletion is atomic even if the receiving wallet has spent part of a transfer.
+q("globalThis.tempWallet={id:'temp',name:'Temp',balance:0};state.wallets.push(tempWallet);globalThis.tempTransfer=recordTx({type:'transfer',wallet:testWid,to:'temp',date:TODAY,amount:40000})");
+assert.throws(()=>q("deleteWallet(tempWallet)"),/terhubung/);
+q("globalThis.tempExpense=recordTx({type:'expense',cat:'c2',wallet:'temp',amount:1000,date:TODAY})");
+assert.throws(()=>q("deleteTransaction(tempTransfer)"),/Saldo/);
+eq("wallet(testWid).balance",48000);eq("tempWallet.balance",39000);
+q("deleteTransaction(tempExpense);deleteTransaction(tempTransfer)");
+eq("wallet(testWid).balance",88000);eq("tempWallet.balance",0);
+assert.throws(()=>q("deleteTransaction(tempTransfer)"));
+q("deleteWallet(tempWallet)");eq("wallet('temp')",undefined);
+eq("taskDurationText(180)",'3 jam');eq("taskDurationText(61)",'1 jam 1 menit');
+eq("taskDurationText(59)",'59 menit');
 q("globalThis.a=state.invests[0];investWithdraw(a.id)");e=entryData({amount:'217.000',wallet:q('testWid'),date:q('TODAY'),basisMode:'auto',note:'Cair sebagian'},[{name:'amount',value:'217.000',min:'1',max:'1085000'}]);await e.onsubmit(event());eq("a.value",868000);eq("a.capital",800000);eq("a.withdrawn",217000);eq("a.realized",17000);eq("wallet(testWid).balance",305000);eq("state.tx.at(-1).type",'investment_withdraw');eq("investStats(a).total",85000);eq("walletLedger(testWid).rows.at(-1).after",305000);
 q("investWithdraw(a.id)");e=entryData({amount:'868.000',wallet:q('testWid'),date:q('TODAY'),basisMode:'auto'},[{name:'amount',value:'868.000',min:'1',max:'868000'}]);await e.onsubmit(event());eq("a.value",0);eq("a.capital",0);eq("a.withdrawn",1085000);eq("a.realized",85000);eq("wallet(testWid).balance",1173000);
 q("go('finance');setFinance('Investasi')");assert.match(get('#main').innerHTML,/Tarik dana/);assert.match(get('#main').innerHTML,/Total ditarik/);

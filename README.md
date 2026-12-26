@@ -1,5 +1,5 @@
 # Nadi — Personal Life Planner
-**v0.9.1 / build 12 / Android 10+ / Daysheet**
+**v0.9.2 / build 13 / Android 10+ / Daysheet**
 
 Nadi menyatukan keuangan, tugas, kebiasaan, membaca, jurnal, target tahunan, dan Ramadhan. Proyek ini berisi aplikasi Android dan pratinjau desain. Situs unduhan dan API rilis di web_pa menggunakan Cloudflare Pages, R2 dan D1.
 
@@ -92,7 +92,7 @@ Lihat [panduan rilis](release/README.md). Worker dan web aktif ada di ../web_pa.
 
 ## 5. Privasi dan data
 
-Aplikasi menyimpan fungsi/data pengguna di perangkat (WebView localStorage + snapshot recovery SQLite terbatas). Cloudflare D1/R2 hanya untuk rilis publik, bukan transaksi, journal, atau akun pengguna. Backup/restore JSON dan PDF ada pada menu terkait. Data dapat hilang saat uninstall, clear data perangkat, atau penyimpanan rusak: buat backup. PIN di Pengaturan mengunci tampilan saat aplikasi dibuka atau kembali dari latar belakang. Jika sebelumnya sudah ada PIN jurnal, gunakan PIN yang sama. Data lokal dan cadangan tetap tidak terenkripsi. Ekspor PDF jurnal ada di Jurnal → Arsip. Pengingat aktivitas dan suara pilihan berjalan selama aplikasi aktif, sesuai izin audio perangkat. Notifikasi pembaruan opsional menggunakan Android JobScheduler. Belum ada sinkronisasi cloud/akun multi-device.
+Aplikasi menyimpan fungsi/data pengguna di perangkat (WebView localStorage + snapshot recovery SQLite terbatas). Cloudflare D1/R2 hanya untuk rilis publik, bukan transaksi, journal, atau akun pengguna. Backup/restore JSON dan PDF ada pada menu terkait. Data dapat hilang saat uninstall, clear data perangkat, atau penyimpanan rusak: buat backup. PIN di Pengaturan mengunci tampilan saat aplikasi dibuka atau kembali dari latar belakang. PIN baru terdiri dari enam digit. Jika sebelumnya sudah ada PIN jurnal, gunakan PIN yang sama untuk masuk. Di Android, buka Pengaturan → PIN aplikasi → Aktifkan sidik jari / biometrik. Masukkan PIN lalu verifikasi lewat dialog Android. Setelah mengganti PIN, aktifkan kembali biometrik. Data lokal dan cadangan tetap tidak terenkripsi. Ekspor PDF jurnal ada di Jurnal → Arsip. Pengingat aktivitas dan suara pilihan berjalan selama aplikasi aktif, sesuai izin audio perangkat. Notifikasi pembaruan opsional menggunakan Android JobScheduler. Belum ada sinkronisasi cloud/akun multi-device.
 
 ## 6. Tes dan lisensi
 

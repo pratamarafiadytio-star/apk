@@ -1,0 +1,46 @@
+﻿/* One focus outline for the entire search field. */
+#deviceShell .v5-search{gap:10px;padding-inline:13px;min-height:46px;color:var(--muted);cursor:text}
+#deviceShell .v5-search svg{flex:none}
+#deviceShell .v5-search:focus-within{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
+#deviceShell .v5-search input:focus{outline:none!important;border:0;box-shadow:none!important}
+#deviceShell select[hidden],#deviceShell .option-list [hidden],#bioUnlock[hidden]{display:none!important}
+#deviceShell .pick-select-one{font:inherit;font-weight:600;min-height:46px;gap:6px;transition:border-color .12s,background .12s}
+.pick-select-one>span:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.pick-select-one .ic{transform:rotate(90deg);background-color:var(--accent);--icon-size:15px}
+.pick-select-one:active{background:var(--soft);border-color:var(--accent)}
+#entry .picker-trigger[aria-invalid=true],#entry .form-actions .error:not(:empty){border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+#entry .form-actions .error:not(:empty){border-radius:12px;padding:9px 12px;font-weight:600;color:var(--ink)}
+.select-panel #pickerBody{display:flex;flex-direction:column;overflow:hidden;padding-top:12px;gap:8px}
+.select-panel .option-query{flex:none}
+.option-list{display:flex;position:relative;flex-direction:column;gap:4px;overflow-y:auto;overscroll-behavior:contain;padding:3px;scrollbar-width:thin}
+.option-list button{flex:none;min-height:46px;border-radius:14px;display:flex;align-items:center;justify-content:space-between;text-align:left;color:var(--ink);font-weight:550;padding:10px 14px;gap:8px;border:1px solid transparent;overflow-wrap:anywhere}
+.option-list button .ic{visibility:hidden;flex:none}
+.option-list button[aria-pressed=true]{background:color-mix(in srgb,var(--accent) 13%,var(--surface));border-color:color-mix(in srgb,var(--accent) 50%,var(--line));font-weight:700}
+.option-list button[aria-pressed=true] .ic{visibility:visible;color:var(--accent)}
+.option-list button:active{background:var(--soft)}
+.option-list small{padding:12px}
+.delete-message{margin:12px 0;overflow-wrap:anywhere}
+#pickerApply.confirm-delete{background:#b82c4d;color:white}
+.wallet-wrap.card{padding:0;overflow:hidden}
+.wallet-wrap>.row-actions{margin:0 12px 12px;justify-content:flex-end}
+.wallet-wrap .wallet-item{color:inherit}
+.row-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px}
+.row-actions .ic,.edit-action .ic,#deleteEntry .ic{--icon-size:16px;flex:none}
+.link.edit-action,.trash-action,.round[onclick^=edit]{display:inline-flex;align-items:center;justify-content:center;gap:5px;background:color-mix(in srgb,var(--accent) 10%,var(--surface));color:var(--accent);border:1px solid color-mix(in srgb,var(--accent) 22%,var(--line));border-radius:14px;min-height:37px;padding:6px 11px;box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 15%,transparent);transition:transform .12s}
+.trash-action,#entry #deleteEntry{color:#bb3050;background:#fff0f3;border:1px solid #f0cad3;box-shadow:0 2px 0 #b02d481c}
+.dark .trash-action,.dark #entry #deleteEntry{color:#ffb4be;background:#482933;border-color:#694352}
+.trash-action{width:37px;padding:4px}
+.link.edit-action:active,.trash-action:active,.round[onclick^=edit]:active{transform:translateY(2px);box-shadow:none}
+.profile-art{width:88%;height:88%;max-width:54px;max-height:54px;display:block;margin:auto;flex:none}
+.avatar-choice span{border-radius:17px}
+.avatar-choice input:checked+span{box-shadow:0 0 0 2px var(--accent)}
+#deviceShell .pin-keys button{position:relative;overflow:hidden;isolation:isolate;border-radius:22px;border:1px solid var(--line);background:var(--bg);box-shadow:0 3px 0 var(--line);-webkit-tap-highlight-color:transparent;transition:transform .09s,box-shadow .09s,background .09s;display:grid;place-items:center}
+#deviceShell .pin-keys button:last-child,#deviceShell #bioUnlock{color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+#deviceShell .pin-keys button:active,#deviceShell #bioUnlock:active{background:var(--soft);box-shadow:none;transform:translateY(3px) scale(.97);border-color:var(--accent)}
+.pin-keys button:focus:not(:focus-visible){outline:none}
+.pin-dots i.filled{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 12%,transparent)}
+.pin-pad>.square{background:var(--soft);color:var(--accent)}
+#appLock{padding-block:20px}
+#entry .pin-pad{padding-bottom:4px}
+@media(max-height:650px){.pin-pad>.square{display:none}.pin-keys{margin-top:10px;gap:7px}.pin-dots{margin:12px 0}#unlockApp>b{margin-bottom:10px}}
+@media(prefers-reduced-motion:reduce){#deviceShell .pin-keys button,.edit-action,.trash-action{transition:none}}

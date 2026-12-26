@@ -16,6 +16,15 @@ import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
+    private val unlock by lazy { BiometricUnlock(this) }
+    override fun onStop() {
+        unlock.cancel()
+        super.onStop()
+    }
+    override fun onDestroy() {
+        unlock.dispose()
+        super.onDestroy()
+    }
     private var pendingPermission: MethodChannel.Result? = null
     private var channel: MethodChannel? = null
     override fun onNewIntent(intent: Intent) {
@@ -37,6 +46,11 @@ class MainActivity : FlutterActivity() {
         MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "id.daysheet.nadi/files")
             .also { channel = it }
             .setMethodCallHandler { call, result ->
+                if (call.method == "biometric") {
+                    unlock.request(call.argument<String>("mode") ?: "", call.argument<String>("salt") ?: "",
+                        call.argument<Boolean>("english") == true, result)
+                    return@setMethodCallHandler
+                }
                 if (call.method == "allowUpdates") {
                     if (Build.VERSION.SDK_INT >= 33 && checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS) != 0) {
                         if (pendingPermission != null) result.success(false)

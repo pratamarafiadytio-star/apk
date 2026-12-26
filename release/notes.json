@@ -1,9 +1,12 @@
 {
-  "version": "0.9.1",
+  "version": "0.9.2",
   "notes": [
-    "Perpindahan Beranda, Agenda, dan Keuangan menggunakan satu tampilan yang tetap aktif.",
-    "Tiga layar pengenalan, pengisian nama, tur aplikasi, dan sambutan baru.",
-    "Bahasa Indonesia dan Inggris tersedia di formulir, pengingat, templat jurnal, dan laporan PDF.",
-    "Coba pintasan tambah cepat selama tur tanpa menyimpan data contoh."
+    "Jika sudah punya PIN jurnal, gunakan PIN yang sama untuk membuka Nadi. Atur PIN dan profil di Pengaturan.",
+    "Pilih suara pengingat. Pengingat harian tidak lagi meminta tanggal.",
+    "Ubah transaksi manual di riwayat. Pemasukan dan pengeluaran wajib memiliki kategori.",
+    "Agenda menghitung durasi otomatis dan menampilkan grafik alokasi waktu. Kolom jam tetap terlihat saat kalender digeser.",
+    "Pilih tanggal di satu kalender untuk melihat progres, rentetan, dan rekor kebiasaan.",
+    "Pilih beberapa genre, filter koleksi, lihat grafik buku, dan pilih tiga buku favorit.",
+    "Kalender jurnal ada di Ringkasan dan ekspor PDF jurnal ada di Arsip."
   ]
 }

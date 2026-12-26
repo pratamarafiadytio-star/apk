@@ -210,8 +210,8 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
   Future<void> sendInfo() async {
     if (!pageReady) return;
     final info = {
-      'version': package?.version ?? '0.9.1',
-      'build': package?.buildNumber ?? '12',
+      'version': package?.version ?? '0.9.2',
+      'build': package?.buildNumber ?? '13',
       'channel': releaseChannel,
       'fcm': pushEnabled ? 'Aktif' : 'Nonaktif',
       'server': releases.origin?.host ?? 'Belum dikonfigurasi'
@@ -249,6 +249,24 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
             if (pushEnabled) await scheduleUpdates(true);
           }
           if (screen == 'modules' && route == 'home') checkWhenActive();
+          break;
+        case 'biometric':
+          final request = d['request'] as int;
+          String result;
+          try {
+            result = await files.invokeMethod<String>('biometric', {
+                  'mode': d['mode'],
+                  'salt': d['salt'],
+                  'english': d['english'] == true,
+                }) ??
+                '';
+          } catch (_) {
+            result = 'unavailable';
+          }
+          if (mounted && pageReady) {
+            await web.runJavaScript(
+                'biometricResult($request,${jsonEncode(result)})');
+          }
           break;
         case 'saveSnapshot':
           await store.save(d['state'] as String);
@@ -504,6 +522,7 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) => Scaffold(
         bottomNavigationBar: screen == 'modules' &&
+                !modalOpen &&
                 MediaQuery.viewInsetsOf(context).bottom == 0 &&
                 loadError == null
             ? SafeArea(

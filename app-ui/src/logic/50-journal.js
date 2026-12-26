@@ -26,7 +26,7 @@ async function pinHashV5(pin,salt){req(globalThis.crypto?.subtle,'Kunci PIN meme
 function journalPinSettings(){
  if(state.journalMeta.pin){
   sheet('PIN aplikasi','<div class="stack">'+v5Btn('Ganti PIN','configurePin',['change'],'full')+
-   v5Btn('Nonaktifkan kunci','configurePin',['off'],'outline full')+'</div>');
+   biometricSettings()+v5Btn('Nonaktifkan kunci','configurePin',['off'],'outline full')+'</div>');
  }else configurePin('create');
 }
 function configurePin(action){
@@ -35,11 +35,11 @@ function configurePin(action){
  if(action!=='off')steps.push(['pin','Buat PIN baru'],['repeat','Ulangi PIN baru']);
  pinForm(action==='off'?'Nonaktifkan kunci':'PIN aplikasi',steps,'PIN mengunci tampilan aplikasi. Data dan cadangan tetap tidak terenkripsi.',async v=>{
   if(action!=='create')await verifyPin(v.old);
-  if(action==='off'){delete state.journalMeta.pin;journalUnlocked=false;return}
+  if(action==='off'){resetBiometric();delete state.journalMeta.pin;journalUnlocked=false;return}
   await setJournalPinV5(v.pin,v.repeat);
  });
 }
-async function setJournalPinV5(pin,repeat){req(/^\d{4,8}$/.test(pin)&&pin===repeat,'PIN harus 4–8 digit dan sama.');req(globalThis.crypto?.subtle,'Web Crypto tidak tersedia.');let salt=Array.from(crypto.getRandomValues(new Uint8Array(16))),hash=await pinHashV5(pin,salt);state.journalMeta.pin={salt,hash};journalUnlocked=true;journalUnlockFailures=0;journalLockUntil=0}
+async function setJournalPinV5(pin,repeat){req(/^\d{6}$/.test(pin)&&pin===repeat,'PIN harus 6 digit dan sama.');req(globalThis.crypto?.subtle,'Web Crypto tidak tersedia.');let salt=Array.from(crypto.getRandomValues(new Uint8Array(16))),hash=await pinHashV5(pin,salt);if(state.journalMeta.pin)resetBiometric();state.journalMeta.pin={salt,hash,digits:6};journalUnlocked=true;journalUnlockFailures=0;journalLockUntil=0}
 async function verifyPin(value){
  req(Date.now()>=journalLockUntil,'Terlalu banyak percobaan. Tunggu 30 detik.');
  const pin=state.journalMeta.pin;
@@ -48,6 +48,7 @@ async function verifyPin(value){
   if(++journalUnlockFailures>=5){journalLockUntil=Date.now()+30000;journalUnlockFailures=0}
   throw Error('PIN salah.');
  }
+ if(!pin.digits)pin.digits=value.length;
  journalUnlockFailures=0;journalLockUntil=0;
 }
 function unlockJournalV5(){
@@ -61,7 +62,7 @@ function journal(){applyStickers();if(journalIsLocked())return hdr('Journal & Mo
  let body='',j=state.journals[journalDate]||{mood:-1,tags:[],text:''};
  if(journalView==='Ringkasan')body=journalDashboardV5();
  else if(journalView==='Arsip')body='<div class="card stack">'+v5Search('journalQuery',journalQuery,'Cari kata atau pemicu','updateJournalSearch')+'<div class="grid2"><label class="field">Dari<input type="date" value="'+esc(journalFrom)+'" onchange="updateJournalRange(\'from\',this.value)"></label><label class="field">Sampai<input type="date" value="'+esc(journalTo)+'" onchange="updateJournalRange(\'to\',this.value)"></label></div></div><div class="v5-top" id="journalArchiveV5">'+journalArchiveV5()+'</div>';
- else body='<div class="card"><div class="row between"><button class="round" aria-label="Hari sebelumnya" onclick="journalDateStep(-1)">'+glyph('ChevronLeft')+'</button><h3>'+fmt(journalDate,{day:'numeric',month:'long',year:'numeric'})+'</h3><button class="round" aria-label="Hari selanjutnya" onclick="journalDateStep(1)">'+glyph('ChevronRight')+'</button></div><input type="date" value="'+esc(journalDate)+'" aria-label="Pilih tanggal jurnal" onchange="selectJournalDate(this.value)" style="margin-top:8px"></div>'+section('Bagaimana perasaanmu?','<div class="card"><div class="row between sticker-head"><h3>Tema stiker</h3>'+v5Link(stickerPack().name,'editStickers')+'</div><div class="v5-moods">'+v5moods.map(([emoji,label,color],i)=>'<button type="button" aria-pressed="'+(j.mood===i)+'" class="v5-mood '+(j.mood===i?'active':'')+'" style="--mood-color:'+color+'" onclick="setMood('+i+')"><span>'+emoji+'</span><small>'+label+'</small></button>').join('')+'</div><div class="divider"></div><div class="row between"><h3>Faktor pemicu</h3>'+v5Link('Kelola','manageTriggersV5')+'</div><div class="d-flex v5-top">'+state.journalMeta.triggers.map(t=>'<button class="tag '+(j.tags.includes(t)?'on':'')+'" aria-pressed="'+j.tags.includes(t)+'" onclick="'+v5Action('toggleTag',t)+'">'+esc(t)+'</button>').join('')+'</div></div>')+section('Refleksi hari ini','<div class="card stack"><div class="row between"><small>Tulis bebas atau pakai template.</small>'+v5Btn('Template','openTemplatesV5')+'</div><textarea id="journalText" class="v5-journal-text" placeholder="Apa yang ingin kamu ceritakan hari ini?" aria-label="Isi jurnal" oninput="autoJournalText(this.value)">'+esc(j.text)+'</textarea><div class="row between"><small id="journalSaved">Tersimpan otomatis · lokal</small>'+v5Link('Hapus catatan','deleteJournalV5')+'</div></div>')+section('Aktivitas pada tanggal ini',v5Metrics([['Tugas selesai',tasksFor(journalDate).filter(t=>t.done).length],['Habit selesai',completedHabits(journalDate)]]));
+ else body='<div class="card"><div class="row between"><button class="round" aria-label="Hari sebelumnya" onclick="journalDateStep(-1)">'+glyph('ChevronLeft')+'</button><h3>'+fmt(journalDate,{day:'numeric',month:'long',year:'numeric'})+'</h3><button class="round" aria-label="Hari selanjutnya" onclick="journalDateStep(1)">'+glyph('ChevronRight')+'</button></div><input type="date" value="'+esc(journalDate)+'" required aria-label="Pilih tanggal jurnal" onchange="selectJournalDate(this.value)" style="margin-top:8px"></div>'+section('Bagaimana perasaanmu?','<div class="card"><div class="row between sticker-head"><h3>Tema stiker</h3>'+v5Link(stickerPack().name,'editStickers')+'</div><div class="v5-moods">'+v5moods.map(([emoji,label,color],i)=>'<button type="button" aria-pressed="'+(j.mood===i)+'" class="v5-mood '+(j.mood===i?'active':'')+'" style="--mood-color:'+color+'" onclick="setMood('+i+')"><span>'+emoji+'</span><small>'+label+'</small></button>').join('')+'</div><div class="divider"></div><div class="row between"><h3>Faktor pemicu</h3>'+v5Link('Kelola','manageTriggersV5')+'</div><div class="d-flex v5-top">'+state.journalMeta.triggers.map(t=>'<button class="tag '+(j.tags.includes(t)?'on':'')+'" aria-pressed="'+j.tags.includes(t)+'" onclick="'+v5Action('toggleTag',t)+'">'+esc(t)+'</button>').join('')+'</div></div>')+section('Refleksi hari ini','<div class="card stack"><div class="row between"><small>Tulis bebas atau pakai template.</small>'+v5Btn('Template','openTemplatesV5')+'</div><textarea id="journalText" class="v5-journal-text" placeholder="Apa yang ingin kamu ceritakan hari ini?" aria-label="Isi jurnal" oninput="autoJournalText(this.value)">'+esc(j.text)+'</textarea><div class="row between"><small id="journalSaved">Tersimpan otomatis · lokal</small>'+v5Link('Hapus catatan','deleteJournalV5')+'</div></div>')+section('Aktivitas pada tanggal ini',v5Metrics([['Tugas selesai',tasksFor(journalDate).filter(t=>t.done).length],['Habit selesai',completedHabits(journalDate)]]));
  return hdr('Journal & Mood','Ruang refleksi pribadi.',state.journalMeta.pin?v5Btn('Kunci','lockJournalV5',[],'small secondary'):'')+
   v5Tabs(['Hari ini','Ringkasan','Arsip'],journalView,'setJournalView')+body+
   (journalView==='Arsip'?'<div class="v5-export">'+v5Btn('Ekspor laporan PDF','personalReportForm',['journal'],'outline full')+'</div>':'');

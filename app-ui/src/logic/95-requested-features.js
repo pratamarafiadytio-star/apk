@@ -268,7 +268,26 @@ function v7NavCapsule(nav){
 }
 let v7LastPage='';
 const v7BaseRender=render;
+// Views replace the tab row on every render. Keep its offset, revealing the active tab when needed.
+const tabOffsets=new Map();
+function rememberTabs(route){
+ if(!route)return;
+ const tabs=$('#main')?.querySelectorAll?.('.tabs,.v5-tabs');
+ if(tabs?.length)tabOffsets.set(route,Array.from(tabs,t=>t.scrollLeft));
+}
+function restoreTabs(route){
+ const rows=$('#main')?.querySelectorAll?.('.tabs,.v5-tabs');
+ rows?.forEach((row,i)=>{
+  const active=row.querySelector('.active');
+  if(!active||row.scrollWidth<=row.clientWidth)return;
+  row.scrollLeft=tabOffsets.get(route)?.[i]||0;
+  const r=row.getBoundingClientRect(),a=active.getBoundingClientRect();
+  if(a.left<r.left)row.scrollLeft+=a.left-r.left-8;
+  else if(a.right>r.right)row.scrollLeft+=a.right-r.right+8;
+ });
+}
 function v7RenderFrame(previous,animateFallback){
+ rememberTabs(previous);
  v7BaseRender();v7LastPage=page;
  let main=$('#main');if(main){
   main.setAttribute?.('data-page',page);
@@ -278,6 +297,8 @@ function v7RenderFrame(previous,animateFallback){
   }
  }
  v7NavCapsule($('#nav'));v7TranslateDom(document.body);
+ // The full pass above already covered these pending DOM mutations.
+ labelObserver?.takeRecords();restoreTabs(page);
 }
 render=function(){
  let previous=v7LastPage,changing=previous&&previous!==page;

@@ -10,6 +10,41 @@ function session(){
  return s=>vm.runInContext(s,ctx);
 }
 const q=session();
+const forms=session();
+forms("state.debts.push({...state.debts[0],id:'receipt',person:'Toko Salwa',type:'receivable'});payDebt('receipt')");
+const receipt=forms("$('#modal').innerHTML");
+assert.match(receipt,/entry-fields.*Dompet penerimaan.*Tanggal pembayaran.*Catatan.*form-actions/s);
+for(const [id,en] of [
+ ['Catat penerimaan piutang','Record receivable payment'],
+ ['Catat pembayaran hutang','Record debt payment'],
+ ['Sisa tagihan Rp 29.500.000','Outstanding amount Rp 29.500.000'],
+ ['Dompet pembayaran','Payment wallet'],['Dompet penerimaan','Receiving wallet'],
+ ['Saldo akhir perkiraan','Estimated closing balance'],
+ ['Saldo bebas pakai saat ini','Current available balance'],
+ ['Bebas pakai setelahnya','Available balance afterward'],
+ ['Nominal cicilan','Payment amount'],['Tanggal pembayaran','Payment date'],
+ ['Saldo dompet akan bertambah sesuai penerimaan.','The amount received will be added to this wallet.'],
+ ['Pilih warna','Choose color'],['Terapkan','Apply'],['Tabungan','Savings']
+]){
+ for(const lang of ['id','en','id']){
+  assert.equal(forms(`state.prefs.language='${lang}';v7TranslateText(${JSON.stringify(id)})`),lang==='id'?id:en);
+ }
+}
+forms("state.prefs.language='en';payDebt('receipt')");
+assert.equal(forms("walletEffect(activeFormTitle,'wallet').known"),true);
+assert.match(forms("fmt('2024-08-12',{month:'long'})"),/August/);
+assert.equal(forms("fieldValidationMessage({validity:{valueMissing:true}})"),"Please fill in this field.");
+forms("state.prefs.language='id'");
+assert.match(forms("fmt('2024-08-12',{month:'long'})"),/Agustus/);
+// A rerender retains the scroll offset, even if the active tab is off the first screen.
+forms(`globalThis.strip={scrollLeft:180,scrollWidth:700,clientWidth:320,
+ getBoundingClientRect:()=>({left:0,right:320}),
+ querySelector:()=>({getBoundingClientRect:()=>({left:460-strip.scrollLeft,right:550-strip.scrollLeft})})};
+ $('#main').querySelectorAll=()=>[strip];rememberTabs('finance');strip.scrollLeft=0;restoreTabs('finance')`);
+assert.ok(forms("strip.scrollLeft>=230 && strip.scrollLeft<=460"));
+const offset=forms("strip.scrollLeft");
+forms("rememberTabs('finance');strip.scrollLeft=0;restoreTabs('finance')");
+assert.equal(forms("strip.scrollLeft"),offset);
 q("state.tasks=[{id:'a',title:'Tidur',date:TODAY,start:'00:00',end:'08:00',est:480,category:'Istirahat',sub:[],done:false},{id:'b',title:'Kerja',date:TODAY,start:'06:00',end:'09:00',est:180,category:'Kerja',sub:[],done:false}];plannerView='Ringkasan';state.prefs.start='06:00';state.prefs.end='22:00'");
 const agenda=q('planner()');
 assert.match(agenda,/Waktu kosong · 24 jam/);
@@ -54,7 +89,7 @@ const habits=daily('habit()');
 assert.equal((habits.match(/class="v5-calendar"/g)||[]).length,1);
 assert.ok(!habits.includes(daily("state.habits[0].title")));
 assert.doesNotMatch(habits,/class="heat"/);
-daily("state.habits=[{id:'wake',title:'Bangun jam 6 WIB',frequency:'Harian',weekdays:range(7),unit:'kali',target:1,logs:[],counts:{}}]");
+daily("state.habits=[{id:'wake',createdOn:shift(TODAY,-1),title:'Bangun jam 6 WIB',frequency:'Harian',weekdays:range(7),unit:'kali',target:1,logs:[],counts:{}}]");
 const card=()=>daily('habitCard(state.habits[0])');
 assert.match(card(),/Harian · 1 kali/);
 assert.match(card(),/Kurangi progres.*0\/1 kali.*Tambah progres/);

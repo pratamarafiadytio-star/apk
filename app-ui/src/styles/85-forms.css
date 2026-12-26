@@ -1,0 +1,70 @@
+/* Only the fields scroll. Keep both actions in reach above the keyboard. */
+#modal .entry-sheet{display:flex;flex-direction:column;overflow:hidden;max-height:96%;padding:9px 16px max(8px,env(safe-area-inset-bottom,0px))}
+#modal .entry-sheet>.handle,#modal .entry-sheet>.heading{flex:none}
+#modal .entry-sheet>.handle{margin-bottom:7px}
+#modal .entry-sheet>.heading{margin:0 0 8px}
+#entry.form{display:flex;flex-direction:column;min-height:0;gap:0;margin:0;padding:0}
+.entry-fields{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;overflow-y:auto;overscroll-behavior:contain;padding:4px 3px 12px;margin-inline:-3px;scroll-padding-block:8px;scrollbar-width:thin}
+#entry .form-actions{position:static;flex:none;padding:8px 0 0;margin:0;grid-template-columns:minmax(0,1fr) auto}
+#entry .form-actions .error{grid-column:1/-1}
+#entry .form-actions .btn{min-height:46px}
+#entry #deleteEntry{padding-inline:16px}
+#entry .form-actions .btn:disabled{cursor:default}
+body:not(.native-mode) #modal .entry-sheet{padding-bottom:max(18px,env(safe-area-inset-bottom,0px))}
+body:not(.native-mode) #modal:not(:empty)~#homeIndicator{display:none}
+@media(max-height:420px){
+ #modal .entry-sheet{max-height:100%;padding-top:4px}
+ #modal .entry-sheet>.handle{display:none}
+ #modal .entry-sheet>.heading{margin:0}
+ #entry .form-actions .btn{min-height:40px}
+}
+
+/* Theme-aware pickers shared by dialogs, filters and settings. */
+#deviceShell input[hidden]{display:none!important}
+.picker-trigger{font-size:14px;font-weight:550;background:var(--bg);border:1px solid var(--line);border-radius:13px;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;min-width:0;min-height:45px;padding:9px 11px;text-align:left}
+.picker-trigger .ic{color:var(--accent);flex:none;--icon-size:17px}
+.picker-trigger.empty-value{color:var(--muted)}
+.picker-trigger.pick-color{justify-content:flex-start;gap:10px;margin-top:6px;padding:5px;font-variant-numeric:tabular-nums}
+.pick-color i{background:var(--swatch);height:32px;width:40px;border-radius:9px;border:1px solid var(--line)}
+.color-control .pick-color{width:auto;flex:none;margin:0}
+.color-control .pick-color span{display:none}
+.picker-trigger:focus-visible,.picker-panel button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+#pickerLayer:empty,.app-locked #pickerLayer{display:none}
+.picker-shade{position:fixed;inset:0;z-index:350;display:flex;padding:16px;background:color-mix(in srgb,var(--ink) 26%,#10101822);backdrop-filter:blur(4px);overscroll-behavior:contain}
+.picker-panel{margin:auto;background:var(--surface);color:var(--ink);width:min(100%,375px);border-radius:24px;border:1px solid var(--line);box-shadow:0 14px 48px #10092428;max-height:100%;padding:16px;display:flex;flex-direction:column}
+.picker-panel>.row,.picker-actions{flex:none}
+.picker-panel h2{font-size:18px}
+.picker-panel button:disabled{opacity:.34;cursor:default}
+#pickerBody{overflow-y:auto;min-height:0;margin-inline:-4px;padding:4px;overscroll-behavior:contain}
+.picker-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:10px;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.picker-actions .btn{min-height:44px}
+.picker-nav{margin:8px 0 10px}
+.picker-nav input,.picker-heading{color:var(--accent);background:var(--bg);border-radius:12px;text-align:center;font-size:14px;font-weight:700;min-height:40px;padding-inline:10px;max-width:65%}
+.picker-nav input{width:110px}
+.picker-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.picker-grid small{font-size:11px;font-weight:650;padding-block:5px}
+.picker-grid button{font-size:14px;min-height:39px;border-radius:12px;font-weight:550;touch-action:manipulation}
+.picker-grid button[aria-current]{color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.picker-grid button[aria-pressed=true]{color:var(--navtext);background:var(--accent);font-weight:700}
+.picker-grid.pick-months{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick-months button{background:var(--bg);min-height:44px}
+.picker-shortcuts{margin-top:10px}
+.picker-shortcuts button{min-height:36px}
+.picker-color-value{display:flex;align-items:stretch;gap:12px;margin:12px 0}
+#colorSample{flex:1;border-radius:15px;border:1px solid var(--line)}
+.picker-color-value label{width:49%;font-size:11px;font-weight:700;color:var(--muted)}
+#pickerHex{color:var(--ink);font-weight:650;letter-spacing:1px;margin-top:4px}
+#pickerHex[aria-invalid=true]{border-color:var(--danger)}
+.picker-palette{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin:16px 3px}
+.picker-palette button{height:36px;border-radius:12px;display:grid;place-items:center;box-shadow:inset 0 0 0 1px #80808038}
+.picker-palette button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.picker-palette button[aria-pressed=false] .ic{visibility:hidden}
+.picker-channel{display:grid;align-items:center;gap:12px;grid-template-columns:4em 1fr 2em;min-height:40px;font-size:13px;font-weight:600}
+.picker-channel output{text-align:right;font-variant-numeric:tabular-nums}
+.picker-channel input[type=range]{appearance:none;min-width:0;min-height:0;height:12px;border-radius:8px;border:1px solid var(--line);padding:0;margin:0;accent-color:var(--accent)}
+.picker-channel input[type=range]::-webkit-slider-thumb{appearance:none;background:var(--surface);border:3px solid var(--accent);box-shadow:0 1px 5px #0003;width:24px;height:24px;border-radius:50%}
+@media(max-width:360px){
+ .picker-shade{padding:10px}
+ .picker-panel{padding:12px}
+ .picker-trigger{font-size:12px;padding-inline:7px}
+}

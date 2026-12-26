@@ -10,7 +10,9 @@ function session(){
  return {q,eq,get,submit,ctx};
 }
 (async()=>{
- let a=session();a.q("obGoto(2);obName='Rafi Test';obChoice='keep';finishOnboarding(false);go('reading')");
+ let a=session();
+ // The mock has no dialog DOM. Simulate selecting Delete in the confirmation sheet.
+ a.q("confirmRemoval=(trigger,remove)=>{remove();save();closeModal();render()}");a.q("obGoto(2);obName='Rafi Test';obChoice='keep';finishOnboarding(false);go('reading')");
  assert.match(a.get('#main').innerHTML,/Statistik membaca/);a.eq('readingTotals().pages',380);a.eq('state.books[0].progressHistory.length',1);
  // Author master and new author from inside the book form.
  a.q("setReadView('Penulis');editAuthor()");assert.equal(await a.submit({name:'Penulis Uji',country:'Indonesia',bio:'Profil penulis'}),'');a.eq("state.authors.at(-1).name",'Penulis Uji');
@@ -24,9 +26,9 @@ function session(){
  a.q("bookProgress(bid)");await a.submit({current:'200',date:a.q('TODAY')});a.eq("state.books.find(b=>b.id===bid).status",'Selesai');a.eq("state.books.find(b=>b.id===bid).finish",a.q('TODAY'));a.eq("state.books.find(b=>b.id===bid).progressHistory.reduce((s,h)=>s+h.delta,0)",200);
  a.q("addNote(bid)");await a.submit({type:'Ringkasan bab',chapter:'Bab 1',page:'10',date:a.q('TODAY'),quote:'Kutipan test',note:'Ringkasan pribadi'});
  a.q("globalThis.nid=state.books.find(b=>b.id===bid).notes.at(-1).id;addNote(bid,nid)");await a.submit({type:'Catatan bab',chapter:'Bab 2',page:'20',date:a.q('TODAY'),quote:'',note:'Edit ringkasan'});a.eq("state.books.find(b=>b.id===bid).notes[0].note",'Edit ringkasan');
- a.q("addNote(bid,nid)");a.get('#deleteEntry').onclick();a.eq("state.books.find(b=>b.id===bid).notes.length",0);
+ a.q("addNote(bid,nid)");a.get('#deleteEntry').onclick({currentTarget:a.get('#deleteEntry')});a.eq("state.books.find(b=>b.id===bid).notes.length",0);
  a.q("filterAuthorV5(state.books.find(b=>b.id===bid).author)");assert.match(a.get('#main').innerHTML,/Buku test/);assert(!a.get('#main').innerHTML.includes('Atomic Habits'));
- a.q("bookDetailsV5(bid)");assert.match(a.get('#modal').innerHTML,/Aktivitas membaca/);a.q("editAuthor(state.books.find(b=>b.id===bid).author)");a.get('#deleteEntry').onclick();a.eq("state.books.find(b=>b.id===bid).author",'');
+ a.q("bookDetailsV5(bid)");assert.match(a.get('#modal').innerHTML,/Aktivitas membaca/);a.q("editAuthor(state.books.find(b=>b.id===bid).author)");a.get('#deleteEntry').onclick({currentTarget:a.get('#deleteEntry')});a.eq("state.books.find(b=>b.id===bid).author",'');
  a.eq("state.books.at(-1).genres.join(',')",'Fiksi,Fantasi,Fabel');
  a.q("setReadView('Koleksi');setGenreFilter('fabel')");
  assert.match(a.get('#main').innerHTML,/Buku test/);
@@ -39,8 +41,8 @@ function session(){
  a.q("setReadView('Ringkasan')");assert.match(a.q("bookChart()"),/Fabel/);
  a.q("setBookGrouping('author')");assert.match(a.q("bookChart()"),/James Clear/);
  a.q("go('settings');editProfile()");
- await a.submit({name:'Rafi Test',birthDate:'2000-01-01',gender:'male',character:'🐧'});
- a.eq('profileAvatar()','🐧');
+ await a.submit({name:'Rafi Test',birthDate:'2000-01-01',gender:'male',character:'star'});
+ assert.match(a.q('profileAvatar()'),/class="profile-art"/);
  // Journal: text autosave, mood, custom trigger and template, date filter, dashboard, PIN.
  a.q("go('journal');setMood(0);autoJournalText('Catatan pribadi uji');editTriggerV5()");await a.submit({name:'Proyek'});
  a.q("toggleTag('Proyek');editTemplateV5()");await a.submit({title:'Template test',body:'Fokus besok'});
@@ -51,6 +53,9 @@ function session(){
  a.q("setJournalView('Ringkasan')");
  assert.doesNotMatch(a.get('#main').innerHTML,/Ekspor laporan PDF|Pengaturan privasi|>Kalender<|journalPinSettings/);
  assert.match(a.get('#main').innerHTML,/Kalender suasana hati/);
+ for(const pin of ['1234','12345','1234567','12345678']){
+  await assert.rejects(a.q("setJournalPinV5('"+pin+"','"+pin+"')"),/6 digit/);
+ }
  a.q("go('settings');journalPinSettings()");assert.equal(await a.submit({pin:'123456',repeat:'123456'}),'');a.eq('page','settings');a.eq("journalUnlocked",true);assert.equal(a.q("state.journalMeta.pin.hash.length"),64);assert.notEqual(a.q("state.journalMeta.pin.hash"),'123456');
  a.q("go('journal');go('home');go('journal')");assert.match(a.get('#main').innerHTML,/Jurnal terkunci/);assert(!a.get('#main').innerHTML.includes('Catatan pribadi'));a.q("unlockJournalV5()");assert.match(await a.submit({pin:'0000'}),/PIN salah/);a.q("unlockJournalV5()");assert.equal(await a.submit({pin:'123456'}),'');a.eq('journalUnlocked',true);
  // Reading goals auto-sync, baseline, manual override, milestone (and PDF).
@@ -75,7 +80,7 @@ function session(){
  a.eq("wallet('w1').balance===cashBefore-20000",true);a.eq("ramStatsV5().sedekah",20000);a.q("globalThis.cid=ram().charities[0].id;editCharityV5(cid)");
  await a.submit({type:'Berbagi takjil',amount:'30.000',date:a.q('TODAY'),wallet:'w1',note:'Edit donasi'},[{name:'amount',value:'30.000',min:'1'}]);a.eq("state.tx.filter(t=>t.charityId===cid).length",1);a.eq("wallet('w1').balance===cashBefore-30000",true);
  a.q("editCharityV5(cid)");assert.match(await a.submit({type:'Berbagi takjil',amount:'99.999.999',date:a.q('TODAY'),wallet:'w1',note:''},[{name:'amount',value:'99.999.999',min:'1'}]),/Saldo bebas pakai tidak cukup/);a.eq("wallet('w1').balance===cashBefore-30000",true);a.eq("state.tx.filter(t=>t.charityId===cid).length",1);
- a.q("editCharityV5(cid)");a.get('#deleteEntry').onclick();a.eq("wallet('w1').balance===cashBefore",true);a.eq("state.tx.filter(t=>t.charityId===cid).length",0);
+ a.q("editCharityV5(cid)");a.get('#deleteEntry').onclick({currentTarget:a.get('#deleteEntry')});a.eq("wallet('w1').balance===cashBefore",true);a.eq("state.tx.filter(t=>t.charityId===cid).length",0);
  a.q("setRamTab('Rekap');ramReflectionV5('Refleksi uji')");assert.match(a.get('#main').innerHTML,/Perbandingan antar tahun/);
  a.q("editReminderV5()");await a.submit({title:'Baca malam',sound:'drop',module:'reading',frequency:'daily',date:a.q('TODAY'),time:'00:00',active:'yes'});a.eq("reminderDueV5(state.reminders.at(-1),TODAY,'20:00')",true);
  a.q("markReminderV5(state.reminders.at(-1).id,false)");a.eq("reminderDueV5(state.reminders.at(-1),TODAY,'20:00')",false);
@@ -83,7 +88,7 @@ function session(){
  a.q("go('journal');unlockJournalV5()");await a.submit({pin:'123456'});
  for(let mod of ['reading','journal','goals','ramadan','habit','planner']){let r=a.q(`personalReportLines('${mod}',{start:shift(TODAY,-50),end:TODAY,year:YEAR,ramYear:'1450',includeText:'no'})`);if(mod==='journal')assert(!JSON.stringify(r).includes('Catatan pribadi uji'));let bytes=a.q(`personalPdfBytes(personalReportNames['${mod}'],personalReportLines('${mod}',{start:shift(TODAY,-50),end:TODAY,year:YEAR,ramYear:'1450'}))`);assert.equal(Buffer.from(bytes).subarray(0,8).toString(),'%PDF-1.4');if(process.env.NADI_TEST_PDF_DIR)fs.writeFileSync(path.join(process.env.NADI_TEST_PDF_DIR,mod+'.pdf'),Buffer.from(bytes))}
  a.q("save()");let b=session();
- b.eq("state.prefs.birthDate",'2000-01-01');b.eq('profileAvatar()','🐧');
+ b.eq("state.prefs.birthDate",'2000-01-01');b.eq('state.prefs.character','star');
  b.eq("state.favoriteBooks[0]",a.q('bid'));b.eq('state.reminders.at(-1).sound','drop');
  b.eq("state.books.find(b=>b.title==='Buku test').current",200);b.eq("state.ramadan.years['1450'].reflection",'Refleksi uji');b.eq("state.goals.find(g=>g.title==='Target baca').milestones[0].done",true);b.eq("state.reminders.at(-1).title",'Baca malam');b.q("nadiOpen('journal');nadiBack()");b.eq("appLocked",true);assert.match(b.get('#appLock').innerHTML,/unlockApp/);assert.equal(b.get('#main').innerHTML,'');b.eq("nadiSummary().ready",false);
  b.get('#unlockApp').elements={pin:{value:'0000'}};

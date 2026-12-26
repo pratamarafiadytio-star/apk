@@ -761,7 +761,8 @@ Object.assign(v7Translations,{
  "Tidak ada hasil.": "No results.",
  "Pengeluaran hari ini": "Today’s expenses",
  "Lengkapi data yang wajib diisi.": "Complete the required fields.",
- "PIN harus 4–8 digit dan sama.": "Enter 4–8 matching digits.",
+ "PIN harus 6 digit dan sama.": "Enter 6 matching digits.",
+ "Pilih jenis kelamin": "Select gender",
  "Hapus catatan ini?": "Delete this note?",
  "Jurnal pribadi": "Private journal",
  "Hapus jurnal": "Delete journal",
@@ -891,7 +892,7 @@ Object.assign(v7Translations,{
  "PIN baru (untuk ganti)": "New PIN (to change)",
  "Ulangi PIN baru": "Repeat new PIN",
  "Aktifkan kunci jurnal": "Enable journal lock",
- "PIN 4–8 digit": "4–8 digit PIN",
+ "PIN 6 digit": "6 digit PIN",
  "Ulangi PIN": "Repeat PIN",
  "Buka jurnal pribadi": "Open private journal",
  "Buka dengan PIN": "Unlock with PIN",
@@ -1077,7 +1078,100 @@ Object.assign(v7Translations,{
  'Fiksi':'Fiction','Nonfiksi':'Nonfiction','Fantasi':'Fantasy','Romansa':'Romance','Misteri':'Mystery','Sejarah':'History','Biografi':'Biography',
  'Bisnis':'Business','Sains':'Science','Pengembangan diri':'Self-help','Komik':'Comics','Puisi':'Poetry','Religi':'Religion'
 });
+Object.assign(v7Translations,{
+ 'Catat pembayaran hutang':'Record debt payment','Catat penerimaan piutang':'Record receivable payment',
+ 'Catat penerimaan':'Record receipt','Dompet pembayaran':'Payment wallet','Dompet penerimaan':'Receiving wallet',
+ 'Nominal cicilan':'Payment amount',
+ 'Saldo akhir perkiraan':'Estimated closing balance','Bebas pakai setelahnya':'Available balance afterward',
+ 'Saldo dompet akan berkurang sesuai pembayaran.':'This payment will reduce the wallet balance.',
+ 'Saldo dompet akan bertambah sesuai penerimaan.':'The amount received will be added to this wallet.',
+ 'Edit detail hutang / piutang':'Edit debt or receivable','Edit detail':'Edit details','Riwayat pembayaran':'Payment history',
+ 'Belum ada cicilan/pembayaran.':'No payments yet.','Saldo akhir saat ini':'Current closing balance',
+ 'Alokasi tabungan':'Savings allocation','Catat transaksi':'Record transaction','Ringkasan mutasi':'Activity summary',
+ 'Saldo awal terhitung':'Calculated opening balance','Total masuk':'Total inflow','Total keluar':'Total outflow',
+ 'Riwayat saldo':'Balance history','Arsipkan':'Archive','Aktifkan kembali':'Reactivate',
+ 'Belum ada mutasi pada dompet ini.':'No transactions in this wallet yet.',
+ 'Saldo per mutasi dihitung berurutan berdasarkan tanggal transaksi dari catatan yang tersedia.':'Balances are calculated in date order using the available transactions.',
+ 'Setor dana tabungan':'Add to savings','Dompet penyimpanan':'Savings wallet',
+ 'Setor hanya mengunci saldo pada dompet ini. Saldo fisik tidak berkurang.':'A deposit reserves funds in this wallet. The total balance stays the same.',
+ 'Gunakan / tarik dana':'Use or withdraw savings','Tujuan penggunaan':'Purpose','Pencatatan keuangan':'How to record this withdrawal',
+ 'Tarik ke saldo bebas pakai (tanpa pengeluaran)':'Return funds to available balance','Gunakan dana (catat pengeluaran)':'Spend funds and record an expense',
+ 'Belum ada mutasi sejak data awal.':'No activity since the opening balance.','Penggunaan dana':'Funds spent',
+ 'Dana hanya dialokasikan, saldo fisik tetap.':'Funds are reserved. The total balance stays the same.',
+ 'Dicatat sebagai pengeluaran.':'Recorded as an expense.','Dana dibebaskan dari alokasi tabungan.':'Funds will be released from savings.',
+ 'Arus dana awal dicatat.':'The initial transaction will be recorded.','Transfer antar dompet':'Transfer between wallets',
+ 'Kategori pilihan':'Selected category','Hasil pencairan masuk ke dompet.':'The proceeds will be added to this wallet.',
+ 'Modal berpindah dari kas ke investasi.':'Cash will be moved into the investment.','Setoran modal awal dari dompet.':'Initial investment from this wallet.',
+ 'Tambah modal investasi':'Add investment capital','Nominal penambahan modal':'Additional capital','Sumber modal':'Source of funds',
+ 'Catat mandiri':'Record manually','Jika memakai dompet, saldo kas berkurang. Modal investasi bukan pengeluaran konsumsi.':'Funding an investment from this wallet reduces your cash balance without counting as spending.',
+ 'Update nilai portofolio':'Update portfolio value','Nilai pasar terkini':'Current market value',
+ 'Update nilai pasar tidak mengubah saldo kas, penarikan, atau modal.':'Updating the market value leaves cash, withdrawals and capital unchanged.',
+ 'nilai yang dapat dicairkan':'available to withdraw','Nominal pencairan':'Withdrawal amount','Catat mandiri / di luar dompet Nadi':'Record outside Nadi wallets',
+ 'Perhitungan modal dilepas':'Cost basis method','Otomatis (prorata dari nilai pasar)':'Automatic (proportional to market value)',
+ 'Masukkan modal dilepas yang sebenarnya':'Enter the actual cost basis','Modal dilepas':'Cost basis','Modal dilepas (Rp)':'Cost basis (Rp)',
+ 'Otomatis memperkirakan modal yang dilepas secara proporsional. Pilih manual jika memiliki data cost basis sebenarnya dari broker/platform.':'The automatic estimate uses a proportional cost basis. Choose manual entry if your broker provides the actual cost basis.',
+ 'Laba/rugi terealisasi':'Realized gain/loss','Laba / rugi terealisasi':'Realized gain/loss',
+ 'Aktivitas investasi':'Investment activity','Nilai pasar tersisa':'Remaining market value','Setor modal':'Add capital',
+ 'Nominal aktivitas':'Transaction amount','Nilai investasi tersisa':'Remaining investment value',
+ 'Profit / loss terealisasi transaksi ini':'Realized gain/loss on this withdrawal',
+ 'Nominal pencairan atau modal dilepas melebihi saldo aset.':'Withdrawal amount or cost basis exceeds the asset balance.',
+ 'Belum ada pembaruan.':'No updates yet.','Belum ada ulasan.':'No review yet.','Kutipan & catatan':'Quotes and notes',
+ 'Belum ada kutipan atau catatan.':'No quotes or notes yet.','Aktivitas membaca':'Reading activity','Ringkasan bab':'Chapter summary',
+ 'Catatan / ringkasan':'Notes or summary',
+ 'Progres dapat dikoreksi ke halaman yang lebih kecil. Statistik mencatat perubahan bersih, bukan menjumlah halaman terakhir setiap kali.':'You can correct the page number downward. Statistics use the net change in pages.',
+ 'Tidak ada deskripsi.':'No description.','Belum ada milestone.':'No milestones yet.','Mode progres':'Progress mode',
+ 'Sinkron otomatis':'Automatic sync','Override manual':'Manual override','Jenis periode':'Period type','Kuartalan':'Quarterly',
+ 'Tanggal target':'Target date','Kewajiban':'Requirement','Status pelaksanaan':'Completion status',
+ 'Tanggal wajib diisi saat menandai qadha selesai.':'Enter the date when marking a makeup fast as complete.',
+ 'Tahun target':'Goal year','Ekspor Goals Tahunan':'Export annual goals','Pilih warna':'Choose color','Terapkan':'Apply',
+ 'Merah':'Red','Hijau':'Green','Biru':'Blue','Kosongkan':'Clear','Pilih bulan':'Select month','Pilih tanggal':'Select date',
+ 'Bulan ini':'This month','Pilih tanggal jurnal':'Select journal date',
+ 'Buka Nadi untuk melihat pengingat.':'Open Nadi to view reminders.',
+ 'Berhasil disimpan':'Saved successfully','Menyimpan…':'Saving…',
+ 'Perubahan hanya aktif sesi ini. Ekspor cadangan sebelum menutup aplikasi.':'Changes will only last for this session. Export a backup before closing the app.',
+ 'Perubahan hanya aktif sesi ini.':'Changes will only last for this session.',
+ 'Lengkapi kolom yang wajib diisi.':'Please fill in all required fields.','Pratinjau langsung':'Live preview',
+ 'Edit kategori keuangan':'Edit financial category','Edit kategori tugas':'Edit task category',
+ 'Belum ada kategori.':'No categories yet.','Jenis transaksi tidak valid.':'Invalid transaction type.',
+ 'Edit target tabungan':'Edit savings goal','Edit aset investasi':'Edit investment',
+ 'Tambahkan dompet dulu.':'Add a wallet first.','Belum ada dana yang dapat ditarik.':'No funds available to withdraw.',
+ 'Dompet lama':'Previous wallet','Belum ada alokasi dana.':'No funds allocated yet.',
+ 'Belum ada alokasi tabungan.':'No savings allocated yet.','Gagal membuat PDF.':'Could not create PDF.',
+ 'Geser kalender ke samping untuk melihat hari lain.':'Swipe sideways to see other days.',
+ 'Seret ke slot':'Drag to a time slot','Durasi diperbarui':'Duration updated','Layar utama':'Main screen',
+ 'Setor investasi':'Investment deposit','Tarik investasi':'Investment withdrawal','Aset tidak tersedia.':'Asset unavailable.',
+ 'Tidak ada tugas terlambat.':'No overdue tasks.','Lihat agenda':'View schedule','Lihat target':'View goals',
+ 'Belum ada buku.':'No books yet.','Pratinjau sampul':'Cover preview','Negara belum diisi':'Country not specified',
+ 'Belum ada aktivitas.':'No activity yet.','Edit catatan':'Edit note','Ada jurnal':'Journal entry',
+ 'Tanpa mood':'No mood selected','Catatan mood':'Mood note','Tanggal akhir harus sesudah tanggal awal.':'End date must follow start date.',
+ 'Tersimpan otomatis · perangkat ini':'Autosaved on this device','Belum tersimpan permanen · ekspor cadangan':'Temporary changes · export a backup',
+ 'Belum ada pemicu.':'No triggers yet.','Edit pemicu':'Edit trigger','Pemicu mood baru':'New mood trigger','Isi nama pemicu.':'Enter a trigger name.',
+ 'Belum ada template.':'No templates yet.','Edit template':'Edit template','Masukkan PIN untuk membuka catatan dan statistik mood.':'Enter your PIN to see your entries and mood statistics.',
+ 'Belum ada tahun target.':'No goal years yet.','Pilih tabungan':'Choose savings','Semua portofolio':'All investments',
+ 'Semua habit':'All habits','Tautkan data':'Link data','Edit target tahunan':'Edit annual goal',
+ 'Saldo tabungan/investasi menggunakan nilai saat ini; bukan snapshot historis tahunan.':'Savings and investments show current balances. Past year-end balances may differ.',
+ 'Target manual':'Manual goal','Override manual menggantikan nilai otomatis sampai diaktifkan kembali.':'A manual value replaces the automatic value until you turn sync back on.',
+ 'Selesaikan milestone':'Complete milestone','Tanpa tenggat':'No deadline','Dicatat tercapai':'Marked as achieved',
+ 'Edit milestone':'Edit milestone','Tambah milestone':'Add milestone','Tercatat':'Recorded','Periode tidak valid.':'Invalid period.',
+ 'Ada catatan tilawah/sedekah di luar periode baru.':'Some readings or donations fall outside the new period.',
+ 'Edit amalan':'Edit practice','Tambah amalan sunnah':'Add optional practice','Gagal menyimpan · ekspor cadangan':'Could not save · export a backup',
+ 'Perlu dicatat':'Recording required','Tidak perlu':'Not required','Perlu ditinjau':'Review needed','Alasan belum dicatat':'No reason recorded',
+ 'Tanggal periode belum diatur':'Period dates not set','Edit aktivitas tilawah':'Edit Quran reading',
+ 'Periode berakhir. Target harian tidak dihitung lagi.':'The period has ended. Daily targets are no longer calculated.',
+ 'Target tercapai':'Goal reached','Belum cukup data':'Not enough data','Edit sedekah / zakat':'Edit donation or zakat',
+ 'Pengeluaran terhubung akan diganti, bukan ditambah dua kali. Hapus akan mengembalikan saldo dompet.':'This replaces the linked expense. Deleting it restores the wallet balance.',
+ 'Tanggal lama belum dicatat':'Previous date not recorded','Catat ibadah':'Record worship','Terhubung keuangan':'Linked to finance',
+ 'Belum ada riwayat.':'No history yet.','Sudah dibaca':'Read','Cadangan dipulihkan':'Backup restored',
+ 'File SQL berisi semua data lokal, termasuk jurnal dan informasi keuangan, tanpa enkripsi.':'The SQL file contains all local data, including journals and financial details, without encryption.',
+ 'Cadangan JSON berisi seluruh data lokal, termasuk isi jurnal dan informasi keuangan. File tidak terenkripsi. Lanjutkan ekspor?':'The JSON backup includes all local data, including journal entries and financial information. It is unencrypted. Continue?',
+ 'Preview internal':'Internal preview','Preview ini bukan APK yang terinstal. Update Manager berjalan pada Flutter Android setelah endpoint Cloudflare dikonfigurasi.':'Update checks are available in the installed Android app.'
+});
 const idLabels={
+ "Gender":"Jenis kelamin","Faces":"Wajah","Override manual":"Ganti secara manual","Mode progres":"Cara mencatat progres",
+ "Profit / loss terealisasi transaksi ini":"Laba atau rugi dari pencairan ini",
+ "Update nilai portofolio":"Perbarui nilai portofolio",
+ "Update nilai pasar tidak mengubah saldo kas, penarikan, atau modal.":"Memperbarui nilai pasar tidak mengubah saldo kas, penarikan, atau modal.",
+ "Otomatis memperkirakan modal yang dilepas secara proporsional. Pilih manual jika memiliki data cost basis sebenarnya dari broker/platform.":"Perhitungan otomatis memperkirakan modal secara proporsional. Pilih manual jika kamu mengetahui biaya perolehan sebenarnya.",
  "Habit Tracker": "Kebiasaan",
  "Reading Tracker": "Bacaan",
  "Journal & Mood": "Jurnal & suasana hati",
@@ -1145,12 +1239,31 @@ const idLabels={
 // Keep the source text for persistent elements when the language changes.
 const sourceLabels=new WeakMap();
 const enParts=[
+ [/^Jika penulis dihapus, (\d+) buku tetap ada tanpa tautan penulis\.$/,'Removing this author will unlink $1 books without deleting them.'],
+ [/^Tugas pada /,'Task at '],[/^Tanggal puasa: /,'Fasting date: '],[/^Hapus semua catatan periode /,'Delete all records for '],
+ [/^Jika memakai satuan juz, halaman dihitung sebagai estimasi berdasarkan (\d+) halaman per mushaf\.$/,'For juz entries, pages are estimated using a $1-page Quran.'],
+ [/^Estimasi penyelesaian: Target tercapai/,'Estimated completion: Goal reached'],
+ [/^Estimasi penyelesaian: Belum cukup data/,'Estimated completion: Not enough data'],
+ [/^Estimasi penyelesaian: (\d+) hari dengan laju rata-rata selama periode/,'Estimated completion: $1 days at the current pace'],
+ [/^(\d+) pengingat aktivitas jatuh tempo\. Buka ikon lonceng\./,'$1 reminders due. Tap the bell to see them.'],
+ [/^Tanggal tidak boleh sebelum pembaruan terakhir /,'Date cannot be before the last update '],
+ [/^Sisa tagihan /,'Outstanding amount '],[/^Sisa dari /,'Remaining out of '],
+ [/^Saldo total /,'Total balance '],[/^terkunci /,'reserved '],[/^Terkunci di /,'Reserved in '],
+ [/^Nominal awal /,'Original amount '],[/^sisa /,'remaining '],[/^Terkumpul /,'Saved '],
+ [/^Modal tersisa /,'Remaining capital '],[/^nilai Rp/,'value Rp'],[/^Riwayat /,'History · '],
+ [/^Nilai otomatis saat ini: /,'Current automatic value: '],[/^Qadha hari ke-/,'Makeup fast for day '],
+ [/^Dompet sumber: /,'Source wallet: '],[/^Dompet tujuan: /,'Destination wallet: '],
+ [/^Nominal minimum /,'Minimum amount '],[/^Nominal maksimal /,'Maximum amount '],
+ [/^Dana hutang dari /,'Borrowed from '],[/^Dana piutang ke /,'Loan to '],
+ [/^Bayar hutang: /,'Debt payment: '],[/^Terima piutang: /,'Payment received: '],
+ [/^Sedekah & zakat: /,'Charity & zakat: '],[/^Agenda /,'Schedule '],
+ [/^Qadha (\d+)/,'Makeup fast $1'],[/^Detail /,'Details · '],
  [/\b(\d+) dari (\d+) tugas & kebiasaan selesai\./g,'$1 of $2 tasks and habits completed.'],
  [/^(\d+) dari (\d+) target tercapai/,'$1 of $2 goals reached'],
  [/^(\d+) dari (\d+) buku selesai/,'$1 of $2 books finished'],
  [/^(\d+) dari (\d+) amalan dicatat/,'$1 of $2 practices recorded'],
  [/^(\d+) dari (\d+)/,'$1 of $2'],
- [/^Rekor (\d+) hari terjadwal/,'Best run: $1 scheduled days'],
+ [/^Rekor 1 hari terjadwal$/,'Best run: 1 scheduled day'],[/^Rekor (\d+) hari terjadwal/,'Best run: $1 scheduled days'],
  [/^Hari ke-(\d+)/,'Day $1'],[/^Hari (\d+)/,'Day $1'],[/^Malam (\d+)/,'Night $1'],
  [/^Progress tahun (\d+)/,'Progress in $1'],[/^Halaman tahun (\d+)/,'Pages in $1'],
  [/^Hari belum dicatat tidak dinilai sebagai selesai. (\d+) status qadha belum ditentukan\./,'Unrecorded days do not count as complete. $1 makeup decisions pending.'],
@@ -1159,7 +1272,7 @@ const enParts=[
  [/^Sisa waktu/,'Time left'],[/^Halaman ekuivalen/,'Equivalent pages'],
  [/^Target /,'Goal: '],[/^Terkunci /,'Locked '],[/^Bebas /,'Available '],[/^Dari /,'From '],[/^Warna #/,'Color #'],
  [/^Jatuh tempo /,'Due '],[/^Versi /,'Version '],[/^Ekspor /,'Export '],[/^Tambah /,'Add '],
- [/^Saldo /,'Balance '],[/^Hapus /,'Delete '],[/^Ubah /,'Change '],
+ [/^Saldo Rp/,'Balance Rp'],[/^Hapus /,'Delete '],[/^Ubah /,'Change '],
  [/\btugas hari ini \/ terlambat\b/g,'tasks due today or overdue'],[/\btugas\b/g,'tasks'],[/\bhabit\b/g,'habits'],
  [/\bprogres\b/g,'progress'],[/\bBelum dicatat\b/g,'Not recorded'],[/\bselesai\b/g,'completed'],[/\bbuku\b/g,'books'],
  [/\bhalaman\b/g,'pages'],[/\bhal\./g,'pages'],[/\bmenit\b/g,'min'],[/\bhari\b/g,'days'],[/\bjam\b/g,'hours'],
@@ -1167,13 +1280,14 @@ const enParts=[
  [/\bkategori\b/g,'categories'],[/\bcatatan\b/g,'notes'],[/\bdata lama\b/g,'previous data'],[/\bpuasa\b/g,'fasts'],
  [/\blewat tenggat\b/g,'past due'],[/\bsaldo aset mengikuti nilai saat ini\b/g,'balances use current asset values'],
  [/\bkhatam penuh\b/g,'full completions'],[/\bAmerika Serikat\b/g,'United States'],[/\bmilestone\b/g,'milestones'],
- [/\b1 books\b/g,'1 book'],[/\b1 times\b/g,'1 time'],[/\b1 pages\b/g,'1 page'],
+ [/\b1 (book|time|page|day|note|reminder)s\b/g,'1 $1'],[/\b1 completions\b/g,'1 completion'],
  [/\b(Jan|Feb|Mar|Apr|Mei|Jun|Jul|Agu|Sep|Okt|Nov|Des|Januari|Februari|Maret|Juni|Juli|Agustus|Oktober|Desember|Senin|Selasa|Rabu|Kamis|Jumat|Sabtu|Minggu)\b/g,m=>m==='Minggu'?'Sunday':v7Translations[m]||m]
 ];
 const idParts=[[/\bEdit\b/g,'Ubah'],[/\bhabit\b/g,'kebiasaan'],[/\bHabit\b/g,'Kebiasaan'],[/\bTemplate\b/g,'Templat'],[/\btemplate\b/g,'templat'],[/\bmilestone\b/g,'tahap'],[/\bStreak\b/g,'Rentetan'],[/\bProgress\b/g,'Progres'],[/\blu\b/g,'kamu'],[/\bstable\b/g,'stabil'],[/\bMood\b/g,'Suasana hati'],[/\bmood\b/g,'suasana hati'],[/\bJournal & Mood\b/g,'Jurnal dan suasana hati'],[/\bRamadan Tracker\b/g,'Ramadan'],[/\bGoals Tahunan\b/g,'Target tahunan'],[/\bUpdate\b/g,'Perbarui'],[/\bsubtask\b/g,'subtugas'],[/\bfilter\b/g,'penyaring'],[/\bbrowser\b/g,'peramban'],[/\bsnapshot\b/g,'catatan']];
 function localLabel(raw){
  const en=state.prefs.language==='en',dict=en?v7Translations:idLabels;
  if(Object.hasOwn(dict,raw))return dict[raw];
+ if(en&&raw.endsWith(' (Rp)')&&Object.hasOwn(dict,raw.slice(0,-5)))return dict[raw.slice(0,-5)]+' (Rp)';
  if(!/[a-z]/i.test(raw))return raw;
  return raw.split(' · ').map(part=>{
   if(Object.hasOwn(dict,part))return dict[part];
@@ -1220,15 +1334,17 @@ function v7TranslateDom(root=document.body){
   for(const attr of ['placeholder','aria-label','title','alt'])if(el.hasAttribute(attr))localizeNode(el,attr,el.getAttribute(attr),v=>el.setAttribute(attr,v))
  }
 }
+let labelObserver;
 if(typeof MutationObserver!=='undefined'&&document.body){
- new MutationObserver(records=>{
+ labelObserver=new MutationObserver(records=>{
   const roots=new Set();
   for(const r of records){
    if(r.type==='childList')for(const child of r.addedNodes)roots.add(child);
    else roots.add(r.target);
   }
   for(const root of roots)if(root.isConnected)v7TranslateDom(root);
- }).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt']})
+ });
+ labelObserver.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title','alt']})
 }
 if(typeof window.confirm==='function'){
  const originalConfirm=window.confirm.bind(window);

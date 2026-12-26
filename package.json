@@ -1,10 +1,15 @@
 {
   "name": "nadi-project",
-  "version": "0.9.2",
+  "version": "0.9.3",
   "private": true,
   "engines": {"node": ">=24"},
   "type": "module",
   "scripts": {
+    "r2:enable": "node scripts/auto-r2.mjs install",
+    "r2:disable": "node scripts/auto-r2.mjs uninstall",
+    "r2:status": "node scripts/auto-r2.mjs status",
+    "r2:retry": "node scripts/auto-r2.mjs retry",
+    "r2:verify": "node scripts/auto-r2.mjs verify",
     "build:ui": "node scripts/build-ui.mjs",
     "dev": "npm run preview",
     "preview": "node scripts/build-ui.mjs && node scripts/preview.mjs",

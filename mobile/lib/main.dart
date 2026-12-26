@@ -210,8 +210,8 @@ class _NadiHomeState extends State<NadiHome> with WidgetsBindingObserver {
   Future<void> sendInfo() async {
     if (!pageReady) return;
     final info = {
-      'version': package?.version ?? '0.9.2',
-      'build': package?.buildNumber ?? '13',
+      'version': package?.version ?? '0.9.3',
+      'build': package?.buildNumber ?? '14',
       'channel': releaseChannel,
       'fcm': pushEnabled ? 'Aktif' : 'Nonaktif',
       'server': releases.origin?.host ?? 'Belum dikonfigurasi'

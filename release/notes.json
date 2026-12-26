@@ -1,12 +1,11 @@
-{
-  "version": "0.9.2",
+﻿{
+  "version": "0.9.3",
   "notes": [
-    "Jika sudah punya PIN jurnal, gunakan PIN yang sama untuk membuka Nadi. Atur PIN dan profil di Pengaturan.",
-    "Pilih suara pengingat. Pengingat harian tidak lagi meminta tanggal.",
-    "Ubah transaksi manual di riwayat. Pemasukan dan pengeluaran wajib memiliki kategori.",
-    "Agenda menghitung durasi otomatis dan menampilkan grafik alokasi waktu. Kolom jam tetap terlihat saat kalender digeser.",
-    "Pilih tanggal di satu kalender untuk melihat progres, rentetan, dan rekor kebiasaan.",
-    "Pilih beberapa genre, filter koleksi, lihat grafik buku, dan pilih tiga buku favorit.",
-    "Kalender jurnal ada di Ringkasan dan ekspor PDF jurnal ada di Arsip."
+    "Buka Nadi dengan PIN baru enam digit atau aktifkan biometrik Android di Pengaturan. PIN lama tetap dapat digunakan.",
+    "Pilih karakter profil baru dan atur tanggal lahir serta jenis kelamin.",
+    "Ubah dan hapus transaksi dari riwayat. Nadi memeriksa kategori dan saldo sebelum menyimpan perubahan.",
+    "Pemilih tanggal, warna, dan daftar pilihan mengikuti tema. Tombol Simpan tetap di bawah dan tab aktif tetap terlihat.",
+    "Durasi tugas ditampilkan dalam jam dan menit. Kebiasaan baru hanya muncul sejak hari dibuat.",
+    "Penyempurnaan bahasa Indonesia dan Inggris serta pemuatan bertahap untuk riwayat yang panjang."
   ]
 }

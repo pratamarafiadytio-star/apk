@@ -5,7 +5,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
-val nadiKeyFile = rootProject.file("key.properties")
+val signingDir = System.getenv("NADI_SIGNING_DIR")?.let { file(it) } ?: rootProject.projectDir
+val nadiKeyFile = signingDir.resolve("key.properties")
 val nadiKeyProps = Properties()
 if (nadiKeyFile.exists()) nadiKeyFile.inputStream().use { nadiKeyProps.load(it) }
 if (System.getenv("NADI_RELEASE_BUILD") == "1" && !nadiKeyFile.exists()) {
@@ -18,7 +19,7 @@ android {
             create("release") {
                 keyAlias = nadiKeyProps.getProperty("keyAlias")
                 keyPassword = nadiKeyProps.getProperty("keyPassword")
-                storeFile = file(nadiKeyProps.getProperty("storeFile"))
+                storeFile = signingDir.resolve("app").resolve(nadiKeyProps.getProperty("storeFile")).normalize()
                 storePassword = nadiKeyProps.getProperty("storePassword")
             }
         }

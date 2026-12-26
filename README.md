@@ -1,5 +1,5 @@
 # Nadi — Personal Life Planner
-**v0.9.2 / build 13 / Android 10+ / Daysheet**
+**v0.9.3 / build 14 / Android 10+ / Daysheet**
 
 Nadi menyatukan keuangan, tugas, kebiasaan, membaca, jurnal, target tahunan, dan Ramadhan. Proyek ini berisi aplikasi Android dan pratinjau desain. Situs unduhan dan API rilis di web_pa menggunakan Cloudflare Pages, R2 dan D1.
 
@@ -88,7 +88,7 @@ Lihat [UI & modul](docs/UI-MODULES.md), [arsitektur dan batas](docs/ARCHITECTURE
 
 ## 4. Rilis lewat Cloudflare Daysheet
 
-Lihat [panduan rilis](release/README.md). Worker dan web aktif ada di ../web_pa. Folder cloudflare dan docs/CLOUDFLARE.md hanya referensi lama.
+Aktifkan upload kandidat dari laptop Windows dengan `npm run r2:enable` sekali per clone. Setelah push ke main, pantau `npm run r2:status` dan konfirmasi rilis di panel. Lihat [panduan rilis](release/README.md). Worker dan web aktif ada di ../web_pa. Folder cloudflare dan docs/CLOUDFLARE.md hanya referensi lama.
 
 ## 5. Privasi dan data
 

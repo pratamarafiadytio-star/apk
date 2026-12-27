@@ -1,0 +1,20 @@
+.finance-periods .v5-tabs{display:grid;grid-template-columns:1fr 1.45fr 1fr;white-space:normal}
+.finance-periods .v5-tab{padding:8px 2px;line-height:1.25;height:100%}
+.finance-total{min-width:0;overflow-wrap:anywhere}
+.finance-total .bar{margin:8px 0 5px}
+.finance-trends{font-variant-numeric:tabular-nums}
+.trend-filters .field{display:flex;flex-direction:column;justify-content:space-between;min-width:0}
+.trend-filters .picker-trigger span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.trend-income{--series:#268575}
+.trend-expense{--series:#cd6347}
+.trend-totals>div{min-width:0;overflow-wrap:anywhere}
+.trend-totals small{display:flex;align-items:center;gap:6px;margin-bottom:4px}
+.trend-totals small::before{content:"";background:var(--series);width:10px;height:10px;border-radius:3px;flex:none}
+.trend-totals b{font-size:calc(15px * var(--font-scale))}
+.trend-month{display:grid;grid-template-columns:3em minmax(0,1fr);gap:4px 6px;border-top:1px solid var(--line);padding:9px 0;font-size:calc(12px * var(--font-scale))}
+.trend-month>b{grid-row:span 2;align-self:center}
+.trend-month>div{display:grid;grid-template-columns:minmax(0,1fr) 48%;gap:6px;align-items:center;text-align:right;overflow-wrap:anywhere}
+.trend-track{background:var(--bg);height:9px;border-radius:5px;overflow:hidden}
+.trend-track i{display:block;min-width:2px;height:100%;background:var(--series);border-radius:inherit}
+.budget-row{text-align:left;overflow-wrap:anywhere}
+.budget-row>b{max-width:48%;text-align:right}

@@ -128,7 +128,8 @@ function readingTotals(year=readingYear,month=readingMonth){
  let h=state.books.flatMap(b=>(b.progressHistory||[]).map(x=>({...x,book:b.title}))),monthNet=V5Sum(h.filter(x=>x.date?.startsWith(month)),x=>x.delta),yearNet=V5Sum(h.filter(x=>x.date?.startsWith(String(year))),x=>x.delta);
  return {all:state.books.length,finished:state.books.filter(b=>b.status==='Selesai').length,reading:state.books.filter(b=>b.status==='Sedang baca').length,wish:state.books.filter(b=>b.status==='Wishlist').length,pages:V5Sum(state.books,b=>b.current),monthNet,yearNet,yearFinished:state.books.filter(b=>b.status==='Selesai'&&b.finish?.startsWith(String(year))).length,monthFinished:state.books.filter(b=>b.status==='Selesai'&&b.finish?.startsWith(month)).length,yearMonths:range(12).map(i=>V5Sum(h.filter(x=>x.date?.startsWith(year+'-'+String(i+1).padStart(2,'0'))),x=>x.delta)),history:h.sort((a,b)=>String(b.date).localeCompare(String(a.date)))}
 }
-function bookCoverV5(b,large=false){let url=/^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(b.cover||'')?b.cover:'';return '<div class="v5-cover '+(large?'large':'')+'">'+(url?'<img src="'+esc(url)+'" alt="Sampul '+esc(b.title)+'">':'<span>'+glyph('BookOpen')+'</span><b>'+esc(b.title.slice(0,32))+'</b>')+'</div>'}
+function bookCoverUrl(b){return /^data:image\/(?:jpeg|png|webp);base64,[a-z0-9+/=]+$/i.test(b.cover||'')?b.cover:''}
+function bookCoverV5(b,large=false){let url=bookCoverUrl(b);return '<div class="v5-cover '+(large?'large':'')+'">'+(url?'<img src="'+esc(url)+'" alt="Sampul '+esc(b.title)+'">':'<span>'+glyph('BookOpen')+'</span><b>'+esc(b.title.slice(0,32))+'</b>')+'</div>'}
 function bookStatusV5(s){return ({'Wishlist':'Wishlist','Sedang baca':'Currently reading','Selesai':'Finished'})[s]||s}
 function bookCardV5(b){let progress=pct(b.current,b.pages),a=authorOf(b);return '<div class="card v5-book"><div class="row v5-book-row">'+bookCoverV5(b)+'<div class="grow"><div class="d-flex" style="gap:5px">'+v5Pill(bookStatusV5(b.status),b.status==='Selesai'?'':'neutral')+(b.rating>0?v5Pill('★ '+b.rating+'/5'):'')+'</div><button class="v5-title-button" onclick="'+v5Action('bookDetailsV5',b.id)+'"><h3 translate="no">'+esc(b.title)+'</h3></button><small>'+esc(a?.name||'Penulis belum dipilih')+'</small>'+genreTags(b)+'<div class="row between" style="margin-top:8px"><small>'+fmtN(b.current)+' / '+fmtN(b.pages)+' hal.</small><b>'+progress+'%</b></div>'+bar(progress)+'</div></div><div class="v5-actions">'+v5Btn('Progres','bookProgress',[b.id]) +v5Link('Detail','bookDetailsV5',b.id)+v5Link('Edit','editBook',b.id)+'</div></div>'}
 function bookListV5(){let list=state.books.filter(b=>(!genreFilter||b.genres.some(g=>keyText(g)===genreFilter))&&(bookFilter==='Semua'||b.status===bookFilter)&&(!authorFilter||b.author===authorFilter)&&keyText(b.title+' '+(authorOf(b)?.name||'')).includes(keyText(readSearch)));if(readSort==='Judul A–Z')list.sort((a,b)=>a.title.localeCompare(b.title,'id'));else if(readSort==='Progres')list.sort((a,b)=>pct(b.current,b.pages)-pct(a.current,a.pages));else list.sort((a,b)=>String(b.updated).localeCompare(String(a.updated)));return v5List(list.map(bookCardV5),'Tidak ada buku yang sesuai. Tambahkan buku atau ubah filter.')}
@@ -146,22 +147,114 @@ function editAuthor(i){let a=state.authors.find(x=>x.id===i),count=state.books.f
 function authorSuggestV5(value){let q=keyText(value),a=state.authors.filter(x=>!q||keyText(x.name).includes(q)).slice(0,6);let html=a.map(x=>'<button type="button" class="v5-suggestion" onclick="'+v5Action('chooseBookAuthorV5',x.id)+'">'+esc(x.name)+' <small>'+esc(x.country||'')+'</small></button>').join('');if(q&&!state.authors.some(x=>keyText(x.name)===q))html+='<button type="button" class="v5-suggestion add" onclick="beginBookAuthorV5()">+ Buat penulis baru</button>';v5SetList('authorSuggestions',html)}
 function chooseBookAuthorV5(i){let a=state.authors.find(x=>x.id===i);if(!a)return;$('#bookAuthorName').value=a.name;$('#bookNewAuthor').hidden=true;v5SetList('authorSuggestions','')}
 function beginBookAuthorV5(){$('#bookNewAuthor').hidden=false;v5SetList('authorSuggestions','');$('#bookAuthorName').focus?.()}
-function bookStatusChangeV5(){let s=$('[name=status]')?.value,st=$('[name=start]'),fi=$('[name=finish]'),cur=$('[name=current]'),pg=$('[name=pages]');if(!st||!fi||!cur)return;if(s==='Wishlist'){cur.value='0';st.value='';fi.value=''}else if(s==='Selesai'){if(pg?.value)cur.value=pg.value;st.value=st.value||TODAY;fi.value=fi.value||TODAY}else{st.value=st.value||TODAY;fi.value=''}refreshPickerButton(st);refreshPickerButton(fi)}
-function bookPreviewV5(input){let f=input.files?.[0];if(!f)return;if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>15*1024*1024){toast('Pilih JPG, PNG atau WebP maks. 15 MB.');input.value='';return}let preview=$('#bookCoverPreview');let u=URL.createObjectURL(f);preview.innerHTML='<img alt="Pratinjau sampul" src="'+esc(u)+'">';let im=preview.querySelector('img');if(im)im.onload=()=>URL.revokeObjectURL(u)}
-function bookChangeV5(b,current,date,legacy=false){let old=num(b.current);if(old!==current){let last=b.progressHistory?.at(-1)?.date;req(!last||date>=last,'Tanggal progres tidak boleh sebelum catatan progres terakhir.');(b.progressHistory||(b.progressHistory=[])).push({id:id(),date,from:old,to:current,delta:current-old,legacy});}b.current=current;b.updated=TODAY}
+function bookStatusChangeV5(input){
+ const {status,start,finish,current,pages}=input.form.elements;
+ if(input===start){
+  delete start.dataset.auto;
+  if(start.value&&status.value==='Wishlist')status.value='Sedang baca';
+ }
+ if(input===finish&&finish.value){
+  status.value='Selesai';
+  if(!start.value||start.dataset.auto&&start.value>finish.value)start.value=finish.value;
+ }
+ if(status.value==='Wishlist'){
+  current.value='0';start.value='';finish.value='';
+ }else{
+  if(!start.value&&input===status){start.value=finish.value||TODAY;start.dataset.auto='1'}
+  if(status.value==='Selesai'){
+   if(pages.value)current.value=pages.value;
+   if(!finish.value&&input===status)finish.value=TODAY;
+  }else finish.value='';
+ }
+ [start,finish,status].forEach(refreshPickerButton);
+}
+function bookDateFields(b){
+ const attrs='max="'+TODAY+'" onchange="bookStatusChangeV5(this)"';
+ return '<div class="grid2">'+field('Tanggal mulai','start',b?.start||'','date',attrs)+
+  field('Tanggal selesai','finish',b?.finish||'','date',attrs)+'</div><small>'+
+  pickerText('Untuk bacaan lama, ketuk tanggal lalu nama bulan untuk memilih tahun.','For past reads, tap a date, then the month name to choose a year.')+'</small>';
+}
+function coverFields(b){
+ const url=b&&bookCoverUrl(b),tr=pickerText;
+ return '<div class="book-upload"><div id="bookCoverPreview" class="v5-cover-preview">'+
+  (url?'<img alt="Pratinjau sampul" src="'+esc(url)+'">':glyph('BookOpen'))+'</div>'+
+  '<div class="book-upload-actions"><b>'+tr('Sampul buku','Book cover')+'</b><small>JPG, PNG, WebP · '+tr('maks. 15 MB','up to 15 MB')+'</small>'+
+  '<button type="button" class="btn secondary small" onclick="this.form.elements.coverFile.click()">'+
+  (url?tr('Ganti sampul','Change cover'):tr('Unggah sampul','Upload cover'))+'</button>'+
+  '<input hidden name="coverFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="bookPreviewV5(this)">'+
+  '<button type="button" class="link negative" data-remove-cover '+(url?'':'hidden')+' onclick="clearBookCover(this.form)">Hapus sampul</button>'+
+  '<input type="hidden" name="removeCover" value=""></div></div>';
+}
+function clearBookCover(form){
+ form.elements.coverFile.value='';
+ form.elements.removeCover.value='yes';
+ $('#bookCoverPreview').innerHTML=glyph('BookOpen');
+ form.querySelector('[data-remove-cover]').hidden=true;
+ form.querySelector('.book-upload .btn').textContent=pickerText('Unggah sampul','Upload cover');
+}
+function bookPreviewV5(input){
+ const f=input.files?.[0];
+ if(!f)return;
+ if(!['image/jpeg','image/png','image/webp'].includes(f.type)||f.size>=15*1024*1024){
+  toast('Pilih JPG, PNG atau WebP maks. 15 MB.');input.value='';return;
+ }
+ const url=URL.createObjectURL(f),img=new Image();
+ img.alt=pickerText('Pratinjau sampul','Cover preview');
+ img.onload=img.onerror=()=>URL.revokeObjectURL(url);
+ img.src=url;
+ $('#bookCoverPreview').replaceChildren(img);
+ input.form.elements.removeCover.value='';
+ input.form.querySelector('[data-remove-cover]').hidden=false;
+ input.form.querySelector('.book-upload .btn').textContent=pickerText('Ganti sampul','Change cover');
+}
+function bookChangeV5(b,current,date,legacy=false){
+ const history=b.progressHistory??=[];
+ const index=history.findIndex(h=>h.date>date);
+ if(index!==-1){
+  // A historical entry splits the next interval without changing the latest page.
+  const next=history[index],from=next.from;
+  if(from!==current){
+   history.splice(index,0,{id:id(),date,from,to:current,delta:current-from,legacy});
+   next.from=current;next.delta=next.to-current;
+  }
+ }else{
+  const old=num(b.current);
+  if(old!==current)history.push({id:id(),date,from:old,to:current,delta:current-old,legacy});
+  b.current=current;
+ }
+ b.updated=TODAY;
+}
 function editBook(i){let b=state.books.find(x=>x.id===i),genres=bookGenres();
  let author='<label class="field">Penulis<input name="authorName" id="bookAuthorName" value="'+esc(authorOf(b||{})?.name||'')+'" placeholder="Ketik nama penulis" autocomplete="off" oninput="authorSuggestV5(this.value)" onfocus="authorSuggestV5(this.value)"></label><div id="authorSuggestions" class="v5-suggestions"></div><div id="bookNewAuthor" hidden>'+field('Negara penulis baru','authorCountry')+area('Bio penulis baru','authorBio')+'</div>';
- let status=sel('Status','status',[['Wishlist','Wishlist'],['Sedang baca','Currently reading'],['Selesai','Finished']],b?.status||'Wishlist').replace('<select name="status"','<select name="status" onchange="bookStatusChangeV5()"');
- form(b?'Edit buku':'Tambah buku',field('Judul buku','title',b?.title||'','text','required maxlength="200"')+author+genreFields(b,genres)+field('Total halaman','pages',b?.pages||'','number','min="1" max="1000000" required')+status+field('Halaman terakhir','current',b?.current||0,'number','min="0" max="1000000" required')+'<div class="grid2">'+field('Tanggal mulai','start',b?.start||'','date')+field('Tanggal selesai','finish',b?.finish||'','date')+'</div><small>Tanggal otomatis saat status berubah; lu tetap bisa mengubah tanggal sebelum menyimpan.</small>'+sel('Rating','rating',[[0,'Belum dirating'],[1,'★'],[2,'★★'],[3,'★★★'],[4,'★★★★'],[5,'★★★★★']],b?.rating||0)+area('Ulasan pribadi','review',b?.review||'')+'<div id="bookCoverPreview" class="v5-cover-preview">'+(b?.cover?bookCoverV5(b,true):'<small>Belum ada sampul</small>')+'</div><label class="btn secondary full">Upload sampul (JPG, PNG, WebP)<input hidden name="coverFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="bookPreviewV5(this)"></label>'+(b?.cover?'<label class="checkline"><input type="checkbox" name="removeCover" value="yes"> Hapus sampul</label>':''),
- async v=>{let title=cleanText(v.title),pages=num(v.pages),current=num(v.current),status=v.status,start=v.start||'',finish=v.finish||'';req(title,'Isi judul buku.');req(Number.isInteger(pages)&&pages>0&&pages<=1000000&&Number.isInteger(current)&&current>=0&&current<=pages,'Jumlah halaman tidak valid.');req(['Wishlist','Sedang baca','Selesai'].includes(status),'Status tidak valid.');if(status==='Selesai'||current===pages){status='Selesai';current=pages;finish=finish||TODAY;start=start||finish}else if(status==='Sedang baca'||current>0){status='Sedang baca';start=start||TODAY;finish=''}else{start='';finish=''}if(start)checkDate(start,{past:true});if(finish)checkDate(finish,{past:true,min:start});let date=status==='Selesai'?finish:b?TODAY:start||TODAY;let existingAuthor=state.authors.find(x=>keyText(x.name)===keyText(v.authorName));let newName=cleanText(v.authorName);let authorId=existingAuthor?.id||'';let cover=v.removeCover?'':b?.cover||'';if(v.coverFile?.size){req(['image/jpeg','image/png','image/webp'].includes(v.coverFile.type),'Format sampul harus JPG, PNG atau WebP.');cover=await imageData(v.coverFile)}
- let target=b||{id:id(),notes:[],progressHistory:[],current:0};bookChangeV5(target,current,date);
+ let status=sel('Status','status',[['Wishlist','Wishlist'],['Sedang baca','Currently reading'],['Selesai','Finished']],b?.status||'Wishlist','onchange="bookStatusChangeV5(this)"');
+ form(b?'Edit buku':'Tambah buku',field('Judul buku','title',b?.title||'','text','required maxlength="200"')+author+genreFields(b,genres)+field('Total halaman','pages',b?.pages||'','number','min="1" max="1000000" required')+status+field('Halaman terakhir','current',b?.current||0,'number','min="0" max="1000000" required')+bookDateFields(b)+sel('Rating','rating',[[0,'Belum dirating'],[1,'★'],[2,'★★'],[3,'★★★'],[4,'★★★★'],[5,'★★★★★']],b?.rating||0)+area('Ulasan pribadi','review',b?.review||'')+coverFields(b),
+ async v=>{let title=cleanText(v.title),pages=num(v.pages),current=num(v.current),status=v.status,start=v.start||'',finish=v.finish||'';req(title,'Isi judul buku.');req(Number.isInteger(pages)&&pages>0&&pages<=1000000&&Number.isInteger(current)&&current>=0&&current<=pages,'Jumlah halaman tidak valid.');req(['Wishlist','Sedang baca','Selesai'].includes(status),'Status tidak valid.');if(status==='Selesai'||current===pages){status='Selesai';current=pages;finish=finish||TODAY;start=start||finish}else if(status==='Sedang baca'||current>0){status='Sedang baca';start=start||TODAY;finish=''}else{start='';finish=''}if(start)checkDate(start,{past:true});if(finish){
+  checkDate(finish,{past:true});
+  req(finish>=start,pickerText('Tanggal selesai tidak boleh sebelum tanggal mulai.','Finish date cannot be before the start date.'));
+ }
+ const history=b?.progressHistory||[],last=history.at(-1);
+ const date=finish||(!last?start:TODAY)||TODAY;
+ const correctDate=last&&current===num(b.current)&&
+  (finish&&last.date===b.finish||!finish&&history.length===1&&last.date===b.start&&start);
+ if(finish&&last){
+  const previous=correctDate?history.at(-2):last;
+  req(!previous||finish>=previous.date,pickerText('Tanggal selesai mendahului progres yang sudah dicatat.','Finish date precedes recorded progress.'));
+ }
+ let existingAuthor=state.authors.find(x=>keyText(x.name)===keyText(v.authorName));let newName=cleanText(v.authorName);let authorId=existingAuthor?.id||'';let cover=v.removeCover?'':b?.cover||'';if(v.coverFile?.size){req(['image/jpeg','image/png','image/webp'].includes(v.coverFile.type),'Format sampul harus JPG, PNG atau WebP.');cover=await imageData(v.coverFile)}
+ let target=b||{id:id(),notes:[],progressHistory:[],current:0};
+ if(correctDate)last.date=finish||start;
+ bookChangeV5(target,current,date);
  if(!authorId&&newName){authorId=id();state.authors.push({id:authorId,name:newName,country:cleanText(v.authorCountry),bio:cleanText(v.authorBio)})}
  const chosen=genres.filter((g,i)=>v['genre'+i]);
  const custom=cleanText(v.customGenres).split(',').map(g=>genres.find(name=>keyText(name)===keyText(g))||g);
  let obj={title,genres:uniqueGenres([...chosen,...custom]),pages,status,start,finish,author:authorId,rating:clamp(Math.round(num(v.rating)),0,5),review:cleanText(v.review),cover,updated:TODAY};Object.assign(target,obj);if(!b)state.books.push(target)
  },b?()=>state.books=state.books.filter(x=>x.id!==i):null)
 }
-function bookProgress(i){let b=state.books.find(x=>x.id===i);if(!b)return;form('Update progres membaca',field('Halaman terakhir','current',b.current,'number','min="0" max="'+b.pages+'" required')+field('Tanggal baca','date',TODAY,'date','required')+'<div class="notice">Progres dapat dikoreksi ke halaman yang lebih kecil. Statistik mencatat perubahan bersih, bukan menjumlah halaman terakhir setiap kali.</div>',v=>{let n=num(v.current);req(Number.isInteger(n)&&n>=0&&n<=b.pages,'Halaman di luar total buku.');checkDate(v.date,{past:true,min:b.start||undefined});bookChangeV5(b,n,v.date);b.start=b.start||v.date;b.status=n===b.pages?'Selesai':'Sedang baca';b.finish=n===b.pages?v.date:''})}
+function bookProgress(i){let b=state.books.find(x=>x.id===i);if(!b)return;form('Update progres membaca',field('Halaman terakhir','current',b.current,'number','min="0" max="'+b.pages+'" required')+field('Tanggal baca','date',TODAY,'date','required max="'+TODAY+'"')+'<div class="notice">Progres dapat dikoreksi ke halaman yang lebih kecil. Statistik mencatat perubahan bersih, bukan menjumlah halaman terakhir setiap kali.</div>',v=>{let n=num(v.current);req(Number.isInteger(n)&&n>=0&&n<=b.pages,'Halaman di luar total buku.');checkDate(v.date,{past:true});
+ const historical=v.date<b.progressHistory.at(-1)?.date;
+ bookChangeV5(b,n,v.date);
+ if(!b.start||v.date<b.start)b.start=v.date;
+ if(!historical){b.status=n===b.pages?'Selesai':'Sedang baca';b.finish=n===b.pages?v.date:''}})}
 function bookDetailsV5(i){let b=state.books.find(x=>x.id===i);if(!b)return;let a=authorOf(b);sheet('Detail buku','<div class="card row">'+bookCoverV5(b,true)+'<div class="grow"><h2 translate="no">'+esc(b.title)+'</h2><small>'+esc(a?.name||'Penulis belum dipilih')+'</small>'+genreTags(b)+'<p class="v5-prose">'+bookStatusV5(b.status)+' · '+(b.rating?'★ '+b.rating+'/5':'Belum dirating')+'</p>'+bar(pct(b.current,b.pages))+'<small>'+fmtN(b.current)+' / '+fmtN(b.pages)+' halaman · '+pct(b.current,b.pages)+'%</small></div></div><div class="grid2 v5-top">'+v5Metric('Mulai',b.start?fmt(b.start):'—')+v5Metric('Selesai',b.finish?fmt(b.finish):'—')+'</div><div class="v5-actions">'+v5Btn('Update progres','bookProgress',[i])+v5Btn('Edit buku / rating','editBook',[i],'outline small')+'</div>'+section('Ulasan pribadi','<div class="card">'+(b.review?'<p class="v5-prose" translate="no">'+esc(b.review)+'</p>':empty('Belum ada ulasan.'))+'</div>')+section('Kutipan & catatan',v5List(b.notes.map(n=>noteCardV5(b,n)),'Belum ada kutipan atau catatan.'),v5Link('+ Tambah','addNote',i))+section('Aktivitas membaca',v5List([...b.progressHistory].reverse().map(h=>'<div class="card row"><div class="grow"><h3>'+fmt(h.date)+'</h3><small>'+h.from+' → '+h.to+' halaman'+(h.legacy?' · data lama':'')+'</small></div><b>'+(h.delta>0?'+':'')+fmtN(h.delta)+'</b></div>'),'Belum ada aktivitas.')))}
 function bookNotes(i){bookDetailsV5(i)}
 function noteCardV5(b,n){return '<div class="card"><div class="row between">'+v5Pill(n.type)+'<small>Hal. '+esc(n.page||'—')+'</small></div>'+(n.chapter?'<h3 class="v5-top">'+esc(n.chapter)+'</h3>':'')+(n.quote?'<blockquote class="v5-quote">'+esc(n.quote)+'</blockquote>':'')+(n.note?'<p class="v5-prose" translate="no">'+esc(n.note)+'</p>':'')+'<div class="row between"><small>'+fmt(n.date)+'</small>'+v5Link('Edit / hapus','addNote',b.id,n.id)+'</div></div>'}

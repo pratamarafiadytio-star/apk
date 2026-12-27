@@ -6,7 +6,6 @@
 .v5-book-row .grow{padding:0;overflow-wrap:anywhere}
 .v5-book-row .v5-title-button{margin:4px 0}
 .v5-book-row .v5-title-button h3{line-height:1.24}
-.v5-cover-preview>img{height:auto;width:min(125px,100%);aspect-ratio:9/16}
 .today-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:calc(24px * var(--font-scale));margin-top:4px}
 #homeClock{font-variant-numeric:tabular-nums;letter-spacing:.02em;font-size:.69em;background:var(--soft);color:var(--accent);padding:3px 10px;border-radius:12px}
 .task-schedule{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin:5px 0;color:var(--muted);font-size:calc(12px * var(--font-scale));font-variant-numeric:tabular-nums}

@@ -29,7 +29,9 @@ function pdfWrap(value,width,size,bold=false){
  }
  return result;
 }
-function reportLayout(title,subtitle){
+function reportLayout(title,subtitle,landscape=false){
+ const [width,height]=landscape?[842,595]:[595,842];
+ const contentWidth=width-76,top=height-96;
  const colors=appearanceColors(),scale=state.prefs.textPt/12;
  const rgb=hex=>rgbHex(hex).map(n=>(n/255).toFixed(3)).join(' ');
  const pages=[],accent=rgb(colors.accent),ink=rgb(colors.ink),muted=rgb(readableAccent(colors.muted,colors.bg));
@@ -41,24 +43,24 @@ function reportLayout(title,subtitle){
  }
  function rect(x,b,w,h,fill){cmd.push(fill+' rg '+x+' '+b+' '+w+' '+h+' re f')}
  function finish(){
-  rect(38,38,519,1,line);
+  rect(38,38,contentWidth,1,line);
   text(38,21,'Nadi   /   '+TODAY,9,false,muted);
-  text(482,21,reportText('Halaman ','Page ')+(pages.length+1),9,true,muted);
+  text(width-113,21,reportText('Halaman ','Page ')+(pages.length+1),9,true,muted);
   pages.push(cmd.join('\n'));cmd=[];
  }
  function page(){
   if(cmd.length)finish();
-  rect(0,0,595,842,bg);
-  rect(0,765,595,77,accent);
+  rect(0,0,width,height,bg);
+  rect(0,height-77,width,77,accent);
   // Monochrome Nadi mark, in the original nadi.svg coordinates.
-  cmd.push('q '+onAccent+' rg .19 0 0 -.19 38 824 cm 9 127 m 9 81 48 45 89 45 c 129 45 157 77 157 116 c 157 134 l 157 146 163 149 171 141 c 181 131 195 138 190 151 c 184 168 164 188 143 188 c 126 188 115 178 115 162 c 115 122 l 115 104 103 90 87 90 c 69 90 54 105 54 126 c 54 166 l 54 179 44 188 31 188 c 19 188 9 179 9 166 c h 138 57 m 136 28 154 10 182 11 c 184 11 l 184 13 l 185 42 167 59 140 58 c h f Q');
-  text(85,797,'Nadi',19,true,onAccent);
-  text(165,805,title,15,true,onAccent);
-  text(165,782,subtitle,11,false,onAccent);
-  y=746;
+  cmd.push('q '+onAccent+' rg .19 0 0 -.19 38 '+(height-18)+' cm 9 127 m 9 81 48 45 89 45 c 129 45 157 77 157 116 c 157 134 l 157 146 163 149 171 141 c 181 131 195 138 190 151 c 184 168 164 188 143 188 c 126 188 115 178 115 162 c 115 122 l 115 104 103 90 87 90 c 69 90 54 105 54 126 c 54 166 l 54 179 44 188 31 188 c 19 188 9 179 9 166 c h 138 57 m 136 28 154 10 182 11 c 184 11 l 184 13 l 185 42 167 59 140 58 c h f Q');
+  text(85,height-45,'Nadi',19,true,onAccent);
+  text(165,height-37,title,15,true,onAccent);
+  text(165,height-60,subtitle,11,false,onAccent);
+  y=top;
  }
  function section(s){
-  const lines=pdfWrap(s,519,14,true);
+  const lines=pdfWrap(s,contentWidth,14,true);
   if(y<140+lines.length*18)page();
   y-=7;
   for(const l of lines){if(y<78)page();text(38,y-13,l,14,true,accent);y-=18}
@@ -66,20 +68,22 @@ function reportLayout(title,subtitle){
  }
  function textLine(s,size=11,bold=false){
   size=Math.round(size*scale);
-  for(const l of pdfWrap(s,519,size,bold)){if(y<70)page();text(38,y-size,l,size,bold,muted);y-=size+5}
+  for(const l of pdfWrap(s,contentWidth,size,bold)){if(y<70)page();text(38,y-size,l,size,bold,muted);y-=size+5}
   y-=5;
  }
- function table(headers,widths,rows){
+ function table(headers,widths,rows,numericFrom=Infinity){
   if(!rows.length){textLine(reportText('Tidak ada catatan pada periode ini.','No records for this period.'));return}
+  const total=widths.reduce((sum,w)=>sum+w,0);
+  widths=widths.map(w=>w/total*contentWidth);
   const size=Math.round((widths.length>4?10:11)*scale),headSize=Math.round(10*scale),step=size+5;
-  const numeric=widths.map((_,j)=>rows.some(row=>/^-?Rp\s/.test(row[j])));
+  const numeric=widths.map((_,j)=>j>=numericFrom||rows.some(row=>/^-?Rp\s/.test(row[j])));
   const wrap=(row,head)=>widths.map((w,i)=>pdfWrap(row[i],w-12,head?headSize:size,head||numeric[i]));
   const labels=headers&&wrap(headers,true);
-  const height=cells=>Math.max(...cells.map(col=>col.length));
-  const headerHeight=labels?height(labels)*step+10:0;
+  const lineCount=cells=>Math.max(...cells.map(col=>col.length));
+  const headerHeight=labels?lineCount(labels)*step+10:0;
   function paint(cells,start,n,head,shade){
    const h=n*step+10;
-   rect(38,y-h,519,h,head?accent:shade?shadeFill:surface);
+   rect(38,y-h,contentWidth,h,head?accent:shade?shadeFill:surface);
    let x=38;
    cells.forEach((col,i)=>{
     if(i)rect(x,y-h,0.6,h,line);
@@ -89,14 +93,14 @@ function reportLayout(title,subtitle){
     });
     x+=widths[i];
    });
-   y-=h;rect(38,y,519,0.65,line);
+   y-=h;rect(38,y,contentWidth,0.65,line);
   }
-  function head(){if(labels)paint(labels,0,height(labels),true)}
+  function head(){if(labels)paint(labels,0,lineCount(labels),true)}
   if(y<90+headerHeight)page();
   head();
   rows.forEach((row,i)=>{
-   const cells=wrap(row,false),count=height(cells),h=count*step+10;
-   if(y-h<52&&h<=694-headerHeight&&y<746-headerHeight){page();head()}
+   const cells=wrap(row,false),count=lineCount(cells),h=count*step+10;
+   if(y-h<52&&h<=top-52-headerHeight&&y<top-headerHeight){page();head()}
    for(let start=0;start<count;){
     if(y<62+step){page();head()}
     const n=Math.min(count-start,Math.floor((y-62)/step));
@@ -106,7 +110,7 @@ function reportLayout(title,subtitle){
   y-=12;
  }
  page();
- return {section,textLine,table,bytes(){finish();return encodeReport(pages)}};
+ return {section,textLine,table,bytes(){finish();return encodeReport(pages,width,height)}};
 }
 function reportCategory(id){
  const name=state.cats.find(c=>c.id===id)?.name;

@@ -218,9 +218,38 @@ assert.equal(latest("yearRows(2027).length"),1);
 assert.equal(latest("yearRows(2027)[0].actual.join(',')"),'0,90,0,0,0,0,0,0,0,0,0,0');
 const annual=Buffer.from(latest('annualPdfBytes(2027)')).toString('latin1');
 assert.match(annual,/BUDGET VS ACTUAL/);
+assert.match(annual,/\/MediaBox \[0 0 842 595\]/);
 assert.match(annual,/Food/);
 assert.match(annual,/Rp 175/);
 assert.doesNotMatch(annual,/PRIVATE_MARK/);
 latest("state.prefs.language='id'");
 assert.match(Buffer.from(latest("pdfBytes(reportData({start:'2027-01-01',end:'2027-12-31'}))")).toString('latin1'),/REPORT MUTASI/);
 console.log('PASS agenda, Quran metadata, savings simulation and annual budget report');
+
+const financeUI=session();
+financeUI(`state.prefs.language='id';TODAY='2026-02-28';YEAR=2026;
+ state.cats=demo().cats;
+ state.cats[1].budgets={2026:[0,150000]};
+ state.tx=[
+  {type:'expense',date:'2025-08-31',cat:'c2',amount:10},
+  {type:'expense',date:'2025-09-01',cat:'c2',amount:20},
+  {type:'income',date:'2026-02-28',cat:'c1',amount:400000},
+  {type:'expense',date:'2026-02-28',cat:'c2',amount:50000},
+  {type:'expense',date:'2026-02-28',cat:'c3',amount:30000},
+  {type:'transfer',date:'2026-02-28',amount:40000},
+  {type:'expense',date:'2026-03-01',cat:'c2',amount:90000}
+ ];financeTab='Anggaran'`);
+assert.match(financeUI('finance()'),/>Kategori<.*>Anggaran<.*>Transaksi<.*editBudget.*downloadAnnualReport/);
+assert.doesNotMatch(financeUI("financeTab='Laporan';finance()"),/editBudget|downloadAnnualReport|budgetCategories|budgetYear/);
+assert.match(financeUI("financeTab='Ringkasan';finance()"),/Bulan ini.*6 bulan terakhir.*Satu tahun.*Anggaran Rp 150.000.*Sisa Rp 70.000/);
+assert.equal(financeUI("financeMonths().map(r=>r.expense).join(',')"),'20,0,0,0,0,80000');
+assert.equal(financeUI("financeMonths(2026).length"),12);
+assert.equal(financeUI("financeMonths(2026)[2].expense"),90000);
+financeUI("setSummaryFilter('expense','c2');setFinancePeriod('6 bulan terakhir')");
+assert.match(financeUI('financeSummary()'),/Rp 400.000.*Rp 50.020/);
+assert.equal(financeUI("financeMonths(2026)[1].expense"),50000);
+assert.equal(financeUI("setFinancePeriod('Satu tahun');financeSummary().match(/trend-month/g).length"),12);
+const wide=Buffer.from(financeUI("pdfBytes(reportData({start:'2025-01-01',end:TODAY}))")).toString('latin1');
+assert.match(wide,/\/MediaBox \[0 0 842 595\]/);
+assert.match(Buffer.from(financeUI("personalPdfBytes('Buku',[{text:'Test'}])")).toString('latin1'),/\/MediaBox \[0 0 595 842\]/);
+console.log('PASS finance navigation, monthly budgets, cross-year trends, category filters and PDF orientation');

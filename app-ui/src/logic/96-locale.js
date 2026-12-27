@@ -1139,6 +1139,7 @@ Object.assign(v7Translations,{
  'Tahun target':'Goal year','Ekspor Goals Tahunan':'Export annual goals','Pilih warna':'Choose color','Terapkan':'Apply',
  'Merah':'Red','Hijau':'Green','Biru':'Blue','Kosongkan':'Clear','Pilih bulan':'Select month','Pilih tanggal':'Select date',
  'Bulan ini':'This month','Pilih tanggal jurnal':'Select journal date',
+ 'Anggaran':'Budget','6 bulan terakhir':'Last 6 months','Satu tahun':'One year',
  'Buka Nadi untuk melihat pengingat.':'Open Nadi to view reminders.',
  'Berhasil disimpan':'Saved successfully','Menyimpan…':'Saving…',
  'Perubahan hanya aktif sesi ini. Ekspor cadangan sebelum menutup aplikasi.':'Changes will only last for this session. Export a backup before closing the app.',

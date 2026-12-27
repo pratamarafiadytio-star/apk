@@ -21,21 +21,18 @@ function yearRows(year){
  }
  return [...rows.values()];
 }
-function annualReportCard(){
+function budgetPage(){
  const year=budgetYear||YEAR,tr=pickerText;
  const years=v5Years(year,[YEAR-1,YEAR+1,...state.tx.map(t=>t.date?.slice(0,4)),...state.cats.flatMap(c=>Object.keys(c.budgets||{}))]);
- return '<section class="card stack section"><h2>'+tr('Anggaran vs aktual','Budget vs actual')+'</h2>'+
-  '<small>'+tr('Rekap satu tahun dan tren bulanan per kategori, tanpa detail mutasi.','Annual summary and monthly trends by category, without transaction details.')+'</small>'+
-  sel('Tahun','budgetYear',years,year,'onchange="budgetYear=Number(this.value);render()"')+
-  '<button class="btn secondary full" onclick="budgetCategories()">'+tr('Atur anggaran bulanan','Set monthly budgets')+'</button>'+
-  '<button class="btn full" onclick="downloadAnnualReport()">'+glyph('Download')+tr(' Unduh PDF tahunan',' Download annual PDF')+'</button></section>';
-}
-function budgetCategories(){
- const year=budgetYear||YEAR;
  const rows=state.cats.filter(c=>!c.deleted).map(c=>
-  '<button class="listrow row full" onclick="'+v5Action('editBudget',c.id)+'">'+catIcon(c,'Wallet')+
+  '<button class="listrow row full budget-row" onclick="'+v5Action('editBudget',c.id)+'">'+catIcon(c,'Wallet')+
   '<div class="grow"><h3 translate="no">'+esc(reportCategory(c.id))+'</h3><small>'+txLabel(c)+'</small></div><b>'+money(V5Sum(categoryBudgets(c,year),n=>n))+'</b>'+glyph('ChevronRight')+'</button>');
- sheet(pickerText('Anggaran','Budget')+' · '+year,rows.join('')||btn('+ Tambah kategori','editCat()','full'));
+ return '<div class="card stack"><h2>'+tr('Anggaran bulanan','Monthly budgets')+'</h2>'+
+  sel('Tahun','budgetYear',years,year,'onchange="budgetYear=Number(this.value);render()"')+
+  '<small>'+tr('Pilih kategori untuk mengatur anggaran tiap bulan. Nominal di bawah adalah total setahun.','Select a category to set monthly budgets. Amounts below are annual totals.')+'</small>'+
+  (rows.join('')||btn('+ Tambah kategori','editCat()','full'))+'</div>'+
+  section(tr('Anggaran vs aktual','Budget vs actual'),'<div class="card stack"><small>'+tr('Rekap satu tahun dan tren bulanan per kategori, tanpa detail mutasi.','Annual summary and monthly trends by category, without transaction details.')+'</small>'+
+  '<button class="btn full" onclick="downloadAnnualReport()">'+glyph('Download')+tr(' Unduh PDF tahunan',' Download annual PDF')+'</button></div>');
 }
 function editBudget(id){
  const c=state.cats.find(c=>c.id===id);
@@ -55,7 +52,7 @@ function repeatJanuary(){
 }
 function annualPdfBytes(year){
  const tr=reportText,rows=yearRows(year);
- const {section,table,textLine,bytes}=reportLayout(tr('ANGGARAN VS AKTUAL','BUDGET VS ACTUAL'),tr('Rekap tahunan','Annual summary')+'   /   '+year);
+ const {section,table,textLine,bytes}=reportLayout(tr('ANGGARAN VS AKTUAL','BUDGET VS ACTUAL'),tr('Rekap tahunan','Annual summary')+'   /   '+year,true);
  const labels=[tr('Kategori','Category'),tr('Anggaran','Budget'),tr('Aktual','Actual'),tr('Aktual - anggaran','Actual - budget')];
  const months=range(12).map(i=>fmt(year+'-'+String(i+1).padStart(2,'0')+'-01',{month:'short'}));
  const sum=values=>V5Sum(values,n=>n);
@@ -70,8 +67,12 @@ function annualPdfBytes(year){
   const all=[...group,totals];
   table(labels,[132,129,129,129],all.map(r=>[r.name,money(sum(r.budget)),money(sum(r.actual)),money(sum(r.actual)-sum(r.budget))]));
   section(title+' / '+tr('Tren aktual per bulan (Rp)','Monthly actuals (Rp)'));
-  for(let i=0;i<12;i+=3){
-   table([labels[0],...months.slice(i,i+3)],[132,129,129,129],all.map(r=>[r.name,...r.actual.slice(i,i+3).map(money)]));
+  const size=Math.round(10*state.prefs.textPt/12);
+  const widest=totals.actual.reduce((w,n)=>Math.max(w,pdfMeasure(fmtN(n),size,true)),0);
+  const count=widest<=94?6:widest<=147?4:3;
+  for(let i=0;i<12;i+=count){
+   table([labels[0],...months.slice(i,i+count)],[130,...Array(count).fill(636/count)],
+    all.map(r=>[r.name,...r.actual.slice(i,i+count).map(fmtN)]),1);
   }
  }
  return bytes();

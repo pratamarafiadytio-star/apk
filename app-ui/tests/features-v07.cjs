@@ -171,7 +171,7 @@ const report=firstRun("JSON.stringify(personalReportLines('planner'))");
 assert.match(report,/Schedule and tasks/);
 assert.match(report,/Tugas hari ini/);
 assert.match(report,/No time/);
-assert.match(Buffer.from(firstRun("pdfBytes(reportData({start:TODAY,end:TODAY}))")).toString('latin1'),/FINANCIAL REPORT/);
+assert.match(Buffer.from(firstRun("pdfBytes(reportData({start:TODAY,end:TODAY}))")).toString('latin1'),/TRANSACTION REPORT/);
 assert.equal(firstRun("v7TranslateText('Jumlah tugas')"),'Total tasks');
 assert.equal(firstRun("state.prefs.language='id';v7TranslateText('Journal & Mood')"),'Jurnal & suasana hati');
 assert.match(firstRun("JSON.stringify(personalReportLines('planner'))"),/Agenda terjadwal dan tugas/);
@@ -190,3 +190,37 @@ assert.equal(prefs('v5moods[0][0]'),'😻');
 assert.equal(prefs('nadiSummary().pt'),15);
 assert.equal(prefs("state.prefs.stickers='invalid';stickerPack().id"),'classic');
 console.log('PASS 0.9: counts without hours, sticker themes and point size');
+const latest=session();
+assert.equal(latest('surahs.length'),114);
+assert.equal(latest('surahs.reduce((a,s)=>a+s[1],0)'),6236);
+assert.equal(latest('juzStarts.length'),30);
+for(const [surah,verse,juz] of [['Al-Fatihah',7,'1'],['Al-Baqarah',141,'1'],['Al-Baqarah',142,'2'],['An-Nas',6,'30']]){
+ assert.equal(latest("juzFor('"+surah+"',"+verse+")"),juz);
+}
+assert.throws(()=>latest("tilawahPosition({surah:'Al-Fatihah',ayah:'8'})"),/tidak valid/);
+assert.match(latest("home()"),/homeClock">\d\d:\d\d/);
+assert.match(latest('home()'),/08:30 . 10:00.*1 jam 30 menit/);
+for(const view of ['Kanban','Kalender']){
+ const cards=latest("plannerView='"+view+"';planner()");
+ assert.match(cards,/Jumlah tugas.*Belum selesai.*Sudah selesai/);
+}
+latest("state.prefs.language='en'");
+assert.equal(latest("['Mulai','Selesaikan','Kembalikan'].map(v7TranslateText).join('/')"),'Start/Complete/Move back');
+assert.equal(latest("savingPlan(3000000,'2026-12-27','2027-02-28').map(p=>p.amount).join(',')"),'46875,300000,1000000');
+assert.equal(latest("savingPlan(99,'2027-01-31','2027-02-28')[2].count"),2);
+assert.equal(latest("savingPlan(100,'2027-02-28','2027-02-28').every(p=>p.amount===100)"),true);
+assert.equal(latest("savingPlan(100,'2027-03-01','2027-02-28').length"),0);
+latest(`state.cats[1].budgets={'2027':[75,100]};
+ state.tx=[{type:'expense',date:'2027-02-28',cat:'c2',amount:90,note:'PRIVATE_MARK'},
+ {type:'expense',date:'2026-02-28',cat:'c2',amount:300},
+ {type:'transfer',date:'2027-02-28',amount:300}]`);
+assert.equal(latest("yearRows(2027).length"),1);
+assert.equal(latest("yearRows(2027)[0].actual.join(',')"),'0,90,0,0,0,0,0,0,0,0,0,0');
+const annual=Buffer.from(latest('annualPdfBytes(2027)')).toString('latin1');
+assert.match(annual,/BUDGET VS ACTUAL/);
+assert.match(annual,/Food/);
+assert.match(annual,/Rp 175/);
+assert.doesNotMatch(annual,/PRIVATE_MARK/);
+latest("state.prefs.language='id'");
+assert.match(Buffer.from(latest("pdfBytes(reportData({start:'2027-01-01',end:'2027-12-31'}))")).toString('latin1'),/REPORT MUTASI/);
+console.log('PASS agenda, Quran metadata, savings simulation and annual budget report');

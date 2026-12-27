@@ -75,7 +75,7 @@ function pinForm(title,steps,notice,onSubmit){
 }
 function lockApp(initial=false){
  if(appLocked||!state.journalMeta?.pin)return;
- appLocked=true;journalUnlocked=false;
+ appLocked=true;
  if(activePicker)closePicker();
  if(initial){migrate();migrateV03();v5Migrate();setTheme()}
  const gate=$('#appLock');
@@ -87,7 +87,7 @@ function lockApp(initial=false){
  const bio=entry.querySelector?.('#bioUnlock');
  function finishUnlock(){
   if(!appLocked||document.hidden)return;
-  appLocked=false;journalUnlocked=true;
+  appLocked=false;
   gate.hidden=true;gate.innerHTML='';document.body.classList.remove('app-locked');
   render();if(initial)initGuide();
  }

@@ -60,6 +60,13 @@ function allocationChart(tasks,overlap){
 const v7BaseMigrate=v5Migrate;
 v5Migrate=function(){
  v7BaseMigrate();
+ for(const g of state.savings)if(!validISO(g.createdOn)){
+  // Legacy IDs append the creation timestamp in base 36 to eight random characters.
+  const ms=/^[a-z0-9]{16}$/.test(g.id)?parseInt(g.id.slice(8),36):0;
+  const date=ms>=Date.UTC(2000,0,1)&&ms<=Date.now()?dateISO(new Date(ms)):null;
+  g.createdOn=date||(g.history||[]).map(h=>h.date).filter(d=>validISO(d)&&d<=TODAY).sort()[0]||TODAY;
+  g.estimatedStart=true;
+ }
  for(let r of Object.values(state.ramadan.years||{})){
   for(let t of r.tilawah||[]){
    if(!Number.isFinite(Number(t.pages))||Number(t.pages)<=0){
@@ -99,14 +106,14 @@ personalReportLines=function(module,opts={}){
  }finally{r.logs=logs;r.tilawah=tilawah;r.charities=charities}
 };
 personalReportForm=function(module){
- if(module==='journal'&&journalIsLocked()){toast('Buka jurnal dengan PIN terlebih dahulu.');return}
- let r=module==='ramadan'?state.ramadan.years[String(state.ramadan.active)]:null,range='<div class="grid2">'+field('Mulai','start',r?.start||TODAY.slice(0,7)+'-01','date','required')+field('Sampai','end',TODAY,'date','required')+'</div>';
+ if(module==='journal')journalAllowed();
+ let r=module==='ramadan'?state.ramadan.years[String(state.ramadan.active)]:null,range='<div class="grid2">'+field('Dari','start',r?.start||TODAY.slice(0,7)+'-01','date','required')+field('Sampai','end',TODAY,'date','required')+'</div>';
  let opts=module==='ramadan'?sel('Periode Hijriah','ramYear',Object.keys(state.ramadan.years).sort((a,b)=>+b-+a).map(y=>[y,y+' H']),state.ramadan.active)+range:module==='goals'?sel('Tahun target','year',v5Years(goalsYear,state.goals.map(g=>g.year)),goalsYear):range;
  if(module==='journal')opts+=sel('Isi jurnal','includeText',[['no','Ringkasan saja (lebih privat)'],['yes','Sertakan isi jurnal pribadi']],'no')+'<div class="notice">PDF tidak terenkripsi. Simpan laporan pribadi di lokasi aman.</div>';
  form('Ekspor '+personalReportNames[module],opts+'<small>PDF dibuat secara lokal dan diunduh ke perangkat.</small>',v=>{
   if(module==='ramadan'||!['goals'].includes(module)){checkDate(v.start);checkDate(v.end,{min:v.start})}
-  let data=personalReportLines(module,v),bytes=personalPdfBytes(personalReportNames[module],data),suffix=module==='ramadan'?v.ramYear+'-'+v.start+'-sd-'+v.end:module==='goals'?v.year:v.start+'-sd-'+v.end;
-  downloadPdf(bytes,'Nadi-'+module+'-'+suffix+'.pdf');
+  let data=personalReportLines(module,v),bytes=personalPdfBytes(personalReportNames[module],data),suffix=module==='ramadan'?v.ramYear+'-'+v.start+reportText('-sd-','-to-')+v.end:module==='goals'?v.year:v.start+reportText('-sd-','-to-')+v.end;
+  downloadPdf(bytes,'Nadi-'+(state.prefs.language==='en'?module:({planner:'agenda',reading:'bacaan',goals:'target',journal:'jurnal',habit:'kebiasaan',ramadan:'ramadan'})[module])+'-'+suffix+'.pdf');
  });let b=$('#saveEntry');if(b)b.innerHTML=glyph('Download')+' Unduh PDF';
 };
 
@@ -147,7 +154,7 @@ importData=async function(e){
   if(!confirm('Ganti seluruh data lokal dengan isi cadangan ini?'))return;
   let old=state;
   try{
-   state=value;migrate();migrateV03();migrateV04();v5Migrate();journalUnlocked=false;
+   state=value;migrate();migrateV03();migrateV04();v5Migrate();
    req(save(),'Data tidak dapat disimpan ke penyimpanan lokal. Data sebelumnya dipertahankan.');
    if(state.journalMeta.pin)lockApp();else render();toast('Cadangan dipulihkan ke perangkat ini.');
   }catch(error){state=old;throw error}
@@ -182,7 +189,7 @@ const v7Translations={
  'Surah belum dicatat':'Surah not recorded','Total bacaan lintas periode':'Pages read across all periods',
  'Khatam penuh':'Full completions','Halaman terakhir':'Last page','Tanggal baca':'Reading date',
  'Ekspor laporan modul':'Export module reports','Laporan modul':'Module reports','Ekspor PDF':'Export PDF',
- 'Mulai':'From','Sampai':'To','Rentang tanggal':'Date range','Ekspor':'Export',
+ 'Mulai':'Start','Sampai':'To','Rentang tanggal':'Date range','Ekspor':'Export',
  'Koleksi':'Collection','Statistik membaca':'Reading statistics','Riwayat halaman':'Page history',
  'Sedang dibaca':'Currently reading','Target membaca':'Reading goal','Wishlist':'Wishlist',
  'Pemasukan':'Income','Pengeluaran':'Expenses','Transfer':'Transfer','Pilih status':'Choose a status',

@@ -14,20 +14,22 @@ function checkDayRollover(){
 // Never persist the grace period. A new WebView always starts locked.
 let hiddenSince=null,minuteTimer;
 function backgroundNadi(now=Date.now()){
- if(!appLocked&&state.journalMeta?.pin){
-  hiddenSince??=now;
-  document.body.classList.add('pin-away');
- }
+ document.body.classList.add('pin-away');
+ if(!appLocked&&state.journalMeta?.pin)hiddenSince??=now;
 }
 function resumeNadi(now=Date.now()){
  if(hiddenSince!==null){
   const elapsed=now-hiddenSince;
   if(elapsed<0||elapsed>=180000)lockApp();
   hiddenSince=null;
-  document.body.classList.remove('pin-away');
  }
+ if(!document.hidden)document.body.classList.remove('pin-away');
+ updateClock();
 }
+function localClock(){return new Date().toTimeString().slice(0,5)}
+function updateClock(){for(const id of ['#homeClock','#deviceTime']){const el=$(id);if(el)el.textContent=localClock()}}
 function scheduleMinute(){
+ updateClock();
  clearTimeout(minuteTimer);
  if(document.hidden&&v6Native())return;
  minuteTimer=setTimeout(()=>{

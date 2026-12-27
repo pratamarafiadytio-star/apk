@@ -56,8 +56,8 @@ function session(){
  for(const pin of ['1234','12345','1234567','12345678']){
   await assert.rejects(a.q("setJournalPinV5('"+pin+"','"+pin+"')"),/6 digit/);
  }
- a.q("go('settings');journalPinSettings()");assert.equal(await a.submit({pin:'123456',repeat:'123456'}),'');a.eq('page','settings');a.eq("journalUnlocked",true);assert.equal(a.q("state.journalMeta.pin.hash.length"),64);assert.notEqual(a.q("state.journalMeta.pin.hash"),'123456');
- a.q("go('journal');go('home');go('journal')");assert.match(a.get('#main').innerHTML,/Jurnal terkunci/);assert(!a.get('#main').innerHTML.includes('Catatan pribadi'));a.q("unlockJournalV5()");assert.match(await a.submit({pin:'0000'}),/PIN salah/);a.q("unlockJournalV5()");assert.equal(await a.submit({pin:'123456'}),'');a.eq('journalUnlocked',true);
+ a.q("go('settings');journalPinSettings()");assert.equal(await a.submit({pin:'123456',repeat:'123456'}),'');a.eq('page','settings');a.eq("appLocked",false);assert.equal(a.q("state.journalMeta.pin.hash.length"),64);assert.notEqual(a.q("state.journalMeta.pin.hash"),'123456');
+ a.q("go('journal');setJournalView('Hari ini');go('home');go('journal')");assert.doesNotMatch(a.get('#main').innerHTML,/Jurnal terkunci|lockJournalV5/);assert.match(a.get('#main').innerHTML,/Catatan pribadi/);
  // Reading goals auto-sync, baseline, manual override, milestone (and PDF).
  a.q("go('goals');editGoal()");assert.match(a.get('#modal').innerHTML,/Pemasukan tercatat/);
  assert.equal(await a.submit({title:'Target baca',description:'Baca buku',category:'Pendidikan',priority:'Tinggi',year:String(a.q('YEAR')),due:a.q("String(YEAR)+'-12-31'"),source:'reading',unit:'buku',initial:'0',target:'4',value:'0',linked:''}),'');
@@ -85,7 +85,7 @@ function session(){
  a.q("editReminderV5()");await a.submit({title:'Baca malam',sound:'drop',module:'reading',frequency:'daily',date:a.q('TODAY'),time:'00:00',active:'yes'});a.eq("reminderDueV5(state.reminders.at(-1),TODAY,'20:00')",true);
  a.q("markReminderV5(state.reminders.at(-1).id,false)");a.eq("reminderDueV5(state.reminders.at(-1),TODAY,'20:00')",false);
  // All report types generate real PDF bytes; journal PDF defaults to text omission.
- a.q("go('journal');unlockJournalV5()");await a.submit({pin:'123456'});
+ a.q("go('journal')");
  for(let mod of ['reading','journal','goals','ramadan','habit','planner']){let r=a.q(`personalReportLines('${mod}',{start:shift(TODAY,-50),end:TODAY,year:YEAR,ramYear:'1450',includeText:'no'})`);if(mod==='journal')assert(!JSON.stringify(r).includes('Catatan pribadi uji'));let bytes=a.q(`personalPdfBytes(personalReportNames['${mod}'],personalReportLines('${mod}',{start:shift(TODAY,-50),end:TODAY,year:YEAR,ramYear:'1450'}))`);assert.equal(Buffer.from(bytes).subarray(0,8).toString(),'%PDF-1.4');if(process.env.NADI_TEST_PDF_DIR)fs.writeFileSync(path.join(process.env.NADI_TEST_PDF_DIR,mod+'.pdf'),Buffer.from(bytes))}
  a.q("save()");let b=session();
  b.eq("state.prefs.birthDate",'2000-01-01');b.eq('state.prefs.character','star');

@@ -1170,9 +1170,49 @@ body.native-mode .modal-wrap{backdrop-filter:none}
 body.pin-away{visibility:hidden}
 body.native-mode #deviceScreen .top{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}
 
+
+/* File: 88-workspace.css */
+.v5-book-row{gap:10px;align-items:center}
+.v5-book-row .v5-cover,.v5-cover.large{width:35%;max-width:135px;align-self:center}
+.v5-cover.large{width:38%}
+.v5-cover{aspect-ratio:9/16;position:relative}
+.v5-cover img{position:absolute;inset:0;object-fit:contain;background:var(--soft)}
+.v5-book-row .grow{padding:0;overflow-wrap:anywhere}
+.v5-book-row .v5-title-button{margin:4px 0}
+.v5-book-row .v5-title-button h3{line-height:1.24}
+.v5-cover-preview>img{height:auto;width:min(125px,100%);aspect-ratio:9/16}
+.today-title{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:calc(24px * var(--font-scale));margin-top:4px}
+#homeClock{font-variant-numeric:tabular-nums;letter-spacing:.02em;font-size:.69em;background:var(--soft);color:var(--accent);padding:3px 10px;border-radius:12px}
+.task-schedule{display:flex;flex-wrap:wrap;align-items:center;gap:4px 7px;margin:5px 0;color:var(--muted);font-size:calc(12px * var(--font-scale));font-variant-numeric:tabular-nums}
+.task-schedule .ic{--icon-size:14px}
+.task-schedule span:not(.ic)+span{border-inline-start:1px solid var(--line);padding-inline-start:7px}
+.saving-plan{display:grid;gap:6px;background:var(--bg);padding:12px;border-radius:15px;margin-top:14px}
+.saving-rates{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px;align-items:center;font-size:calc(12px * var(--font-scale));font-variant-numeric:tabular-nums}
+.saving-rates.adjusted{grid-template-columns:auto repeat(2,minmax(0,1fr))}
+.saving-rates b,.saving-rates small{text-align:right;overflow-wrap:anywhere}
+.saving-rates b{color:var(--accent)}
+#app .top{position:sticky;top:0;background:var(--bg);z-index:24}
+#main{overflow-x:clip}
+#main>.tabs,#main>.v5-tabs{position:sticky;top:var(--top-height,66px);background:var(--bg);z-index:14;padding-block:6px}
+html{overscroll-behavior-y:none}
+#pullStatus{position:fixed;top:var(--top-height,66px);left:50%;transform:translateX(-50%);border-radius:20px;background:var(--surface);color:var(--accent);box-shadow:0 4px 16px #0002;z-index:32;padding:9px 14px;white-space:nowrap;font-size:13px;font-weight:600}
+#pullStatus:empty{display:none}
+.loading-shell{display:grid;gap:16px;padding:24px 18px;pointer-events:none}
+.loading-shell i{display:block;background:linear-gradient(110deg,var(--line) 30%,var(--surface) 47%,var(--line) 64%);background-size:250% 100%;height:102px;border-radius:18px;animation:loading-wash 1.35s linear infinite}
+.loading-shell i:first-child{height:23px;width:48%}
+.loading-shell i:nth-child(2){height:152px}
+@keyframes loading-wash{to{background-position:-250% 0}}
+@media(prefers-reduced-motion:reduce){.loading-shell i{animation:none}}
+#app>.loading-shell{display:none}
+#app.refreshing>.loading-shell{display:grid;position:absolute;inset:var(--top-height,66px) 0 0;background:var(--bg);align-content:start;z-index:20}
+#app.refreshing #main{visibility:hidden}
+#privacyCover{display:none}
+body.pin-away #privacyCover{display:grid;place-content:center;justify-items:center;gap:12px;position:fixed;inset:0;z-index:2147483647;visibility:visible;background:var(--bg);color:var(--ink);font-size:32px;letter-spacing:-1px}
+#privacyCover img{width:76px;height:76px}
+
 </style>
 </head>
-<body><div id="previewStudio"><aside id="studioControls" aria-label="Kontrol pratinjau desktop"><div class="studio-brand"><div class="brand nadi-logo" aria-hidden="true"></div><div><b>Nadi</b><small>Personal assistant · v0.9</small></div></div><h1 class="studio-title">Jalani hari<br>dengan ritmemu.</h1><p class="studio-subtitle">Coba fitur Nadi langsung di mockup HP. Data contoh hanya tersimpan di browser ini.</p><div class="studio-panel"><div class="studio-live"><div class="studio-swatch">Aa</div><div class="grow"><h3 id="studioTheme">Matcha Cloud</h3><span id="studioFont" class="studio-value">Inter</span></div></div><button class="btn" onclick="openAppearance()">Atur tampilan aplikasi <span class="ic ic-ChevronRight" aria-hidden="true"></span></button><div class="studio-mode" aria-label="Mode pratinjau"><button id="previewMock" class="active" aria-pressed="true" onclick="switchPreview('mock')">Mockup HP</button><button id="previewFull" aria-pressed="false" onclick="switchPreview('full')">Tanpa bingkai</button></div></div><div class="studio-caption"><div class="storage-indicator"><span class="storage-dot"></span><span id="studioStorage">Penyimpanan lokal aktif</span></div>Data tersimpan di browser ini. Ekspor cadangan dari Pengaturan untuk memindahkan data.</div></aside><div id="deviceShell"><div id="deviceStatus" aria-hidden="true"><span id="deviceTime"></span><span class="device-lens"></span><div class="status-right"><div class="status-signal"><i></i><i></i><i></i><i></i></div><span class="status-battery"></span></div></div><div id="deviceScreen"><div id="app"><header class="top" id="topHeader"><button id="profileLeft" class="round profile-left" onclick="go('settings')" aria-label="Profil">N</button><div class="brand nadi-logo" aria-hidden="true"></div><div class="brandarea" id="brandArea"><b>Nadi</b><small>PERSONAL ASSISTANT</small></div><button class="round" onclick="openReminders()" aria-label="Pengingat"><span class="ic ic-Bell" aria-hidden="true"></span></button><button class="round avatar" onclick="go('settings')" id="profile" aria-label="Profil">R</button></header><main id="main"></main></div></div><nav class="nav" id="nav" aria-label="Navigasi utama"></nav><div id="modal"></div><div id="pickerLayer"></div><div id="appLock" hidden></div><div id="onboarding" class="onboarding" aria-hidden="true"></div><div id="toast" aria-live="polite"></div><div id="homeIndicator" aria-hidden="true"></div></div></div><div class="report" id="report"></div>
+<body><div id="previewStudio"><aside id="studioControls" aria-label="Kontrol pratinjau desktop"><div class="studio-brand"><div class="brand nadi-logo" aria-hidden="true"></div><div><b>Nadi</b><small>Personal assistant · v0.9</small></div></div><h1 class="studio-title">Jalani hari<br>dengan ritmemu.</h1><p class="studio-subtitle">Coba fitur Nadi langsung di mockup HP. Data contoh hanya tersimpan di browser ini.</p><div class="studio-panel"><div class="studio-live"><div class="studio-swatch">Aa</div><div class="grow"><h3 id="studioTheme">Matcha Cloud</h3><span id="studioFont" class="studio-value">Inter</span></div></div><button class="btn" onclick="openAppearance()">Atur tampilan aplikasi <span class="ic ic-ChevronRight" aria-hidden="true"></span></button><div class="studio-mode" aria-label="Mode pratinjau"><button id="previewMock" class="active" aria-pressed="true" onclick="switchPreview('mock')">Mockup HP</button><button id="previewFull" aria-pressed="false" onclick="switchPreview('full')">Tanpa bingkai</button></div></div><div class="studio-caption"><div class="storage-indicator"><span class="storage-dot"></span><span id="studioStorage">Penyimpanan lokal aktif</span></div>Data tersimpan di browser ini. Ekspor cadangan dari Pengaturan untuk memindahkan data.</div></aside><div id="deviceShell"><div id="deviceStatus" aria-hidden="true"><span id="deviceTime"></span><span class="device-lens"></span><div class="status-right"><div class="status-signal"><i></i><i></i><i></i><i></i></div><span class="status-battery"></span></div></div><div id="deviceScreen"><div id="app"><header class="top" id="topHeader"><button id="profileLeft" class="round profile-left" onclick="go('settings')" aria-label="Profil">N</button><div class="brand nadi-logo" aria-hidden="true"></div><div class="brandarea" id="brandArea"><b>Nadi</b><small>PERSONAL ASSISTANT</small></div><button class="round" onclick="openReminders()" aria-label="Pengingat"><span class="ic ic-Bell" aria-hidden="true"></span></button><button class="round avatar" onclick="go('settings')" id="profile" aria-label="Profil">R</button></header><div id="pullStatus" role="status"></div><div class="loading-shell" aria-hidden="true"><i></i><i></i><i></i><i></i></div><main id="main"><div class="loading-shell" aria-hidden="true"><i></i><i></i><i></i><i></i></div></main></div></div><nav class="nav" id="nav" aria-label="Navigasi utama"></nav><div id="modal"></div><div id="pickerLayer"></div><div id="privacyCover"><img alt="" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMDAgMzAwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Ik5hZGkiPjxyZWN0IHdpZHRoPSIzMDAiIGhlaWdodD0iMzAwIiByeD0iODQiIGZpbGw9IiNCMTQzNjEiLz48cGF0aCBmaWxsPSIjZmZmIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1MCA1MCkiIGQ9Ik05IDEyNyBDOSA4MSA0OCA0NSA4OSA0NSBDMTI5IDQ1IDE1NyA3NyAxNTcgMTE2IEwxNTcgMTM0IEMxNTcgMTQ2IDE2MyAxNDkgMTcxIDE0MSBDMTgxIDEzMSAxOTUgMTM4IDE5MCAxNTEgQzE4NCAxNjggMTY0IDE4OCAxNDMgMTg4IEMxMjYgMTg4IDExNSAxNzggMTE1IDE2MiBMMTE1IDEyMiBDMTE1IDEwNCAxMDMgOTAgODcgOTAgQzY5IDkwIDU0IDEwNSA1NCAxMjYgTDU0IDE2NiBDNTQgMTc5IDQ0IDE4OCAzMSAxODggQzE5IDE4OCA5IDE3OSA5IDE2NiBaIE0xMzggNTcgQzEzNiAyOCAxNTQgMTAgMTgyIDExIFExODQgMTEgMTg0IDEzIEMxODUgNDIgMTY3IDU5IDE0MCA1OCBRMTM4IDU4IDEzOCA1NyBaIi8+PC9zdmc+Cg=="><b>Nadi</b></div><div id="appLock" hidden></div><div id="onboarding" class="onboarding" aria-hidden="true"></div><div id="toast" aria-live="polite"></div><div id="homeIndicator" aria-hidden="true"></div></div></div><div class="report" id="report"></div>
 <script>
 
 /* File: 00-core-legacy.js */
@@ -1359,18 +1399,18 @@ function recordTx(t){let w=wallet(t.wallet);req(w&&!w.archived,'Dompet tidak ter
 function editDebt(i){let d=state.debts.find(x=>x.id===i);if(!d&&!activeWallets().length){toast('Tambahkan dompet terlebih dahulu.');editWallet();return}form(d?'Edit detail hutang / piutang':'Catat hutang / piutang',sel('Jenis','type',[['debt','Hutang — kewajiban bayar'],['receivable','Piutang — tagihan ke pihak lain']],d?.type||'debt')+field('Nama pihak terkait','person',d?.person||'','text','required')+(!d?field('Nominal (Rp)','amount','','number','min="1" required'):'<div class="notice">Nominal awal '+money(d.amount)+' · sisa '+money(d.remain)+'</div>')+field('Tanggal pinjam','borrow',d?.borrow||TODAY,'date','required')+field('Jatuh tempo','due',d?.due||TODAY,'date','required')+sel('Dompet terkait','wallet',activeWallets(),d?.wallet)+(!d?sel('Pencatatan dana awal','cash',[['no','Sudah tercermin dalam saldo / hanya catat tagihan'],['yes','Perbarui saldo dompet saat pencatatan']])+'<small>Hutang menambah kas jika dana diterima. Piutang mengurangi kas jika dana dipinjamkan. Opsi pertama tidak mengubah saldo.</small>':''),v=>{req(v.person.trim());req(v.due>=v.borrow,'Jatuh tempo tidak boleh sebelum tanggal pinjam.');req(wallet(v.wallet),'Pilih dompet terkait.');if(d){req(d.type===v.type,'Jenis tagihan yang sudah dibuat tidak dapat diubah.');Object.assign(d,{person:v.person,borrow:v.borrow,due:v.due,wallet:v.wallet})}else{let amount=positive(v.amount),di=id();if(v.cash==='yes')recordTx({wallet:v.wallet,type:v.type==='debt'?'income':'expense',amount,date:v.borrow,note:(v.type==='debt'?'Dana hutang dari ':'Dana piutang ke ')+v.person,kind:'debt_open',related:di});state.debts.push({id:di,type:v.type,person:v.person,borrow:v.borrow,due:v.due,wallet:v.wallet,amount,remain:amount,history:[]})}},d?()=>deleteFinanceItem('debts',d):null,financeDeleteMessage('debts'))}
 function payDebt(i){let d=state.debts.find(x=>x.id===i);if(d.remain===0){toast('Tagihan sudah lunas.');return}form(d.type==='debt'?'Catat pembayaran hutang':'Catat penerimaan piutang','<div class="card row">'+icon(d.type==='debt'?'ArrowUpRight':'ArrowDownLeft')+'<div class="grow"><h3 translate="no">'+esc(d.person)+'</h3><small>Sisa tagihan '+money(d.remain)+'</small></div></div>'+sel(d.type==='debt'?'Dompet pembayaran':'Dompet penerimaan','wallet',activeWallets(),d.wallet)+field('Nominal cicilan (Rp)','amount',d.remain,'number','min="1" max="'+d.remain+'" required')+field('Tanggal pembayaran','date',TODAY,'date','required')+field('Catatan','note')+'<small>'+(d.type==='debt'?'Saldo dompet akan berkurang sesuai pembayaran.':'Saldo dompet akan bertambah sesuai penerimaan.')+'</small>',v=>{let n=positive(v.amount);req(n<=d.remain,'Nominal tidak boleh melebihi sisa tagihan.');req(v.date>=d.borrow,'Tanggal pembayaran sebelum tanggal pinjam.');let tx=recordTx({wallet:v.wallet,type:d.type==='debt'?'expense':'income',amount:n,date:v.date,note:v.note||((d.type==='debt'?'Bayar hutang: ':'Terima piutang: ')+d.person),kind:'debt_payment',related:d.id});d.remain-=n;d.history.push({...v,amount:n,txId:tx.id})})}
 function debtDetails(i){let d=state.debts.find(x=>x.id===i);sheet(esc(d.person),'<div class="card"><div class="row between"><span class="pill '+(d.type==='debt'?'warn':'')+'">'+(d.type==='debt'?'Hutang':'Piutang')+'</span><span class="pill">'+(d.remain===0?'Lunas':d.remain<d.amount?'Dicicil':'Belum lunas')+'</span></div><div class="metric">'+money(d.remain)+'</div><small>Sisa dari '+money(d.amount)+'</small>'+bar(pct(d.amount-d.remain,d.amount))+'<div class="divider"></div><div class="statline"><span>Dompet terkait</span><b>'+esc(wallet(d.wallet)?.name||'—')+'</b></div><div class="statline"><span>Tanggal pinjam</span><b>'+fmt(d.borrow)+'</b></div><div class="statline"><span>Jatuh tempo</span><b>'+fmt(d.due)+'</b></div></div>'+section('Riwayat pembayaran','<div class="card">'+(d.history.length?d.history.slice().reverse().map(h=>'<div class="listrow row between"><div><h3>'+money(h.amount)+'</h3><small>'+fmt(h.date)+' · '+esc(wallet(h.wallet)?.name)+'</small></div><span class="pill">Tercatat</span></div>').join(''):empty('Belum ada cicilan/pembayaran.'))+'</div>')+'<div class="stack" style="margin-top:13px">'+(d.remain>0?btn('Catat pembayaran',"payDebt('"+d.id+"')",'full'):'')+btn('Edit detail',"editDebt('"+d.id+"')",'outline full')+'</div>')}
-function editSaving(i){let g=state.savings.find(x=>x.id===i);form(g?'Edit target tabungan':'Target tabungan baru',field('Nama target','title',g?.title||'','text','required')+field('Nominal target (Rp)','target',g?.target||'','number','min="1" required')+field('Tanggal target (opsional)','date',g?.date||'','date')+lookFields(g||{},'Coins'),v=>{let target=positive(v.target),o={title:v.title.trim(),target,date:v.date,color:safeColor(v.color),icon:v.icon};req(o.title);if(g)Object.assign(g,o);else state.savings.push({id:id(),...o,alloc:{},history:[]})},g?()=>deleteFinanceItem('savings',g):null,financeDeleteMessage('savings'))}
+function editSaving(i){let g=state.savings.find(x=>x.id===i);form(g?'Edit target tabungan':'Target tabungan baru',field('Nama target','title',g?.title||'','text','required')+field('Nominal target (Rp)','target',g?.target||'','number','min="1" required')+(g?.estimatedStart?field('Tanggal mulai','createdOn',g.createdOn,'date','required max="'+TODAY+'"'):'')+field('Tanggal target (opsional)','date',g?.date||'','date')+lookFields(g||{},'Coins'),v=>{let target=positive(v.target),o={title:v.title.trim(),target,date:v.date,color:safeColor(v.color),icon:v.icon};req(o.title);if(g?.estimatedStart&&v.createdOn){checkDate(v.createdOn,{past:true});o.createdOn=v.createdOn;o.estimatedStart=false}if(g)Object.assign(g,o);else state.savings.push({id:id(),createdOn:TODAY,...o,alloc:{},history:[]})},g?()=>deleteFinanceItem('savings',g):null,financeDeleteMessage('savings'))}
 function savingMove(i,t){let g=state.savings.find(x=>x.id===i),deposit=t==='deposit',ws=deposit?activeWallets():activeWallets().filter(([w])=>num(g.alloc[w])>0);if(!ws.length){toast(deposit?'Tambahkan dompet dulu.':'Belum ada dana yang dapat ditarik.');return}form(deposit?'Setor dana tabungan':'Gunakan / tarik dana','<div class="card row">'+catIcon(g)+'<div class="grow"><h3 translate="no">'+esc(g.title)+'</h3><small>Terkumpul '+money(saved(g))+'</small></div></div>'+sel('Dompet penyimpanan','wallet',ws.map(([w,n])=>[w,n+' · '+money(deposit?available(w):num(g.alloc[w]))]))+field('Nominal (Rp)','amount','','number','min="1" required')+field('Tanggal','date',TODAY,'date','required')+field(deposit?'Catatan (opsional)':'Tujuan penggunaan','note','', 'text',deposit?'':'required')+(!deposit?sel('Pencatatan keuangan','use',[['release','Tarik ke saldo bebas pakai (tanpa pengeluaran)'],['expense','Gunakan dana (catat pengeluaran)']])+'<div id="savingCat"></div>':'<small>Setor hanya mengunci saldo pada dompet ini. Saldo fisik tidak berkurang.</small>'),v=>{let n=positive(v.amount),w=wallet(v.wallet);req(w&&!w.archived,'Dompet tidak tersedia.');let a=num(g.alloc[w.id]),before=a;let txId='';if(deposit){req(n<=available(w.id),'Saldo bebas pakai tidak cukup.');g.alloc[w.id]=a+n}else{req(n<=a,'Saldo tabungan pada dompet ini tidak cukup.');req(v.note?.trim(),'Isi tujuan penggunaan.');g.alloc[w.id]=a-n;try{if(v.use==='expense')txId=recordTx({wallet:w.id,type:'expense',cat:v.cat||'',amount:n,date:v.date,note:v.note||'Penggunaan '+g.title,kind:'saving_withdraw',related:g.id}).id}catch(e){g.alloc[w.id]=before;throw e}}g.history.push({...v,amount:n,type:t,txId})});if(!deposit){let s=$('[name=use]');const upd=()=>{$('#savingCat').innerHTML=s.value==='expense'?transactionCategory('expense'):''};s.onchange=upd;upd()}}
 function savingHistory(i){let g=state.savings.find(x=>x.id===i);sheet('Riwayat '+esc(g.title),'<div class="card">'+(g.history.length?g.history.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<div class="listrow row">'+icon(x.type==='deposit'?'ArrowDownLeft':'ArrowUpRight',x.type!=='deposit')+'<div class="grow"><h3>'+(x.type==='deposit'?'Setor dana':x.use==='expense'?'Penggunaan dana':'Tarik dana')+'</h3><small>'+fmt(x.date)+' · '+esc(wallet(x.wallet)?.name)+'</small><p class="muted">'+esc(x.note||'')+'</p></div><b class="'+(x.type==='deposit'?'positive':'negative')+'">'+(x.type==='deposit'?'+':'-')+money(x.amount)+'</b></div>').join(''):empty('Belum ada mutasi sejak data awal.'))+'</div>')}
 function editInvest(i){let a=state.invests.find(x=>x.id===i);form(a?'Edit aset investasi':'Tambah aset investasi',field('Nama aset','title',a?.title||'','text','required')+sel('Jenis','type',['Reksa dana','Saham','Emas','Crypto','Obligasi','Lainnya'],a?.type||'Reksa dana')+(!a?field('Modal awal (Rp)','capital',0,'number','min="0" required')+field('Nilai pasar awal (Rp)','value',0,'number','min="0" required')+field('Tanggal awal','date',TODAY,'date','required')+sel('Sumber modal awal','wallet',[['','Catat mandiri / sudah dimiliki'],...activeWallets()]):'')+lookFields(a||{},'TrendingUp'),v=>{let title=v.title.trim();req(title);let o={title,type:v.type,icon:v.icon,color:safeColor(v.color)};if(a)Object.assign(a,o);else{let capital=num(v.capital),value=num(v.value),aid=id();req(capital>=0&&value>=0);if(v.wallet&&capital>0)recordTx({wallet:v.wallet,type:'investment',amount:capital,date:v.date,note:'Modal awal '+title,kind:'investment_capital',related:aid});state.invests.push({id:aid,...o,capital,value,history:[{date:v.date,capital,value,kind:'initial',amount:capital,wallet:v.wallet||''}]})}},a?()=>deleteFinanceItem('invests',a):null,financeDeleteMessage('invests'))}
 function investMove(i,type){let a=state.invests.find(x=>x.id===i),capital=type==='capital';form(capital?'Tambah modal / setor':'Update nilai portofolio','<div class="card row">'+catIcon(a)+'<div class="grow"><h3 translate="no">'+esc(a.title)+'</h3><small>Modal '+money(a.capital)+' · nilai '+money(a.value)+'</small></div></div>'+field(capital?'Nominal penambahan modal (Rp)':'Nilai pasar terkini (Rp)','amount',capital?'':a.value,'number','min="'+(capital?'1':'0')+'" required')+field('Tanggal','date',TODAY,'date','required')+(capital?sel('Sumber modal','wallet',[['','Catat mandiri'],...activeWallets()])+'<small>Jika memakai dompet, saldo kas berkurang. Modal investasi bukan pengeluaran konsumsi.</small>':'<small>Update nilai pasar tidak mengubah kas atau modal yang sudah disetor.</small>'),v=>{let n=Number(v.amount);req(Number.isFinite(n)&&n>=0);let latest=a.history.reduce((d,h)=>h.date>d?h.date:d,'');req(v.date>=latest,'Tanggal tidak boleh sebelum pembaruan terakhir ('+latest+').');if(capital){req(n>0);if(v.wallet)recordTx({wallet:v.wallet,type:'investment',amount:n,date:v.date,note:'Tambah modal '+a.title,kind:'investment_capital',related:a.id});a.capital+=n;a.value+=n}else a.value=n;a.history.push({date:v.date,capital:a.capital,value:a.value,kind:type,amount:n,wallet:v.wallet||''})})}
 function investHistory(i){let a=state.invests.find(x=>x.id===i);sheet('Riwayat '+esc(a.title),'<div class="card">'+(a.history.length?a.history.slice().reverse().map(h=>'<div class="listrow"><div class="row between"><h3>'+fmt(h.date)+'</h3><span class="pill">'+(h.kind==='capital'?'Setor modal':h.kind==='initial'?'Saldo awal':'Update nilai')+'</span></div><div class="statline"><span>Modal</span><b>'+money(h.capital)+'</b></div><div class="statline"><span>Nilai pasar</span><b>'+money(h.value)+'</b></div><div class="statline"><span>Profit / Loss</span><b class="'+(h.value>=h.capital?'positive':'negative')+'">'+money(h.value-h.capital)+'</b></div>'+(h.wallet?'<small>Dompet sumber: '+esc(wallet(h.wallet)?.name)+'</small>':'')+'</div>').join(''):empty('Belum ada pembaruan.'))+'</div>')}
-function finance(){let body='';if(financeTab==='Ringkasan'){let current=TODAY.slice(0,7),inc=state.tx.filter(t=>t.type==='income'&&t.date.startsWith(current)).reduce((a,t)=>a+t.amount,0),out=state.tx.filter(t=>t.type==='expense'&&t.date.startsWith(current)).reduce((a,t)=>a+t.amount,0),cash=totalCash(),reserved=totalLocked();body='<div class="hero"><div class="row between"><small>Total aset kas + investasi</small>'+glyph('Wallet')+'</div><div class="big">'+money(cash+investTotal())+'</div><div class="hero-bottom"><div><small>Saldo bebas pakai</small><b>'+money(cash-reserved)+'</b></div><div><small>Tabungan terkunci</small><b>'+money(reserved)+'</b></div></div></div><div class="grid2" style="margin-top:12px"><div class="card mini finance-total"><div class="row">'+icon('ArrowDownLeft')+'<small>Pemasukan bulan ini</small></div><div class="metric positive">'+money(inc)+'</div></div><div class="card mini finance-total"><div class="row">'+icon('ArrowUpRight',true)+'<small>Pengeluaran bulan ini</small></div><div class="metric negative">'+money(out)+'</div></div></div>'+section('Dompet aktif','<div class="stack">'+(state.wallets.filter(w=>!w.archived).map(walletCard).join('')||empty('Belum ada dompet.'))+'</div>',link('Kelola',"setFinance('Dompet')"))+section('Mutasi terbaru','<div class="card">'+(state.tx.length?state.tx.slice(-5).reverse().map(txRow).join(''):empty('Belum ada transaksi. Tambahkan transaksi pertama.'))+'</div>',link('Semua',"setFinance('Transaksi')"))}else if(financeTab==='Dompet'){body='<div class="heading"><h2>Dompet / rekening</h2>'+btn('+ Dompet','editWallet()','small')+'</div><div class="stack">'+(state.wallets.map(walletCard).join('')||empty('Belum ada dompet.'))+'</div>'+section('Kategori transaksi','<button class="card row" style="width:100%;text-align:left" onclick="setFinance(\'Kategori\')">'+icon('Palette')+'<div class="grow"><h3>Kelola kategori</h3><small>Ikon, warna dan nama bebas</small></div>'+glyph('ChevronRight')+'</button>')}else if(financeTab==='Kategori')body='<div class="heading"><h2>Kategori keuangan</h2><span class="pill">'+state.cats.filter(c=>!c.deleted).length+' kategori</span></div>'+categoryPanel('finance');else if(financeTab==='Transaksi'){body='<div class="heading"><h2>Riwayat transaksi</h2>'+'<div class="tx-tools">'+btn(pickerText('Pindah saldo','Transfer'),'startTransfer()','small secondary')+btn('+ Transaksi','addTx()','small')+'</div>'+'</div><div class="card">'+(state.tx.length?transactionHistory():empty('Belum ada transaksi.'))+'</div>'}else if(financeTab==='Tabungan'){body='<div class="heading"><h2>Target tabungan</h2>'+btn('+ Target','editSaving()','small')+'</div><div class="notice" style="margin-bottom:11px">Setor dana mengunci saldo pada dompet. Dana yang ditarik bisa dibebaskan atau dipakai sebagai pengeluaran.</div><div class="stack">'+(state.savings.map(g=>'<div class="card"><div class="row">'+catIcon(g,'Coins')+'<div class="grow"><h3 translate="no">'+esc(g.title)+'</h3><small>'+ (g.date?'Target '+fmt(g.date):'Target fleksibel')+'</small></div><button class="round" onclick="editSaving(\''+g.id+'\')" aria-label="Edit target">'+glyph('Pencil')+'</button></div><div class="metric">'+money(saved(g))+'</div><div class="row between"><small>Target '+money(g.target)+'</small><span class="pill">'+pct(saved(g),g.target)+'%</span></div>'+bar(pct(saved(g),g.target))+'<div class="divider"></div><h3 style="margin-bottom:7px">Lokasi penyimpanan</h3>'+(Object.entries(g.alloc).filter(([w,n])=>n>0).map(([w,n])=>'<div class="row" style="margin:8px 0">'+catIcon(wallet(w),'Wallet')+'<span class="grow">'+esc(wallet(w)?.name||'Dompet lama')+'</span><b>'+money(n)+'</b></div>').join('')||'<small>Belum ada alokasi dana.</small>')+'<div class="grid2" style="margin-top:13px">'+btn('Setor dana',"savingMove('"+g.id+"','deposit')",'small')+btn('Gunakan / tarik',"savingMove('"+g.id+"','withdraw')",'small secondary')+'</div>'+link('Riwayat mutasi',"savingHistory('"+g.id+"')")+'</div>').join('')||empty('Buat target tabungan pertama.'))+'</div>'}else if(financeTab==='Hutang'){let debts=state.debts.filter(d=>d.type==='debt').reduce((s,d)=>s+d.remain,0),receiv=state.debts.filter(d=>d.type==='receivable').reduce((s,d)=>s+d.remain,0);body='<div class="grid2"><div class="card mini"><small>Sisa hutang</small><div class="metric negative">'+money(debts)+'</div></div><div class="card mini"><small>Sisa piutang</small><div class="metric positive">'+money(receiv)+'</div></div></div>'+section('Daftar hutang & piutang','<div class="stack">'+(state.debts.map(d=>'<div class="card"><div class="row">'+catIcon({icon:d.type==='debt'?'ArrowUpRight':'ArrowDownLeft',color:d.type==='debt'?'#CE7558':'#4C9B72'})+'<div class="grow"><h3 translate="no">'+esc(d.person)+'</h3><small>'+ (d.type==='debt'?'Hutang':'Piutang')+' · '+esc(wallet(d.wallet)?.name||'Dompet')+'</small></div><span class="pill '+(d.remain===0?'':'warn')+'">'+(d.remain===0?'Lunas':d.remain<d.amount?'Dicicil':'Belum lunas')+'</span></div><div class="metric">'+money(d.remain)+'</div><small>Dari '+money(d.amount)+' · '+fmt(d.borrow)+' → '+fmt(d.due)+'</small>'+bar(pct(d.amount-d.remain,d.amount))+'<div class="row between" style="margin-top:12px">'+(d.remain>0?btn(d.type==='debt'?'Catat pembayaran':'Catat penerimaan',"payDebt('"+d.id+"')",'small'):'<span class="pill">'+glyph('CircleCheck')+' Lunas</span>')+btn('Detail & riwayat',"debtDetails('"+d.id+"')",'small outline')+'</div></div>').join('')||empty('Belum ada hutang atau piutang.'))+'</div>',btn('+ Catat','editDebt()','small'))}else if(financeTab==='Investasi'){body=investmentPage()}else if(financeTab==='Laporan'){body='<div class="card"><div class="row">'+icon('Download')+'<div class="grow"><h2>Unduh rekap keuangan</h2><small>PDF dengan rentang tanggal dan filter</small></div></div><form id="reportFilter" class="form" onsubmit="makeReport(event)"><div class="grid2">'+field('Dari','start',TODAY.slice(0,7)+'-01','date','required')+field('Sampai','end',TODAY,'date','required')+'</div>'+sel('Dompet','wallet',[['','Semua dompet'],...state.wallets.map(w=>[w.id,w.name+(w.archived?' (Arsip)':'')])])+sel('Jenis laporan','type',[['','Semua (lengkap)'],['income','Pemasukan'],['expense','Pengeluaran'],['transfer','Transfer'],['debt','Hutang/piutang'],['saving','Mutasi tabungan'],['investment','Portofolio investasi']])+'<div class="notice">PDF mencakup periode, ringkasan transaksi, detail mutasi, serta riwayat tabungan/investasi menurut filter. Nilai portofolio memakai snapshot terakhir pada atau sebelum tanggal akhir.</div><button class="btn full" type="submit">'+glyph('Download')+' Download PDF</button></form></div>'}return hdr('Keuangan','Kelola uang, aset, dan target.',btn('+','addTx()','small'))+tabs(['Ringkasan','Dompet','Kategori','Transaksi','Tabungan','Hutang','Investasi','Laporan'],financeTab,'setFinance')+body}
+function finance(){let body='';if(financeTab==='Ringkasan'){let current=TODAY.slice(0,7),inc=state.tx.filter(t=>t.type==='income'&&t.date.startsWith(current)).reduce((a,t)=>a+t.amount,0),out=state.tx.filter(t=>t.type==='expense'&&t.date.startsWith(current)).reduce((a,t)=>a+t.amount,0),cash=totalCash(),reserved=totalLocked();body='<div class="hero"><div class="row between"><small>Total aset kas + investasi</small>'+glyph('Wallet')+'</div><div class="big">'+money(cash+investTotal())+'</div><div class="hero-bottom"><div><small>Saldo bebas pakai</small><b>'+money(cash-reserved)+'</b></div><div><small>Tabungan terkunci</small><b>'+money(reserved)+'</b></div></div></div><div class="grid2" style="margin-top:12px"><div class="card mini finance-total"><div class="row">'+icon('ArrowDownLeft')+'<small>Pemasukan bulan ini</small></div><div class="metric positive">'+money(inc)+'</div></div><div class="card mini finance-total"><div class="row">'+icon('ArrowUpRight',true)+'<small>Pengeluaran bulan ini</small></div><div class="metric negative">'+money(out)+'</div></div></div>'+section('Dompet aktif','<div class="stack">'+(state.wallets.filter(w=>!w.archived).map(walletCard).join('')||empty('Belum ada dompet.'))+'</div>',link('Kelola',"setFinance('Dompet')"))+section('Mutasi terbaru','<div class="card">'+(state.tx.length?state.tx.slice(-5).reverse().map(txRow).join(''):empty('Belum ada transaksi. Tambahkan transaksi pertama.'))+'</div>',link('Semua',"setFinance('Transaksi')"))}else if(financeTab==='Dompet'){body='<div class="heading"><h2>Dompet / rekening</h2>'+btn('+ Dompet','editWallet()','small')+'</div><div class="stack">'+(state.wallets.map(walletCard).join('')||empty('Belum ada dompet.'))+'</div>'+section('Kategori transaksi','<button class="card row" style="width:100%;text-align:left" onclick="setFinance(\'Kategori\')">'+icon('Palette')+'<div class="grow"><h3>Kelola kategori</h3><small>Ikon, warna dan nama bebas</small></div>'+glyph('ChevronRight')+'</button>')}else if(financeTab==='Kategori')body='<div class="heading"><h2>Kategori keuangan</h2><span class="pill">'+state.cats.filter(c=>!c.deleted).length+' kategori</span></div>'+categoryPanel('finance');else if(financeTab==='Transaksi'){body='<div class="heading"><h2>Riwayat transaksi</h2>'+'<div class="tx-tools">'+btn(pickerText('Pindah saldo','Transfer'),'startTransfer()','small secondary')+btn('+ Transaksi','addTx()','small')+'</div>'+'</div><div class="card">'+(state.tx.length?transactionHistory():empty('Belum ada transaksi.'))+'</div>'}else if(financeTab==='Tabungan'){body='<div class="heading"><h2>Target tabungan</h2>'+btn('+ Target','editSaving()','small')+'</div><div class="notice" style="margin-bottom:11px">Setor dana mengunci saldo pada dompet. Dana yang ditarik bisa dibebaskan atau dipakai sebagai pengeluaran.</div><div class="stack">'+(state.savings.map(g=>'<div class="card"><div class="row">'+catIcon(g,'Coins')+'<div class="grow"><h3 translate="no">'+esc(g.title)+'</h3><small>'+ (g.date?'Target '+fmt(g.date,{day:'numeric',month:'short',year:'numeric'}):'Target fleksibel')+'</small></div><button class="round" onclick="editSaving(\''+g.id+'\')" aria-label="Edit target">'+glyph('Pencil')+'</button></div><div class="metric">'+money(saved(g))+'</div><div class="row between"><small>Target '+money(g.target)+'</small><span class="pill">'+pct(saved(g),g.target)+'%</span></div>'+bar(pct(saved(g),g.target))+savingSimulation(g)+'<div class="divider"></div><h3 style="margin-bottom:7px">Lokasi penyimpanan</h3>'+(Object.entries(g.alloc).filter(([w,n])=>n>0).map(([w,n])=>'<div class="row" style="margin:8px 0">'+catIcon(wallet(w),'Wallet')+'<span class="grow">'+esc(wallet(w)?.name||'Dompet lama')+'</span><b>'+money(n)+'</b></div>').join('')||'<small>Belum ada alokasi dana.</small>')+'<div class="grid2" style="margin-top:13px">'+btn('Setor dana',"savingMove('"+g.id+"','deposit')",'small')+btn('Gunakan / tarik',"savingMove('"+g.id+"','withdraw')",'small secondary')+'</div>'+link('Riwayat mutasi',"savingHistory('"+g.id+"')")+'</div>').join('')||empty('Buat target tabungan pertama.'))+'</div>'}else if(financeTab==='Hutang'){let debts=state.debts.filter(d=>d.type==='debt').reduce((s,d)=>s+d.remain,0),receiv=state.debts.filter(d=>d.type==='receivable').reduce((s,d)=>s+d.remain,0);body='<div class="grid2"><div class="card mini"><small>Sisa hutang</small><div class="metric negative">'+money(debts)+'</div></div><div class="card mini"><small>Sisa piutang</small><div class="metric positive">'+money(receiv)+'</div></div></div>'+section('Daftar hutang & piutang','<div class="stack">'+(state.debts.map(d=>'<div class="card"><div class="row">'+catIcon({icon:d.type==='debt'?'ArrowUpRight':'ArrowDownLeft',color:d.type==='debt'?'#CE7558':'#4C9B72'})+'<div class="grow"><h3 translate="no">'+esc(d.person)+'</h3><small>'+ (d.type==='debt'?'Hutang':'Piutang')+' · '+esc(wallet(d.wallet)?.name||'Dompet')+'</small></div><span class="pill '+(d.remain===0?'':'warn')+'">'+(d.remain===0?'Lunas':d.remain<d.amount?'Dicicil':'Belum lunas')+'</span></div><div class="metric">'+money(d.remain)+'</div><small>Dari '+money(d.amount)+' · '+fmt(d.borrow)+' → '+fmt(d.due)+'</small>'+bar(pct(d.amount-d.remain,d.amount))+'<div class="row between" style="margin-top:12px">'+(d.remain>0?btn(d.type==='debt'?'Catat pembayaran':'Catat penerimaan',"payDebt('"+d.id+"')",'small'):'<span class="pill">'+glyph('CircleCheck')+' Lunas</span>')+btn('Detail & riwayat',"debtDetails('"+d.id+"')",'small outline')+'</div></div>').join('')||empty('Belum ada hutang atau piutang.'))+'</div>',btn('+ Catat','editDebt()','small'))}else if(financeTab==='Investasi'){body=investmentPage()}else if(financeTab==='Laporan'){body='<div class="card"><div class="row">'+icon('Download')+'<div class="grow"><h2>Report Mutasi</h2><small>PDF dengan rentang tanggal dan filter</small></div></div><form id="reportFilter" class="form" onsubmit="makeReport(event)"><div class="grid2">'+field('Dari','start',TODAY.slice(0,7)+'-01','date','required')+field('Sampai','end',TODAY,'date','required')+'</div>'+sel('Dompet','wallet',[['','Semua dompet'],...state.wallets.map(w=>[w.id,w.name+(w.archived?' (Arsip)':'')])])+sel('Jenis laporan','type',[['','Semua (lengkap)'],['income','Pemasukan'],['expense','Pengeluaran'],['transfer','Transfer'],['debt','Hutang/piutang'],['saving','Mutasi tabungan'],['investment','Portofolio investasi']])+'<div class="notice">PDF mencakup periode, ringkasan transaksi, detail mutasi, serta riwayat tabungan/investasi menurut filter. Nilai portofolio memakai snapshot terakhir pada atau sebelum tanggal akhir.</div><button class="btn full" type="submit">'+glyph('Download')+' Download PDF</button></form></div>'+annualReportCard()}return hdr('Keuangan','Kelola uang, aset, dan target.',btn('+','addTx()','small'))+tabs(['Ringkasan','Dompet','Kategori','Transaksi','Tabungan','Hutang','Investasi','Laporan'],financeTab,'setFinance')+body}
 function reportData(v){req(v.start&&v.end&&v.end>=v.start,'Tanggal akhir harus setelah tanggal awal.');let within=d=>d>=v.start&&d<=v.end,matching=t=>!v.wallet||t.wallet===v.wallet||t.to===v.wallet,all=state.tx.filter(t=>within(t.date)&&matching(t)),type=v.type||'',tx=all.filter(t=>!type||type==='debt'&&t.kind?.startsWith('debt_')||t.type===type||type==='investment'&&t.type==='investment_withdraw'||type==='saving'&&t.kind==='saving_withdraw');let sum=(a,t)=>a.filter(x=>x.type===t).reduce((s,x)=>s+x.amount,0);let savings=(!type||type==='saving')?state.savings.flatMap(g=>g.history.filter(h=>within(h.date)&&(!v.wallet||h.wallet===v.wallet)).map(h=>({...h,title:g.title}))):[];let invests=(!type||type==='investment')?state.invests.filter(a=>!v.wallet||a.history.some(h=>h.wallet===v.wallet&&h.date<=v.end)).map(a=>({title:a.title,last:a.history.filter(h=>h.date<=v.end).sort((a,b)=>a.date.localeCompare(b.date)).at(-1),history:a.history.filter(h=>within(h.date)&&(!v.wallet||h.wallet===v.wallet))})).filter(a=>a.last):[];let debts=(!type||type==='debt')?state.debts.filter(d=>d.borrow<=v.end&&(!v.wallet||d.wallet===v.wallet||d.history.some(h=>h.wallet===v.wallet&&within(h.date)))).map(d=>({person:d.person,type:d.type,due:d.due,amount:d.amount,remain:d.amount-d.history.filter(h=>h.date<=v.end).reduce((a,b)=>a+b.amount,0),history:d.history.filter(h=>within(h.date)&&(!v.wallet||h.wallet===v.wallet))})):[];return {v,tx:tx.sort((a,b)=>a.date.localeCompare(b.date)),income:sum(tx,'income'),expense:sum(tx,'expense'),capital:sum(tx,'investment'),withdrawal:sum(tx,'investment_withdraw'),savings,invests,debts}}
 function pdfAscii(s){return String(s??'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[–—]/g,'-').replace(/[’‘]/g,"'").replace(/[“”]/g,'"').replace(/→/g,'->').replace(/·/g,'-').replace(/…/g,'...').replace(/[^\x20-\x7E]/g,'?')}
 function pdfEscape(s){return pdfAscii(s).replace(/([\\()])/g,'\\$1')}
 function pdfBytes(data){
- const {section,table,textLine,bytes}=reportLayout(reportText('REKAP KEUANGAN','FINANCIAL REPORT'),data.v.start+reportText(' s.d. ',' to ')+data.v.end);
+ const {section,table,textLine,bytes}=reportLayout(reportText('REPORT MUTASI','TRANSACTION REPORT'),data.v.start+reportText(' s.d. ',' to ')+data.v.end);
  textLine(reportText('Dompet: ','Wallet: ')+(wallet(data.v.wallet)?.name||reportText('Semua dompet','All wallets')),11,true);
  if(data.v.type)textLine(reportText('Jenis laporan: ','Report type: ')+v7TranslateText(({saving:'Tabungan',debt:'Hutang / Piutang',investment:'Investasi'})[data.v.type]||txLabel({type:data.v.type})));
  section(reportText('Ringkasan arus kas sesuai filter','Cash flow summary for the selected filters'));
@@ -1381,14 +1421,14 @@ function pdfBytes(data){
   [reportText('Modal investasi','Invested capital'),money(data.capital)],
   [reportText('Pencairan investasi masuk dompet','Investment withdrawals credited to wallets'),money(data.withdrawal||0)]
  ]);
-if(!['saving','investment'].includes(data.v.type)||data.tx.length){section(reportText('Transaksi periode terpilih','Transactions for the selected dates'));table([reportText('Tanggal','Date'),reportText('Jenis','Type'),reportText('Dompet / Kategori','Wallet / Category'),reportText('Catatan','Note'),reportText('Nominal','Amount')],[71,76,112,134,126],data.tx.map(q=>[q.date,v7TranslateText(txLabel(q)),q.to?[wallet(q.wallet)?.name,wallet(q.to)?.name].join(' -> '):[wallet(q.wallet)?.name,state.cats.find(c=>c.id===q.cat)?.name].filter(Boolean).join(' / '),q.note||'-',money(q.amount)]))}
+if(!['saving','investment'].includes(data.v.type)||data.tx.length){section(reportText('Transaksi periode terpilih','Transactions for the selected dates'));table([reportText('Tanggal','Date'),reportText('Jenis','Type'),reportText('Dompet / Kategori','Wallet / Category'),reportText('Catatan','Note'),reportText('Nominal','Amount')],[71,76,112,134,126],data.tx.map(q=>[q.date,v7TranslateText(txLabel(q)),q.to?[wallet(q.wallet)?.name,wallet(q.to)?.name].join(' -> '):[wallet(q.wallet)?.name,reportCategory(q.cat)].filter(Boolean).join(' / '),q.note||'-',money(q.amount)]))}
 if(!data.v.type||data.v.type==='saving'){section(reportText('Mutasi tabungan','Savings activity'));table([reportText('Tanggal','Date'),reportText('Target','Goal'),reportText('Dompet','Wallet'),reportText('Jenis / Tujuan','Type / Purpose'),reportText('Nominal','Amount')],[71,100,85,137,126],data.savings.map(h=>[h.date,h.title,wallet(h.wallet)?.name||'-',(h.type==='deposit'?reportText('Setor','Deposit'):h.use==='expense'?reportText('Gunakan','Spend'):reportText('Tarik','Withdraw'))+(h.note?' / '+h.note:''),money(h.amount)]));textLine(reportText('Mutasi setoran/penarikan alokasi tidak dihitung sebagai pendapatan atau pengeluaran, kecuali penggunaan yang dicatat sebagai pengeluaran.','Savings deposits and withdrawals are excluded from income and expenses. Spending from savings counts as an expense.'),9)}
 if(!data.v.type||data.v.type==='investment'){section(reportText('Portofolio investasi (snapshot akhir periode)','Investments at the end of the period'));table([reportText('Aset','Asset'),reportText('Tanggal','Date'),reportText('Modal','Capital'),reportText('Nilai pasar','Market value'),reportText('P/L belum realisasi','Unrealized P/L')],[100,71,114,114,120],data.invests.map(a=>[a.title,a.last.date,money(a.last.capital),money(a.last.value),money(a.last.value-a.last.capital)+' ('+(a.last.capital?((a.last.value-a.last.capital)/a.last.capital*100).toFixed(2)+'%':'N/A')+')']));section(reportText('Riwayat modal, pencairan & valuasi','Capital, withdrawals and valuations'));table([reportText('Tanggal','Date'),reportText('Aset','Asset'),reportText('Jenis / Nominal','Type / Amount'),reportText('Modal tersisa','Capital left'),reportText('Nilai pasar','Market value')],[71,94,134,110,110],data.invests.flatMap(a=>a.history.map(h=>[h.date,a.title,(wallet(h.wallet)?.name||reportText('Mandiri','Standalone'))+' / '+(h.kind==='capital'?reportText('Setor','Deposit'):h.kind==='initial'?reportText('Awal','Initial'):h.kind==='withdraw'?reportText('Tarik','Withdraw'):reportText('Nilai','Value'))+' '+(h.amount!==undefined?money(h.amount):''),money(h.capital),money(h.value)])));section(reportText('Ringkasan pencairan investasi','Withdrawal summary'));table([reportText('Aset','Asset'),reportText('Total ditarik','Total withdrawn'),reportText('P/L terealisasi','Realized P/L'),reportText('Total P/L','Total P/L')],[130,140,125,124],data.invests.map(a=>[a.title,money(a.last.withdrawnTotal||0),money(a.last.realizedTotal||0),money((a.last.realizedTotal||0)+a.last.value-a.last.capital)]));if(data.v.wallet)textLine(reportText('Filter dompet menampilkan aset yang memiliki riwayat modal dari dompet tersebut. Nilai pasar merupakan nilai keseluruhan aset, bukan bagian proporsional dompet.','The wallet filter shows assets funded by that wallet. Market values cover each asset in full.'),9)}
 if(!data.v.type||data.v.type==='debt'){section(reportText('Hutang & piutang','Debts and receivables'));table([reportText('Pihak','Contact'),reportText('Jenis','Type'),reportText('Jatuh tempo','Due date'),reportText('Nominal awal','Original amount'),reportText('Sisa akhir periode','Balance at period end')],[126,77,76,120,120],data.debts.map(d=>[d.person,d.type==='debt'?reportText('Hutang','Debt'):reportText('Piutang','Receivable'),d.due,money(d.amount),money(Math.max(0,d.remain))]));section(reportText('Riwayat pembayaran','Payment history'));table([reportText('Tanggal','Date'),reportText('Pihak','Contact'),reportText('Dompet','Wallet'),reportText('Catatan','Note'),reportText('Nominal','Amount')],[71,105,90,127,126],data.debts.flatMap(d=>d.history.map(h=>[h.date,d.person,wallet(h.wallet)?.name||'-',h.note||'-',money(h.amount)])))}
 textLine(reportText('Catatan: rekap berdasarkan data yang tersimpan di perangkat. Saldo awal historis tidak direkonstruksi dari data sebelum aplikasi digunakan.','This report uses records on this device. It excludes opening balances from before you started using Nadi.'),10);return bytes();
 }
-function encodeReport(pages){let objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];let kids=[];pages.forEach(s=>{let pn=objects.length+1,cn=pn+1;kids.push(pn+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cn+' 0 R >>');objects.push('<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream')});objects[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';let pdf='%PDF-1.4\n',offsets=[0];objects.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});let xr=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n';return Uint8Array.from(pdf,ch=>ch.charCodeAt(0))}
-function makeReport(e){e.preventDefault();try{let v=Object.fromEntries(new FormData(e.target)),data=reportData(v),bytes=pdfBytes(data),filename='Nadi-Rekap-'+v.start+'-sd-'+v.end+'.pdf';let mode=downloadPdf(bytes,filename);if(mode==='browser')toast('PDF dibuat. Cek folder unduhan.')}catch(err){toast(err.message||'Gagal membuat PDF.')}}
+function encodeReport(pages){let objects=['<< /Type /Catalog /Pages 2 0 R >>','', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>','<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>'];embedReportFonts(objects);let kids=[];pages.forEach(s=>{let pn=objects.length+1,cn=pn+1;kids.push(pn+' 0 R');objects.push('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents '+cn+' 0 R >>');objects.push('<< /Length '+s.length+' >>\nstream\n'+s+'\nendstream')});objects[1]='<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+kids.length+' >>';let pdf='%PDF-1.4\n',offsets=[0];objects.forEach((o,i)=>{offsets.push(pdf.length);pdf+=(i+1)+' 0 obj\n'+o+'\nendobj\n'});let xr=pdf.length;pdf+='xref\n0 '+offsets.length+'\n0000000000 65535 f \n'+offsets.slice(1).map(n=>String(n).padStart(10,'0')+' 00000 n \n').join('')+'trailer\n<< /Size '+offsets.length+' /Root 1 0 R >>\nstartxref\n'+xr+'\n%%EOF\n';return Uint8Array.from(pdf,ch=>ch.charCodeAt(0))}
+function makeReport(e){e.preventDefault();try{let v=Object.fromEntries(new FormData(e.target)),data=reportData(v),bytes=pdfBytes(data),filename=reportText('Nadi-Report-Mutasi-','Nadi-Transaction-Report-')+v.start+reportText('-sd-','-to-')+v.end+'.pdf';let mode=downloadPdf(bytes,filename);if(mode==='browser')toast('PDF dibuat. Cek folder unduhan.')}catch(err){toast(err.message||'Gagal membuat PDF.')}}
 function downloadPdf(bytes,filename){if(window.NadiPdfBridge?.postMessage){let chunks=[];for(let i=0;i<bytes.length;i+=8000)chunks.push(String.fromCharCode(...bytes.slice(i,i+8000)));window.NadiPdfBridge.postMessage(JSON.stringify({filename,data:btoa(chunks.join('')),mime:'application/pdf'}));return 'native'}let a=document.createElement('a'),url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);return 'browser'}
 let calendarMode='Harian',calScroll=null,calScrollLeft=0,dragState=null;
 function setCalendarMode(v){calendarMode=v;calScroll=null;calScrollLeft=0;render()}
@@ -1396,7 +1436,7 @@ function setPlanner(v){plannerView=v;if(v==='Kalender'){calScroll=null;calScroll
 function selectDate(d){selectedDate=d;calScroll=null;calScrollLeft=0;render()}
 function timeString(m){m=clamp(Math.round(m),0,1439);return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')}
 function placeTask(t,date,start,dur){let len=Math.max(15,Math.round(dur||t.est||duration(t)||60)),s=clamp(Math.round(start/15)*15,0,1425),e=Math.min(1439,s+len);req(e>s,'Waktu selesai harus setelah mulai.');Object.assign(t,{date,start:timeString(s),end:timeString(e),est:e-s});return t}
-function taskRow(t,hideTime=false){let ct=taskCat(t),completed=t.sub.filter(s=>s.done).length,priority=t.priority==='Tinggi'?'high':t.priority==='Rendah'?'low':'';return '<div class="task"><div class="row"><button class="check '+(t.done?'on':'')+'" aria-label="'+(t.done?'Batalkan selesai':'Selesaikan tugas')+'" onclick="toggleTask(\''+t.id+'\')">'+(t.done?glyph('Check'):'')+'</button><button class="grow" style="text-align:left;padding:0" onclick="editTask(\''+t.id+'\')"><h3 class="'+(t.done?'done':'')+'" translate="no">'+esc(t.title)+'</h3><div class="taskmeta">'+catBadge(ct,ct.name)+(duration(t)>0?'<span class="soft-tag">'+taskDurationText(duration(t))+'</span>':'')+'<span class="prio '+priority+'">'+esc(t.priority)+'</span>'+(t.status==='doing'?'<span class="status-chip doing">Sedang dikerjakan</span>':'')+(t.sub.length?'<span class="soft-tag">'+completed+'/'+t.sub.length+'</span>':'')+'</div></button>'+(hideTime===true?'':'<div class="time">'+(t.start?esc(t.start)+'<br>'+esc(t.end):'<small>Belum<br>terjadwal</small>')+'</div>')+'</div>'+(t.sub.length?'<div class="subtasks">'+t.sub.map(s=>'<button class="subtask" onclick="toggleSubtask(\''+t.id+'\',\''+s.id+'\')"><span class="check '+(s.done?'on':'')+'">'+(s.done?glyph('Check'):'')+'</span><span class="'+(s.done?'done':'')+'" translate="no">'+esc(s.title)+'</span></button>').join('')+'</div>':'')+'</div>'}
+function taskRow(t,showTime=false){let ct=taskCat(t),completed=t.sub.filter(s=>s.done).length,priority=t.priority==='Tinggi'?'high':t.priority==='Rendah'?'low':'';return '<div class="task"><div class="row"><button class="check '+(t.done?'on':'')+'" aria-label="'+(t.done?'Batalkan selesai':'Selesaikan tugas')+'" onclick="toggleTask(\''+t.id+'\')">'+(t.done?glyph('Check'):'')+'</button><button class="grow" style="text-align:left;padding:0" onclick="editTask(\''+t.id+'\')"><h3 class="'+(t.done?'done':'')+'" translate="no">'+esc(t.title)+'</h3><div class="task-schedule">'+glyph('Clock3')+(duration(t)?(showTime===true?'<span>'+esc(t.start)+' – '+esc(t.end)+'</span>':'')+'<span>'+taskDurationText(duration(t))+'</span>':'Belum terjadwal')+'</div><div class="taskmeta">'+catBadge(ct,ct.name)+'<span class="prio '+priority+'">'+esc(t.priority)+'</span>'+(t.status==='doing'?'<span class="status-chip doing">Sedang dikerjakan</span>':'')+(t.sub.length?'<span class="soft-tag">'+completed+'/'+t.sub.length+'</span>':'')+'</div></button></div>'+(t.sub.length?'<div class="subtasks">'+t.sub.map(s=>'<button class="subtask" onclick="toggleSubtask(\''+t.id+'\',\''+s.id+'\')"><span class="check '+(s.done?'on':'')+'">'+(s.done?glyph('Check'):'')+'</span><span class="'+(s.done?'done':'')+'" translate="no">'+esc(s.title)+'</span></button>').join('')+'</div>':'')+'</div>'}
 function toggleSubtask(ti,si){let t=state.tasks.find(t=>t.id===ti),s=t?.sub.find(s=>s.id===si);if(s){s.done=!s.done;redraw()}}
 function taskTimes(start='',end=''){
  return '<div class="grid2">'+field('Jam mulai','start',start,'time','oninput="refreshDuration()"')+
@@ -1426,8 +1466,8 @@ function taskMinutes(start,end,required=false){
 function editTask(i){let t=state.tasks.find(x=>x.id===i),cats=state.taskCats.map(c=>c.name);if(t&&!cats.includes(t.category))cats.push(t.category);form(t?'Edit tugas':'Tugas baru',field('Judul','title',t?.title||'','text','required')+area('Deskripsi','desc',t?.desc||'')+field('Tanggal','date',t?.date||selectedDate,'date','required')+sel('Kategori','category',cats,t?.category||'Pribadi')+sel('Prioritas','priority',['Tinggi','Sedang','Rendah'],t?.priority||'Sedang')+taskTimes(t?.start,t?.end)+area('Subtask (satu per baris)','sub',t?.sub?.map(s=>s.title).join('\n')||'','Contoh: baca materi, kerjakan latihan')+sel('Status tugas','status',[['todo','Belum dikerjakan'],['doing','Sedang dikerjakan'],['done','Selesai']],t?.status||(t?.done?'done':'todo')),v=>{req(v.title.trim());req(v.date);let {start,end}=v,est=taskMinutes(start,end);let prior=t?.sub||[],used=new Set(),sub=v.sub.split('\n').map(x=>x.trim()).filter(Boolean).map(title=>{let s=prior.find(x=>x.title===title&&!used.has(x.id));if(s)used.add(s.id);return {id:s?.id||id(),title,done:s?.done||false}}),obj={title:v.title.trim(),desc:v.desc,date:v.date,category:v.category,priority:v.priority,start,end,est,sub,status:v.status||(v.done==='true'?'done':'todo'),done:(v.status==='done'||(!v.status&&v.done==='true'))};if(t)Object.assign(t,obj);else state.tasks.push({id:id(),...obj})},t?()=>state.tasks=state.tasks.filter(x=>x.id!==i):null)}
 function selectMonth(delta){let d=new Date(selectedDate+'T12:00');d.setDate(1);d.setMonth(d.getMonth()+delta);selectDate(dateISO(d))}
 function dueOn(d){return state.debts.filter(x=>x.due===d&&x.remain>0)}
-function planner(){let ts=tasksFor(selectedDate),planned=ts.reduce((s,t)=>s+duration(t),0),complete=ts.filter(t=>t.done).reduce((s,t)=>s+duration(t),0),free=v7FreeMinutes(ts),start=shift(selectedDate,-((new Date(selectedDate+'T12:00').getDay()+6)%7)),days=range(7).map(i=>shift(start,i)),overlap=ts.some(t=>t.start&&ts.some(u=>u.id!==t.id&&u.start&&min(t.start)<min(u.end)&&min(t.end)>min(u.start))),due=dueOn(selectedDate),content='';if(plannerView==='List'){content='<div class="heading"><h2>'+fmt(selectedDate,{weekday:'long',day:'numeric',month:'long'})+'</h2><span class="pill">'+ts.filter(t=>t.done).length+'/'+ts.length+' selesai</span></div><div class="card">'+(ts.length?ts.map(t=>taskRow(t,true)).join(''):empty('Belum ada tugas di tanggal ini.'))+'</div>'}else if(plannerView==='Kanban'){content=statusBoard(ts)}else if(plannerView==='Kalender'){content='<div class="calendar-mode">'+['Bulanan','Mingguan','Harian'].map(m=>'<button class="cal-mode-btn '+(calendarMode===m?'active':'')+'" onclick="setCalendarMode(\''+m+'\')">'+m+'</button>').join('')+'</div><div class="date-nav"><button class="round" onclick="'+(calendarMode==='Bulanan'?'selectMonth(-1)':"selectDate(shift(selectedDate,-"+(calendarMode==='Mingguan'?7:1)+"))")+'" aria-label="Sebelumnya">'+glyph('ChevronLeft')+'</button><h3>'+fmt(selectedDate,calendarMode==='Bulanan'?{month:'long',year:'numeric'}:{day:'numeric',month:'long',year:'numeric'})+'</h3><button class="round" onclick="'+(calendarMode==='Bulanan'?'selectMonth(1)':"selectDate(shift(selectedDate,"+(calendarMode==='Mingguan'?7:1)+"))")+'" aria-label="Berikutnya">'+glyph('ChevronRight')+'</button><button class="btn small outline" onclick="selectDate(TODAY)">Hari ini</button></div>'+(calendarMode==='Bulanan'?monthCalendar():timeCalendar(calendarMode==='Mingguan'?days:[selectedDate]))}else if(plannerView==='Ringkasan')content=allocationChart(ts,overlap);
-return hdr('Agenda','Atur jadwal dan prioritasmu.',btn('+ Tugas','editTask()','small'))+(plannerView!=='Kalender'?'<div class="row between" style="margin:15px 0 9px"><h2>'+fmt(selectedDate,{month:'long',year:'numeric'})+'</h2><div class="d-flex"><button class="round" onclick="selectDate(shift(selectedDate,-7))">'+glyph('ChevronLeft')+'</button><button class="round" onclick="selectDate(shift(selectedDate,7))">'+glyph('ChevronRight')+'</button></div></div><div class="daygrid">'+days.map(d=>'<button class="day '+(d===selectedDate?'active':'')+'" onclick="selectDate(\''+d+'\')"><small>'+fmt(d,{weekday:'short'})+'</small><b>'+fmt(d,{day:'numeric'})+'</b></button>').join('')+'</div>':'')+(plannerView==='Ringkasan'?'':'<div class="grid3 section" style="margin-top:13px">'+(plannerView==='List'?[['Jumlah tugas',ts.length],['Belum selesai',ts.filter(t=>!t.done).length],['Sudah selesai',ts.filter(t=>t.done).length]]:[['Terjadwal',hours(planned)],['Selesai',hours(complete)],['Waktu kosong · 24 jam',hours(free)]]).map(([s,v])=>'<div class="card mini"><small>'+s+'</small><div class="metric">'+v+'</div></div>').join('')+'</div>')+plannerTabs()+(plannerView==='Ringkasan'?content:(overlap?'<div class="pill warn" style="margin-bottom:9px">'+glyph('Clock3')+' Jadwal tugas bentrok</div>':'')+content+(due.length?section('Jatuh tempo '+fmt(selectedDate),'<div class="card">'+due.map(d=>'<button class="listrow row" style="width:100%;text-align:left" onclick="debtDetails(\''+d.id+'\')">'+icon('CalendarClock',true)+'<div class="grow"><h3 translate="no">'+esc(d.person)+'</h3><small>'+(d.type==='debt'?'Hutang':'Piutang')+'</small></div><b>'+money(d.remain)+'</b></button>').join('')+'</div>'):'')+section('Kategori tugas','<button class="card row" style="width:100%;text-align:left" onclick="openCategories(\'task\')">'+icon('Palette')+'<div class="grow"><h3>Kelola nama, ikon & warna kategori</h3><small>Warna kategori digunakan pada blok kalender.</small></div>'+glyph('ChevronRight')+'</button>'))}
+function planner(){let ts=tasksFor(selectedDate),start=shift(selectedDate,-((new Date(selectedDate+'T12:00').getDay()+6)%7)),days=range(7).map(i=>shift(start,i)),overlap=ts.some(t=>t.start&&ts.some(u=>u.id!==t.id&&u.start&&min(t.start)<min(u.end)&&min(t.end)>min(u.start))),due=dueOn(selectedDate),content='';if(plannerView==='List'){content='<div class="heading"><h2>'+fmt(selectedDate,{weekday:'long',day:'numeric',month:'long'})+'</h2><span class="pill">'+ts.filter(t=>t.done).length+'/'+ts.length+' selesai</span></div><div class="card">'+(ts.length?ts.map(taskRow).join(''):empty('Belum ada tugas di tanggal ini.'))+'</div>'}else if(plannerView==='Kanban'){content=statusBoard(ts)}else if(plannerView==='Kalender'){content='<div class="calendar-mode">'+['Bulanan','Mingguan','Harian'].map(m=>'<button class="cal-mode-btn '+(calendarMode===m?'active':'')+'" onclick="setCalendarMode(\''+m+'\')">'+m+'</button>').join('')+'</div><div class="date-nav"><button class="round" onclick="'+(calendarMode==='Bulanan'?'selectMonth(-1)':"selectDate(shift(selectedDate,-"+(calendarMode==='Mingguan'?7:1)+"))")+'" aria-label="Sebelumnya">'+glyph('ChevronLeft')+'</button><h3>'+fmt(selectedDate,calendarMode==='Bulanan'?{month:'long',year:'numeric'}:{day:'numeric',month:'long',year:'numeric'})+'</h3><button class="round" onclick="'+(calendarMode==='Bulanan'?'selectMonth(1)':"selectDate(shift(selectedDate,"+(calendarMode==='Mingguan'?7:1)+"))")+'" aria-label="Berikutnya">'+glyph('ChevronRight')+'</button><button class="btn small outline" onclick="selectDate(TODAY)">Hari ini</button></div>'+(calendarMode==='Bulanan'?monthCalendar():timeCalendar(calendarMode==='Mingguan'?days:[selectedDate]))}else if(plannerView==='Ringkasan')content=allocationChart(ts,overlap);
+return hdr('Agenda','Atur jadwal dan prioritasmu.',btn('+ Tugas','editTask()','small'))+(plannerView!=='Kalender'?'<div class="row between" style="margin:15px 0 9px"><h2>'+fmt(selectedDate,{month:'long',year:'numeric'})+'</h2><div class="d-flex"><button class="round" onclick="selectDate(shift(selectedDate,-7))">'+glyph('ChevronLeft')+'</button><button class="round" onclick="selectDate(shift(selectedDate,7))">'+glyph('ChevronRight')+'</button></div></div><div class="daygrid">'+days.map(d=>'<button class="day '+(d===selectedDate?'active':'')+'" onclick="selectDate(\''+d+'\')"><small>'+fmt(d,{weekday:'short'})+'</small><b>'+fmt(d,{day:'numeric'})+'</b></button>').join('')+'</div>':'')+(plannerView==='Ringkasan'?'':'<div class="grid3 section" style="margin-top:13px">'+[['Jumlah tugas',ts.length],['Belum selesai',ts.filter(t=>!t.done).length],['Sudah selesai',ts.filter(t=>t.done).length]].map(([s,v])=>'<div class="card mini"><small>'+s+'</small><div class="metric">'+v+'</div></div>').join('')+'</div>')+plannerTabs()+(plannerView==='Ringkasan'?content:(overlap?'<div class="pill warn" style="margin-bottom:9px">'+glyph('Clock3')+' Jadwal tugas bentrok</div>':'')+content+(due.length?section('Jatuh tempo '+fmt(selectedDate),'<div class="card">'+due.map(d=>'<button class="listrow row" style="width:100%;text-align:left" onclick="debtDetails(\''+d.id+'\')">'+icon('CalendarClock',true)+'<div class="grow"><h3 translate="no">'+esc(d.person)+'</h3><small>'+(d.type==='debt'?'Hutang':'Piutang')+'</small></div><b>'+money(d.remain)+'</b></button>').join('')+'</div>'):'')+section('Kategori tugas','<button class="card row" style="width:100%;text-align:left" onclick="openCategories(\'task\')">'+icon('Palette')+'<div class="grow"><h3>Kelola nama, ikon & warna kategori</h3><small>Warna kategori digunakan pada blok kalender.</small></div>'+glyph('ChevronRight')+'</button>'))}
 function monthCalendar(){let first=selectedDate.slice(0,7)+'-01',offset=(new Date(first+'T12:00').getDay()+6)%7,from=shift(first,-offset),dates=range(42).map(i=>shift(from,i));return '<div class="card"><div class="month-grid">'+['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>'<div class="month-label">'+d+'</div>').join('')+dates.map(d=>{let ts=tasksFor(d),due=dueOn(d),dots=[...ts.slice(0,3).map(t=>'<i class="'+(t.done?'complete':'')+'" style="background:'+safeColor(taskCat(t).color)+'"></i>'),...(due.length?['<i class="debt"></i>']:[])];return '<button class="month-cell '+(d===selectedDate?'active':'')+(d.slice(0,7)!==selectedDate.slice(0,7)?' outside':'')+'" onclick="selectDate(\''+d+'\')"><b>'+Number(d.slice(-2))+'</b><div class="daydots">'+dots.join('')+'</div></button>'}).join('')+'</div><div class="legend"><span><i></i>Tugas</span><span><i style="background:#d18b53"></i>Jatuh tempo</span></div></div>'+section('Agenda '+fmt(selectedDate),'<div class="card">'+(tasksFor(selectedDate).map(taskRow).join('')||empty('Belum ada agenda.'))+'</div>')}
 function unscheduled(days){let ts=state.tasks.filter(t=>days.includes(t.date)&&!t.start&&!t.done);return '<div class="card" style="margin-bottom:10px"><div class="heading" style="margin-bottom:4px"><h3>Antrean belum terjadwal</h3><span class="pill">'+ts.length+'</span></div><p class="schedule-hint">Seret pegangan ke slot waktu. Bisa juga ketuk jadwalkan.</p>'+(ts.map(t=>'<div class="unscheduled-card"><button class="draghandle touch-drag" aria-label="Geser tugas" onpointerdown="beginCalendarDrag(event,\''+t.id+'\',\'queue\')">'+glyph('GripVertical')+'</button>'+catIcon(taskCat(t),'ListTodo')+'<div class="grow"><h3 translate="no">'+esc(t.title)+'</h3><small>'+fmt(t.date)+'</small></div><button class="btn small secondary" onclick="scheduleTask(\''+t.id+'\')">Jadwal</button></div>').join('')||'<small>Semua tugas pada periode ini sudah dijadwalkan.</small>')+'</div>'}
 function layoutOverlaps(events){let groups=[],g=[],end=-1;for(let t of events.slice().sort((a,b)=>min(a.start)-min(b.start))){let a=min(t.start),b=min(t.end);if(g.length&&a>=end){groups.push(g);g=[];end=-1}g.push(t);end=Math.max(end,b)}if(g.length)groups.push(g);let result={};groups.forEach(g=>{let lanes=[];g.forEach(t=>{let n=lanes.findIndex(e=>e<=min(t.start));if(n<0)n=lanes.length;lanes[n]=min(t.end);result[t.id]={lane:n,count:1}});g.forEach(t=>result[t.id].count=lanes.length)});return result}
@@ -1666,7 +1706,7 @@ function plannerTabs(){let opts=[['List','Daftar'],['Kanban','Status tugas'],['K
 function greeting(){let h=new Date().getHours();return h<11?'Selamat pagi':h<15?'Selamat siang':h<19?'Selamat sore':'Selamat malam'}
 function cardAction(label,ico,col,fn){return '<button class="quick-action" onclick="'+fn+'">'+catIcon({icon:ico,color:col})+'<small>'+label+'</small></button>'}
 function openTaskStat(k){if(k==='late'){let rows=state.tasks.filter(t=>!t.done&&t.date<TODAY).sort((a,b)=>a.date.localeCompare(b.date));sheet('Tugas terlambat','<div class="card">'+(rows.map(t=>'<button class="row listrow" style="width:100%;text-align:left" onclick="go(\'planner\');selectDate(\''+t.date+'\');setPlanner(\'List\')">'+catIcon(taskCat(t))+'<div class="grow"><h3 translate="no">'+esc(t.title)+'</h3><small>'+fmt(t.date,{day:'numeric',month:'long',year:'numeric'})+'</small></div>'+glyph('ChevronRight')+'</button>').join('')||empty('Tidak ada tugas terlambat.'))+'</div>');return}go('planner');selectDate(TODAY);setPlanner(k==='all'?'List':'Kanban')}
-function home(){let ts=tasksFor(TODAY),done=ts.filter(t=>t.done).length,doing=ts.filter(t=>t.status==='doing').length,late=state.tasks.filter(t=>!t.done&&t.date<TODAY).length,dh=dailyHabits(TODAY),hc=completedHabits(TODAY),all=ts.length+dh.length,completed=done+hc,p=pct(completed,all),due=dueSoon(),g=state.goals[0];return '<div class="row between" style="margin:0 0 13px"><div><p class="eyebrow">'+fmt(TODAY,{weekday:'long',day:'numeric',month:'long'})+'</p><h1 style="font-size:24px;margin-top:4px">Hari ini</h1></div>'+(state.demo?'<button class="pill neutral" onclick="go(\'settings\')">Data demo</button>':'')+'</div><div class="home-progress"><div class="progress-ring" style="--p:'+clamp(p,0,100)+'%"><div class="ring-center"><strong>'+p+'%</strong><small>selesai</small></div></div><div class="progress-copy"><h2>Progres harian</h2><p class="muted">'+completed+' dari '+all+' tugas & kebiasaan selesai.</p><div class="d-flex" style="margin-top:9px;gap:5px"><span class="pill">'+glyph('ListTodo')+' '+done+'/'+ts.length+' tugas</span><span class="pill neutral">'+glyph('CircleCheck')+' '+hc+'/'+dh.length+' habit</span></div></div></div><div class="taskstats">'+[['Semua tugas',ts.length,'ClipboardList','#5387BB','all'],['Dikerjakan',doing,'Clock3','#C69246','doing'],['Selesai',done,'CircleCheck','#4C9B72','done'],['Terlambat',late,'AlarmClock','#D46B81','late']].map(([l,n,ic,c,k])=>'<button class="taskstat" onclick="openTaskStat(\''+k+'\')">'+catIcon({icon:ic,color:c})+'<b>'+n+'</b><small>'+l+'</small></button>').join('')+'</div>'+section('Akses cepat','<div class="quick-actions">'+cardAction('Catat uang','Wallet','#4C9B72','addTx()')+cardAction('Tambah tugas','ListTodo','#5387BB','editTask()')+cardAction('Kebiasaan','CircleCheck','#C69246',"go('habit')")+cardAction('Tulis jurnal','NotebookPen','#9A73BB',"go('journal')")+'</div>')+section('Keuangan','<button class="hero balance-summary" style="display:block;width:100%;text-align:left;margin:0" onclick="go(\'finance\')"><div class="row between"><small>Saldo bebas pakai</small>'+glyph('Wallet')+'</div><div class="big">'+money(totalCash()-totalLocked())+'</div><div class="balance-grid"><div><small>Saldo tabungan</small><strong>'+money(totalLocked())+'</strong></div><div><small>Investasi</small><strong>'+money(investTotal())+'</strong></div></div></button>',link('Lihat semua',"go('finance')"))+section('Agenda hari ini','<div class="card">'+(ts.length?ts.slice(0,4).map(t=>taskRow(t,true)).join(''):empty('Belum ada tugas hari ini.'))+'</div>',link('Lihat agenda',"go('planner')"))+(due.length?section('Pengingat','<button class="card row" style="width:100%;text-align:left" onclick="debtDetails(\''+due[0].id+'\')">'+icon('CalendarClock',true)+'<div class="grow"><h3 translate="no">'+esc(due[0].person)+'</h3><small>Jatuh tempo '+fmt(due[0].due)+'</small></div><b>'+money(due[0].remain)+'</b></button>',link('Lihat',"openReminders()")):'')+section('Ruang pribadi','<div class="home-module">'+module('habit','CircleCheck','Kebiasaan','')+module('reading','BookOpen','Bacaan','')+module('journal','NotebookPen','Jurnal','')+module('goals','Target','Target','')+module('ramadan','MoonStar','Ramadhan','')+module('settings','Settings','Pengaturan','')+'</div>')+(g?section('Target utama','<div class="card"><div class="row between"><h3 translate="no">'+esc(g.title)+'</h3><span class="pill">'+pct(goalValue(g),g.target)+'%</span></div>'+bar(pct(goalValue(g),g.target))+'</div>',link('Lihat target',"go('goals')")):'')}
+function home(){let ts=tasksFor(TODAY),done=ts.filter(t=>t.done).length,doing=ts.filter(t=>t.status==='doing').length,late=state.tasks.filter(t=>!t.done&&t.date<TODAY).length,dh=dailyHabits(TODAY),hc=completedHabits(TODAY),all=ts.length+dh.length,completed=done+hc,p=pct(completed,all),due=dueSoon(),g=state.goals[0];return '<div class="row between" style="margin:0 0 13px"><div><p class="eyebrow">'+fmt(TODAY,{weekday:'long',day:'numeric',month:'long'})+'</p><h1 class="today-title">Hari ini <time id="homeClock">'+localClock()+'</time></h1></div>'+(state.demo?'<button class="pill neutral" onclick="go(\'settings\')">Data demo</button>':'')+'</div><div class="home-progress"><div class="progress-ring" style="--p:'+clamp(p,0,100)+'%"><div class="ring-center"><strong>'+p+'%</strong><small>selesai</small></div></div><div class="progress-copy"><h2>Progres harian</h2><p class="muted">'+completed+' dari '+all+' tugas & kebiasaan selesai.</p><div class="d-flex" style="margin-top:9px;gap:5px"><span class="pill">'+glyph('ListTodo')+' '+done+'/'+ts.length+' tugas</span><span class="pill neutral">'+glyph('CircleCheck')+' '+hc+'/'+dh.length+' habit</span></div></div></div><div class="taskstats">'+[['Semua tugas',ts.length,'ClipboardList','#5387BB','all'],['Dikerjakan',doing,'Clock3','#C69246','doing'],['Selesai',done,'CircleCheck','#4C9B72','done'],['Terlambat',late,'AlarmClock','#D46B81','late']].map(([l,n,ic,c,k])=>'<button class="taskstat" onclick="openTaskStat(\''+k+'\')">'+catIcon({icon:ic,color:c})+'<b>'+n+'</b><small>'+l+'</small></button>').join('')+'</div>'+section('Akses cepat','<div class="quick-actions">'+cardAction('Catat uang','Wallet','#4C9B72','addTx()')+cardAction('Tambah tugas','ListTodo','#5387BB','editTask()')+cardAction('Kebiasaan','CircleCheck','#C69246',"go('habit')")+cardAction('Tulis jurnal','NotebookPen','#9A73BB',"go('journal')")+'</div>')+section('Keuangan','<button class="hero balance-summary" style="display:block;width:100%;text-align:left;margin:0" onclick="go(\'finance\')"><div class="row between"><small>Saldo bebas pakai</small>'+glyph('Wallet')+'</div><div class="big">'+money(totalCash()-totalLocked())+'</div><div class="balance-grid"><div><small>Saldo tabungan</small><strong>'+money(totalLocked())+'</strong></div><div><small>Investasi</small><strong>'+money(investTotal())+'</strong></div></div></button>',link('Lihat semua',"go('finance')"))+section('Agenda hari ini','<div class="card">'+(ts.length?ts.slice(0,4).map(t=>taskRow(t,true)).join(''):empty('Belum ada tugas hari ini.'))+'</div>',link('Lihat agenda',"go('planner')"))+(due.length?section('Pengingat','<button class="card row" style="width:100%;text-align:left" onclick="debtDetails(\''+due[0].id+'\')">'+icon('CalendarClock',true)+'<div class="grow"><h3 translate="no">'+esc(due[0].person)+'</h3><small>Jatuh tempo '+fmt(due[0].due)+'</small></div><b>'+money(due[0].remain)+'</b></button>',link('Lihat',"openReminders()")):'')+section('Ruang pribadi','<div class="home-module">'+module('habit','CircleCheck','Kebiasaan','')+module('reading','BookOpen','Bacaan','')+module('journal','NotebookPen','Jurnal','')+module('goals','Target','Target','')+module('ramadan','MoonStar','Ramadhan','')+module('settings','Settings','Pengaturan','')+'</div>')+(g?section('Target utama','<div class="card"><div class="row between"><h3 translate="no">'+esc(g.title)+'</h3><span class="pill">'+pct(goalValue(g),g.target)+'%</span></div>'+bar(pct(goalValue(g),g.target))+'</div>',link('Lihat target',"go('goals')")):'')}
 function render(){migrate();migrateV03();v5Migrate();setTheme();let top=$('#topHeader');top?.classList.toggle('home-top',page==='home');let brand=$('#brandArea');if(brand)brand.innerHTML=page==='home'?'<small>'+greeting()+',</small><b translate="no">'+esc(state.prefs.name||'Teman')+'</b>':'<b>Nadi</b><small>PERSONAL ASSISTANT</small>';let left=$('#profileLeft');if(left)left.innerHTML=profileAvatar();let nav=[['home','Home','Beranda'],['planner','CalendarDays','Agenda'],['add','Plus','Tambah'],['finance','Wallet','Keuangan'],['more','LayoutGrid','Lainnya']];$('#nav').innerHTML=nav.map(([p,i,l])=>'<button class="'+(p==='add'?'add':page===p||(p==='more'&&['habit','reading','journal','goals','ramadan','settings'].includes(page))?'active':'')+'" onclick="'+(p==='add'?'quickAdd()':'go(\''+p+'\')')+'"><span class="ico">'+glyph(i)+'</span>'+l+'</button>').join('');$('#main').innerHTML=({home,planner,finance,more,habit,reading,journal,goals,ramadan,settings}[page]||home)();if(page==='planner'&&plannerView==='Kalender'&&calendarMode!=='Bulanan')initTimeGrid();updateStudio()}
 let obStep=0,obReplay=false,obChoice='keep',obName='',obTheme='',obTouch=0;
 function openOnboarding(replay=false){if(replay){obReplay=true;tourLanguage=state.prefs.language||'id';showGuide(0);return}obStep=0;obReplay=replay;obChoice='keep';tourLanguage=state.prefs.language||'id';obName=replay?state.prefs.name:'';obTheme=state.prefs.theme||'sage';let el=$('#onboarding');if(!el)return;el.classList.add('open');el.setAttribute?.('aria-hidden','false');lockAppScroll(true);renderOnboarding()}
@@ -1775,6 +1815,122 @@ function changeWalletType(type){
 }
 
 
+/* File: 23-savings.js */
+// Count deposits starting on the first day, including the deadline. A day
+// missing from a shorter month falls on the last day of that month.
+function savingPlan(amount,start,end){
+ if(!validISO(start)||!validISO(end)||start>end||amount<=0)return [];
+ const days=(Date.parse(end)-Date.parse(start))/86400000+1;
+ const [y,m,d]=start.split('-').map(Number),[ey,em,ed]=end.split('-').map(Number);
+ const lastDay=new Date(Date.UTC(ey,em,0)).getUTCDate();
+ const months=(ey-y)*12+em-m+Number(ed>=Math.min(d,lastDay));
+ return [days,Math.ceil(days/7),months].map(count=>({count,amount:Math.ceil(amount/count)}));
+}
+function savingSimulation(g){
+ const tr=pickerText,left=g.target-saved(g);
+ const title='<b>'+tr('Simulasi tabungan','Savings plan')+'</b>';
+ if(!g.date)return '<div class="saving-plan">'+title+'<small>'+tr('Isi tanggal target untuk melihat simulasi.','Set a target date to see your plan.')+'</small></div>';
+ if(left<=0||g.date<TODAY)return '<div class="saving-plan">'+title+'<small>'+(left<=0?tr('Target tercapai','Goal reached'):tr('Tenggat terlewat. Ubah tanggal target.','Deadline passed. Update your target date.'))+'</small></div>';
+ const start=g.createdOn||TODAY,original=savingPlan(g.target,start,g.date);
+ const current=savingPlan(left,TODAY,g.date);
+ const adjusted=left!==g.target||start!==TODAY;
+ const date=fmt(start,{day:'numeric',month:'short',year:'numeric'});
+ return '<div class="saving-plan">'+title+
+  '<small>'+(g.estimatedStart?tr('Perkiraan mulai','Estimated start'):tr('Mulai','Start'))+' · '+date+'</small>'+
+  '<div class="saving-rates'+(adjusted?' adjusted':'')+'"><small></small><small>'+tr('Sejak awal','Original')+'</small>'+(adjusted?'<small>'+tr('Mulai hari ini','From today')+'</small>':'')+
+  original.map((p,i)=>'<span>'+[tr('Harian','Daily'),tr('Mingguan','Weekly'),tr('Bulanan','Monthly')][i]+'</span><b>'+money(p.amount)+'</b>'+(adjusted?'<b>'+money(current[i]?.amount)+'</b>':'')).join('')+
+  '</div><small>'+tr('Pilih satu jadwal. Setoran terakhir cukup sebesar sisa target.','Choose one schedule. Only pay the remaining balance on the final date.')+'</small></div>';
+}
+
+
+/* File: 24-budget.js */
+let budgetYear;
+function categoryBudgets(c,year){
+ return range(12).map(i=>num(c.budgets?.[year]?.[i]));
+}
+function yearRows(year){
+ const rows=new Map();
+ function row(type,c){
+  const key=type+':'+(c?.id||'');
+  if(!rows.has(key))rows.set(key,{
+   name:(c?reportCategory(c.id):'')||pickerText('Tanpa kategori','Uncategorized'),type,
+   budget:c?categoryBudgets(c,year):range(12).map(()=>0),actual:range(12).map(()=>0)
+  });
+  return rows.get(key);
+ }
+ const categories=new Map(state.cats.map(c=>[c.id,c]));
+ for(const c of state.cats)if(categoryBudgets(c,year).some(Boolean))row(c.type,c);
+ for(const t of state.tx){
+  if(!['income','expense'].includes(t.type)||!t.date?.startsWith(year+'-')||!validISO(t.date))continue;
+  const c=categories.get(t.cat);
+  row(t.type,c?.type===t.type?c:null).actual[Number(t.date.slice(5,7))-1]+=num(t.amount);
+ }
+ return [...rows.values()];
+}
+function annualReportCard(){
+ const year=budgetYear||YEAR,tr=pickerText;
+ const years=v5Years(year,[YEAR-1,YEAR+1,...state.tx.map(t=>t.date?.slice(0,4)),...state.cats.flatMap(c=>Object.keys(c.budgets||{}))]);
+ return '<section class="card stack section"><h2>'+tr('Anggaran vs aktual','Budget vs actual')+'</h2>'+
+  '<small>'+tr('Rekap satu tahun dan tren bulanan per kategori, tanpa detail mutasi.','Annual summary and monthly trends by category, without transaction details.')+'</small>'+
+  sel('Tahun','budgetYear',years,year,'onchange="budgetYear=Number(this.value);render()"')+
+  '<button class="btn secondary full" onclick="budgetCategories()">'+tr('Atur anggaran bulanan','Set monthly budgets')+'</button>'+
+  '<button class="btn full" onclick="downloadAnnualReport()">'+glyph('Download')+tr(' Unduh PDF tahunan',' Download annual PDF')+'</button></section>';
+}
+function budgetCategories(){
+ const year=budgetYear||YEAR;
+ const rows=state.cats.filter(c=>!c.deleted).map(c=>
+  '<button class="listrow row full" onclick="'+v5Action('editBudget',c.id)+'">'+catIcon(c,'Wallet')+
+  '<div class="grow"><h3 translate="no">'+esc(reportCategory(c.id))+'</h3><small>'+txLabel(c)+'</small></div><b>'+money(V5Sum(categoryBudgets(c,year),n=>n))+'</b>'+glyph('ChevronRight')+'</button>');
+ sheet(pickerText('Anggaran','Budget')+' · '+year,rows.join('')||btn('+ Tambah kategori','editCat()','full'));
+}
+function editBudget(id){
+ const c=state.cats.find(c=>c.id===id);
+ if(!c)return;
+ const year=budgetYear||YEAR,values=categoryBudgets(c,year);
+ const fields=values.map((n,i)=>field(fmt(year+'-'+String(i+1).padStart(2,'0')+'-01',{month:'long'})+' (Rp)','m'+i,n||'','number','min="0"')).join('');
+ form(pickerText('Anggaran','Budget')+' · '+year,'<h3 translate="no">'+esc(reportCategory(c.id))+'</h3>'+
+  '<button type="button" class="btn small secondary" onclick="repeatJanuary()">'+pickerText('Salin Januari ke semua bulan','Copy January to all months')+'</button>'+fields,v=>{
+   const amounts=range(12).map(i=>parseIdr(v['m'+i])||0);
+   c.budgets??={};
+   c.budgets[year]=amounts;
+  });
+}
+function repeatJanuary(){
+ const fields=$('#entry').elements;
+ for(let i=1;i<12;i++)fields['m'+i].value=fields.m0.value;
+}
+function annualPdfBytes(year){
+ const tr=reportText,rows=yearRows(year);
+ const {section,table,textLine,bytes}=reportLayout(tr('ANGGARAN VS AKTUAL','BUDGET VS ACTUAL'),tr('Rekap tahunan','Annual summary')+'   /   '+year);
+ const labels=[tr('Kategori','Category'),tr('Anggaran','Budget'),tr('Aktual','Actual'),tr('Aktual - anggaran','Actual - budget')];
+ const months=range(12).map(i=>fmt(year+'-'+String(i+1).padStart(2,'0')+'-01',{month:'short'}));
+ const sum=values=>V5Sum(values,n=>n);
+ if(!rows.length)textLine(tr('Belum ada anggaran atau transaksi tahun ini.','No budgets or transactions for this year.'));
+ for(const type of ['income','expense']){
+  const group=rows.filter(r=>r.type===type);
+  if(!group.length)continue;
+  const title=v7TranslateText(txLabel({type}));
+  section(title+' / '+year);
+  const totals={name:'Total',budget:[],actual:[]};
+  for(const key of ['budget','actual'])totals[key]=range(12).map(i=>V5Sum(group,r=>r[key][i]));
+  const all=[...group,totals];
+  table(labels,[132,129,129,129],all.map(r=>[r.name,money(sum(r.budget)),money(sum(r.actual)),money(sum(r.actual)-sum(r.budget))]));
+  section(title+' / '+tr('Tren aktual per bulan (Rp)','Monthly actuals (Rp)'));
+  for(let i=0;i<12;i+=3){
+   table([labels[0],...months.slice(i,i+3)],[132,129,129,129],all.map(r=>[r.name,...r.actual.slice(i,i+3).map(money)]));
+  }
+ }
+ return bytes();
+}
+function downloadAnnualReport(){
+ try{
+  const year=budgetYear||YEAR;
+  const filename=pickerText('Nadi-Anggaran-vs-Aktual-','Nadi-Budget-vs-Actual-')+year+'.pdf';
+  if(downloadPdf(annualPdfBytes(year),filename)==='browser')toast('PDF dibuat. Cek folder unduhan.');
+ }catch(err){toast(err.message||'Gagal membuat PDF.')}
+}
+
+
 /* File: 30-appearance.js */
 // v0.4 — offline typography, theme customization and preview shell.
 const fontCatalog=[
@@ -1831,7 +1987,7 @@ function setTheme(){
  let vals={'bg':c.bg,'surface':c.surface,'ink':c.ink,'muted':c.muted,'line':c.line,'soft':c.soft,'outer':c.outer,'hero':c.hero,'hero-end':c.heroEnd,'peach':c.peach,'accent':c.accent,'accent-raw':c.raw,'navtext':c.navtext,'font-family':fontCatalog.find(f=>f.id===p.font).family,'font-scale':p.textPt/12};
  for(let [k,v] of Object.entries(vals)){root.setProperty('--'+k,String(v));body.style.setProperty?.('--'+k,String(v))}
  let profile=$('#profile');if(profile)profile.innerHTML=profileAvatar();
- let clock=$('#deviceTime');if(clock)clock.textContent=new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+ let clock=$('#deviceTime');if(clock)clock.textContent=localClock();
  let themeMeta=document.querySelector('meta[name="theme-color"]');themeMeta?.setAttribute?.('content',c.bg);
  updateStudio();
 }
@@ -1926,7 +2082,7 @@ const standardPrayers=prayer.filter(x=>x!=='I’tikaf');
 const nightPrayers=['I’tikaf','Qiyamul Lail','Doa & dzikir malam'];
 const charityTypes=['Sedekah subuh','Berbagi takjil','Sedekah lainnya','Zakat fitrah','Zakat maal'];
 let readView='Ringkasan',readSearch='',readSort='Terbaru',authorSearch='',authorFilter='',readingYear=YEAR,readingMonth=TODAY.slice(0,7);
-let journalView='Hari ini',journalMonth=TODAY.slice(0,7),journalQuery='',journalFrom='',journalTo='',journalUnlocked=false,journalUnlockFailures=0,journalLockUntil=0;
+let journalView='Hari ini',journalMonth=TODAY.slice(0,7),journalQuery='',journalFrom='',journalTo='',journalUnlockFailures=0,journalLockUntil=0;
 let goalsYear=YEAR,goalsFilter='Semua',goalsCat='',goalsSearch='',goalsSort='Prioritas',goalView='Target';
 let ramFilter='Semua',ramSearch='',reminderFilter='Semua';
 const V5Sum=(a,f)=>a.reduce((s,x)=>s+num(f(x)),0);
@@ -2064,7 +2220,7 @@ function bookChangeV5(b,current,date,legacy=false){let old=num(b.current);if(old
 function editBook(i){let b=state.books.find(x=>x.id===i),genres=bookGenres();
  let author='<label class="field">Penulis<input name="authorName" id="bookAuthorName" value="'+esc(authorOf(b||{})?.name||'')+'" placeholder="Ketik nama penulis" autocomplete="off" oninput="authorSuggestV5(this.value)" onfocus="authorSuggestV5(this.value)"></label><div id="authorSuggestions" class="v5-suggestions"></div><div id="bookNewAuthor" hidden>'+field('Negara penulis baru','authorCountry')+area('Bio penulis baru','authorBio')+'</div>';
  let status=sel('Status','status',[['Wishlist','Wishlist'],['Sedang baca','Currently reading'],['Selesai','Finished']],b?.status||'Wishlist').replace('<select name="status"','<select name="status" onchange="bookStatusChangeV5()"');
- form(b?'Edit buku':'Tambah buku',field('Judul buku','title',b?.title||'','text','required maxlength="200"')+author+genreFields(b,genres)+field('Total halaman','pages',b?.pages||'','number','min="1" max="1000000" required')+status+field('Halaman terakhir','current',b?.current||0,'number','min="0" max="1000000" required')+'<div class="grid2">'+field('Tanggal mulai','start',b?.start||'','date')+field('Tanggal selesai','finish',b?.finish||'','date')+'</div><small>Tanggal otomatis saat status berubah; lu tetap bisa mengubah tanggal sebelum menyimpan.</small>'+sel('Rating','rating',[[0,'Belum dirating'],[1,'★'],[2,'★★'],[3,'★★★'],[4,'★★★★'],[5,'★★★★★']],b?.rating||0)+area('Ulasan pribadi','review',b?.review||'')+'<div id="bookCoverPreview" class="v5-cover-preview">'+(b?.cover?bookCoverV5(b,true):'<small>Belum ada sampul</small>')+'</div><label class="field">Upload sampul (JPG, PNG, WebP)<input name="coverFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="bookPreviewV5(this)"></label>'+(b?.cover?'<label class="checkline"><input type="checkbox" name="removeCover" value="yes"> Hapus sampul</label>':''),
+ form(b?'Edit buku':'Tambah buku',field('Judul buku','title',b?.title||'','text','required maxlength="200"')+author+genreFields(b,genres)+field('Total halaman','pages',b?.pages||'','number','min="1" max="1000000" required')+status+field('Halaman terakhir','current',b?.current||0,'number','min="0" max="1000000" required')+'<div class="grid2">'+field('Tanggal mulai','start',b?.start||'','date')+field('Tanggal selesai','finish',b?.finish||'','date')+'</div><small>Tanggal otomatis saat status berubah; lu tetap bisa mengubah tanggal sebelum menyimpan.</small>'+sel('Rating','rating',[[0,'Belum dirating'],[1,'★'],[2,'★★'],[3,'★★★'],[4,'★★★★'],[5,'★★★★★']],b?.rating||0)+area('Ulasan pribadi','review',b?.review||'')+'<div id="bookCoverPreview" class="v5-cover-preview">'+(b?.cover?bookCoverV5(b,true):'<small>Belum ada sampul</small>')+'</div><label class="btn secondary full">Upload sampul (JPG, PNG, WebP)<input hidden name="coverFile" type="file" accept="image/jpeg,image/png,image/webp" onchange="bookPreviewV5(this)"></label>'+(b?.cover?'<label class="checkline"><input type="checkbox" name="removeCover" value="yes"> Hapus sampul</label>':''),
  async v=>{let title=cleanText(v.title),pages=num(v.pages),current=num(v.current),status=v.status,start=v.start||'',finish=v.finish||'';req(title,'Isi judul buku.');req(Number.isInteger(pages)&&pages>0&&pages<=1000000&&Number.isInteger(current)&&current>=0&&current<=pages,'Jumlah halaman tidak valid.');req(['Wishlist','Sedang baca','Selesai'].includes(status),'Status tidak valid.');if(status==='Selesai'||current===pages){status='Selesai';current=pages;finish=finish||TODAY;start=start||finish}else if(status==='Sedang baca'||current>0){status='Sedang baca';start=start||TODAY;finish=''}else{start='';finish=''}if(start)checkDate(start,{past:true});if(finish)checkDate(finish,{past:true,min:start});let date=status==='Selesai'?finish:b?TODAY:start||TODAY;let existingAuthor=state.authors.find(x=>keyText(x.name)===keyText(v.authorName));let newName=cleanText(v.authorName);let authorId=existingAuthor?.id||'';let cover=v.removeCover?'':b?.cover||'';if(v.coverFile?.size){req(['image/jpeg','image/png','image/webp'].includes(v.coverFile.type),'Format sampul harus JPG, PNG atau WebP.');cover=await imageData(v.coverFile)}
  let target=b||{id:id(),notes:[],progressHistory:[],current:0};bookChangeV5(target,current,date);
  if(!authorId&&newName){authorId=id();state.authors.push({id:authorId,name:newName,country:cleanText(v.authorCountry),bio:cleanText(v.authorBio)})}
@@ -2082,8 +2238,7 @@ function addNote(i,nid){let b=state.books.find(x=>x.id===i),n=b?.notes.find(x=>x
 
 /* File: 50-journal.js */
 // Journal, mood, local privacy lock.
-function journalIsLocked(){return !!state.journalMeta?.pin&&!journalUnlocked}
-function journalAllowed(){req(!journalIsLocked(),'Buka kunci jurnal terlebih dahulu.')}
+function journalAllowed(){req(!appLocked,'Masukkan PIN')}
 function entry(){journalAllowed();return state.journals[journalDate]||(state.journals[journalDate]={mood:-1,tags:[],text:''})}
 function setJournalView(v){journalAllowed();journalView=v;render()}
 function selectJournalDate(d){checkDate(d);journalDate=d;journalMonth=d.slice(0,7);journalView='Hari ini';render()}
@@ -2118,11 +2273,11 @@ function configurePin(action){
  if(action!=='off')steps.push(['pin','Buat PIN baru'],['repeat','Ulangi PIN baru']);
  pinForm(action==='off'?'Nonaktifkan kunci':'PIN aplikasi',steps,'PIN mengunci tampilan aplikasi. Data dan cadangan tetap tidak terenkripsi.',async v=>{
   if(action!=='create')await verifyPin(v.old);
-  if(action==='off'){resetBiometric();delete state.journalMeta.pin;journalUnlocked=false;return}
+  if(action==='off'){resetBiometric();delete state.journalMeta.pin;return}
   await setJournalPinV5(v.pin,v.repeat);
  });
 }
-async function setJournalPinV5(pin,repeat){req(/^\d{6}$/.test(pin)&&pin===repeat,'PIN harus 6 digit dan sama.');req(globalThis.crypto?.subtle,'Web Crypto tidak tersedia.');let salt=Array.from(crypto.getRandomValues(new Uint8Array(16))),hash=await pinHashV5(pin,salt);if(state.journalMeta.pin)resetBiometric();state.journalMeta.pin={salt,hash,digits:6};journalUnlocked=true;journalUnlockFailures=0;journalLockUntil=0}
+async function setJournalPinV5(pin,repeat){req(/^\d{6}$/.test(pin)&&pin===repeat,'PIN harus 6 digit dan sama.');req(globalThis.crypto?.subtle,'Web Crypto tidak tersedia.');let salt=Array.from(crypto.getRandomValues(new Uint8Array(16))),hash=await pinHashV5(pin,salt);if(state.journalMeta.pin)resetBiometric();state.journalMeta.pin={salt,hash,digits:6};journalUnlockFailures=0;journalLockUntil=0}
 async function verifyPin(value){
  req(Date.now()>=journalLockUntil,'Terlalu banyak percobaan. Tunggu 30 detik.');
  const pin=state.journalMeta.pin;
@@ -2134,23 +2289,16 @@ async function verifyPin(value){
  if(!pin.digits)pin.digits=value.length;
  journalUnlockFailures=0;journalLockUntil=0;
 }
-function unlockJournalV5(){
- if(!state.journalMeta.pin)return;
- pinForm('Buka jurnal pribadi',[['pin','Masukkan PIN']],'',async v=>{
-  await verifyPin(v.pin);journalUnlocked=true;journalView='Hari ini';
- });
-}
-function lockJournalV5(){if(!state.journalMeta.pin)return;journalUnlocked=false;closeModal();if(page==='journal')render()}
-function journal(){applyStickers();if(journalIsLocked())return hdr('Journal & Mood','Ruang refleksi pribadi.')+'<div class="card v5-lock">'+icon('ShieldCheck')+'<h2>Jurnal terkunci</h2><p class="muted">Masukkan PIN untuk membuka catatan dan statistik mood.</p>'+v5Btn('Buka dengan PIN','unlockJournalV5',[],'full')+'</div>';
+function journal(){applyStickers();journalAllowed();
  let body='',j=state.journals[journalDate]||{mood:-1,tags:[],text:''};
  if(journalView==='Ringkasan')body=journalDashboardV5();
  else if(journalView==='Arsip')body='<div class="card stack">'+v5Search('journalQuery',journalQuery,'Cari kata atau pemicu','updateJournalSearch')+'<div class="grid2"><label class="field">Dari<input type="date" value="'+esc(journalFrom)+'" onchange="updateJournalRange(\'from\',this.value)"></label><label class="field">Sampai<input type="date" value="'+esc(journalTo)+'" onchange="updateJournalRange(\'to\',this.value)"></label></div></div><div class="v5-top" id="journalArchiveV5">'+journalArchiveV5()+'</div>';
  else body='<div class="card"><div class="row between"><button class="round" aria-label="Hari sebelumnya" onclick="journalDateStep(-1)">'+glyph('ChevronLeft')+'</button><h3>'+fmt(journalDate,{day:'numeric',month:'long',year:'numeric'})+'</h3><button class="round" aria-label="Hari selanjutnya" onclick="journalDateStep(1)">'+glyph('ChevronRight')+'</button></div><input type="date" value="'+esc(journalDate)+'" required aria-label="Pilih tanggal jurnal" onchange="selectJournalDate(this.value)" style="margin-top:8px"></div>'+section('Bagaimana perasaanmu?','<div class="card"><div class="row between sticker-head"><h3>Tema stiker</h3>'+v5Link(stickerPack().name,'editStickers')+'</div><div class="v5-moods">'+v5moods.map(([emoji,label,color],i)=>'<button type="button" aria-pressed="'+(j.mood===i)+'" class="v5-mood '+(j.mood===i?'active':'')+'" style="--mood-color:'+color+'" onclick="setMood('+i+')"><span>'+emoji+'</span><small>'+label+'</small></button>').join('')+'</div><div class="divider"></div><div class="row between"><h3>Faktor pemicu</h3>'+v5Link('Kelola','manageTriggersV5')+'</div><div class="d-flex v5-top">'+state.journalMeta.triggers.map(t=>'<button class="tag '+(j.tags.includes(t)?'on':'')+'" aria-pressed="'+j.tags.includes(t)+'" onclick="'+v5Action('toggleTag',t)+'">'+esc(t)+'</button>').join('')+'</div></div>')+section('Refleksi hari ini','<div class="card stack"><div class="row between"><small>Tulis bebas atau pakai template.</small>'+v5Btn('Template','openTemplatesV5')+'</div><textarea id="journalText" class="v5-journal-text" placeholder="Apa yang ingin kamu ceritakan hari ini?" aria-label="Isi jurnal" oninput="autoJournalText(this.value)">'+esc(j.text)+'</textarea><div class="row between"><small id="journalSaved">Tersimpan otomatis · lokal</small>'+v5Link('Hapus catatan','deleteJournalV5')+'</div></div>')+section('Aktivitas pada tanggal ini',v5Metrics([['Tugas selesai',tasksFor(journalDate).filter(t=>t.done).length],['Habit selesai',completedHabits(journalDate)]]));
- return hdr('Journal & Mood','Ruang refleksi pribadi.',state.journalMeta.pin?v5Btn('Kunci','lockJournalV5',[],'small secondary'):'')+
+ return hdr('Journal & Mood','Ruang refleksi pribadi.')+
   v5Tabs(['Hari ini','Ringkasan','Arsip'],journalView,'setJournalView')+body+
   (journalView==='Arsip'?'<div class="v5-export">'+v5Btn('Ekspor laporan PDF','personalReportForm',['journal'],'outline full')+'</div>':'');
 }
-function go(p){if(page==='journal'&&p!=='journal'&&state.journalMeta?.pin)journalUnlocked=false;page=p;closeModal();render();scrollAppTop()}
+function go(p){page=p;closeModal();render();scrollAppTop()}
 
 
 /* File: 51-pin.js */
@@ -2231,7 +2379,7 @@ function pinForm(title,steps,notice,onSubmit){
 }
 function lockApp(initial=false){
  if(appLocked||!state.journalMeta?.pin)return;
- appLocked=true;journalUnlocked=false;
+ appLocked=true;
  if(activePicker)closePicker();
  if(initial){migrate();migrateV03();v5Migrate();setTheme()}
  const gate=$('#appLock');
@@ -2243,7 +2391,7 @@ function lockApp(initial=false){
  const bio=entry.querySelector?.('#bioUnlock');
  function finishUnlock(){
   if(!appLocked||document.hidden)return;
-  appLocked=false;journalUnlocked=true;
+  appLocked=false;
   gate.hidden=true;gate.innerHTML='';document.body.classList.remove('app-locked');
   render();if(initial)initGuide();
  }
@@ -2376,6 +2524,177 @@ function addMilestone(i,mid){let g=state.goals.find(x=>x.id===i),m=g?.milestones
 function toggleMilestone(i,mid){let g=state.goals.find(x=>x.id===i),m=g?.milestones.find(x=>x.id===mid);if(!m)return;m.done=!m.done;m.value=m.done?m.target:0;m.completedAt=m.done?TODAY:'';save();render();goalDetailV5(i)}
 
 
+/* File: 69-quran.js */
+// Verse counts and juz boundaries adapted from Tanzil Quran Metadata 1.0
+// (C) 2008–2009 Tanzil.info, CC BY. https://tanzil.net/docs/quran_metadata
+// Indonesian transliterations, in canonical surah order.
+const surahs=[
+ ["Al-Fatihah",7],
+ ["Al-Baqarah",286],
+ ["Ali Imran",200],
+ ["An-Nisa",176],
+ ["Al-Ma'idah",120],
+ ["Al-An'am",165],
+ ["Al-A'raf",206],
+ ["Al-Anfal",75],
+ ["At-Taubah",129],
+ ["Yunus",109],
+ ["Hud",123],
+ ["Yusuf",111],
+ ["Ar-Ra'd",43],
+ ["Ibrahim",52],
+ ["Al-Hijr",99],
+ ["An-Nahl",128],
+ ["Al-Isra",111],
+ ["Al-Kahfi",110],
+ ["Maryam",98],
+ ["Taha",135],
+ ["Al-Anbiya",112],
+ ["Al-Hajj",78],
+ ["Al-Mu'minun",118],
+ ["An-Nur",64],
+ ["Al-Furqan",77],
+ ["Asy-Syu'ara",227],
+ ["An-Naml",93],
+ ["Al-Qasas",88],
+ ["Al-Ankabut",69],
+ ["Ar-Rum",60],
+ ["Luqman",34],
+ ["As-Sajdah",30],
+ ["Al-Ahzab",73],
+ ["Saba",54],
+ ["Fatir",45],
+ ["Yasin",83],
+ ["As-Saffat",182],
+ ["Sad",88],
+ ["Az-Zumar",75],
+ ["Ghafir",85],
+ ["Fussilat",54],
+ ["Asy-Syura",53],
+ ["Az-Zukhruf",89],
+ ["Ad-Dukhan",59],
+ ["Al-Jasiyah",37],
+ ["Al-Ahqaf",35],
+ ["Muhammad",38],
+ ["Al-Fath",29],
+ ["Al-Hujurat",18],
+ ["Qaf",45],
+ ["Az-Zariyat",60],
+ ["At-Tur",49],
+ ["An-Najm",62],
+ ["Al-Qamar",55],
+ ["Ar-Rahman",78],
+ ["Al-Waqi'ah",96],
+ ["Al-Hadid",29],
+ ["Al-Mujadilah",22],
+ ["Al-Hasyr",24],
+ ["Al-Mumtahanah",13],
+ ["As-Saff",14],
+ ["Al-Jumu'ah",11],
+ ["Al-Munafiqun",11],
+ ["At-Tagabun",18],
+ ["At-Talaq",12],
+ ["At-Tahrim",12],
+ ["Al-Mulk",30],
+ ["Al-Qalam",52],
+ ["Al-Haqqah",52],
+ ["Al-Ma'arij",44],
+ ["Nuh",28],
+ ["Al-Jinn",28],
+ ["Al-Muzzammil",20],
+ ["Al-Muddassir",56],
+ ["Al-Qiyamah",40],
+ ["Al-Insan",31],
+ ["Al-Mursalat",50],
+ ["An-Naba",40],
+ ["An-Nazi'at",46],
+ ["Abasa",42],
+ ["At-Takwir",29],
+ ["Al-Infitar",19],
+ ["Al-Mutaffifin",36],
+ ["Al-Insyiqaq",25],
+ ["Al-Buruj",22],
+ ["At-Tariq",17],
+ ["Al-A'la",19],
+ ["Al-Gasyiyah",26],
+ ["Al-Fajr",30],
+ ["Al-Balad",20],
+ ["Asy-Syams",15],
+ ["Al-Lail",21],
+ ["Ad-Duha",11],
+ ["Asy-Syarh",8],
+ ["At-Tin",8],
+ ["Al-Alaq",19],
+ ["Al-Qadr",5],
+ ["Al-Bayyinah",8],
+ ["Az-Zalzalah",8],
+ ["Al-Adiyat",11],
+ ["Al-Qari'ah",11],
+ ["At-Takasur",8],
+ ["Al-Asr",3],
+ ["Al-Humazah",9],
+ ["Al-Fil",5],
+ ["Quraisy",4],
+ ["Al-Ma'un",7],
+ ["Al-Kausar",3],
+ ["Al-Kafirun",6],
+ ["An-Nasr",3],
+ ["Al-Lahab",5],
+ ["Al-Ikhlas",4],
+ ["Al-Falaq",5],
+ ["An-Nas",6]
+];
+const juzStarts=[[1,1],[2,142],[2,253],[3,93],[4,24],[4,148],[5,82],[6,111],[7,88],[8,41],[9,93],[11,6],[12,53],[15,1],[17,1],[18,75],[21,1],[23,1],[25,21],[27,56],[29,46],[33,31],[36,28],[39,32],[41,47],[46,1],[51,31],[58,1],[67,1],[78,1]];
+
+function juzFor(surah,ayah){
+ const index=surahs.findIndex(([name])=>name===surah)+1;
+ if(!index||!Number.isInteger(+ayah)||+ayah<1||+ayah>surahs[index-1][1])return '';
+ return String(juzStarts.filter(([s,a])=>s<index||s===index&&a<=+ayah).length);
+}
+function tilawahPositionFields(t={}){
+ const names=surahs.map(([name],i)=>[name,(i+1)+'. '+name]);
+ const count=surahs.find(([name])=>name===t.surah)?.[1];
+ if(t.surah&&!count)names.push([t.surah,t.surah]);
+ const verses=range(count||0).map(i=>String(i+1));
+ if(t.ayah&&!verses.includes(String(t.ayah)))verses.push(String(t.ayah));
+ const change='onchange="syncTilawahPosition(this)"';
+ return sel('Surah terakhir','surah',[['','—'],...names],t.surah,change)+
+  sel('Ayat terakhir','ayah',[['','—'],...verses],t.ayah,change+(!verses.length?' disabled':''))+
+  sel('Juz terakhir','juz',[['','—'],...range(30).map(i=>[i+1,'Juz '+(i+1)])],t.juz,change);
+}
+function syncTilawahPosition(input){
+ const {surah,ayah,juz}=input.form.elements;
+ const count=surahs.find(([name])=>name===surah.value)?.[1]||0;
+ if(input===juz){
+  // Keep a partial position when only the juz is known.
+  if(!juz.value||!count||(+juz.value>=+juzFor(surah.value,1)&&+juz.value<=+juzFor(surah.value,count))){
+   if(ayah.value&&juz.value!==juzFor(surah.value,ayah.value))ayah.value='';
+   refreshPickerButton(ayah);return;
+  }
+  surah.value='';
+  refreshPickerButton(surah);
+ }
+ if(input!==ayah){
+  ayah.innerHTML='<option value="">—</option>'+range(surah.value?count:0).map(i=>'<option value="'+(i+1)+'">'+(i+1)+'</option>').join('');
+  ayah.disabled=!surah.value;
+  refreshPickerButton(ayah);
+ }
+ if(input!==juz){
+  const first=juzFor(surah.value,1);
+  juz.value=juzFor(surah.value,ayah.value)||(first===juzFor(surah.value,count)?first:'');
+  refreshPickerButton(juz);
+ }
+}
+function tilawahPosition(v,old){
+ const surah=cleanText(v.surah),ayah=cleanText(v.ayah),juz=cleanText(v.juz);
+ if(old&&['surah','ayah','juz'].every(k=>String(old[k]||'')===String(v[k]||'')))return {surah,ayah,juz};
+ const count=surahs.find(([name])=>name===surah)?.[1];
+ const exact=juzFor(surah,ayah);
+ req((!surah||count)&&(!ayah||exact)&&(!juz||Number.isInteger(+juz)&&+juz>=1&&+juz<=30),'Posisi tilawah tidak valid.');
+ return {surah,ayah,juz:exact||juz};
+}
+
+
 /* File: 70-ramadan.js */
 // Ramadan: period-based activity with explicit qadha obligations and linked cashflows.
 function ramDateV5(d=ramDay,r=ram()){return r.start?shift(r.start,d-1):''}
@@ -2406,7 +2725,7 @@ function ramDailyV5(r){let l=rlog(),checks=ramChecksV5(r),n=checks.filter(x=>l.c
 function ramQadhaV5(r){let s=ramStatsV5(r),list=s.logs.filter(([d,l])=>['Tidak puasa','Batal'].includes(l.fast)).sort(([a],[b])=>+a-+b);return v5Metrics([['Perlu qadha',s.obligation],['Selesai',s.qadhaDone],['Sisa qadha',s.qadhaLeft],['Belum ditentukan',s.pending]])+section('Riwayat qadha',v5List(list.map(([d,l])=>'<div class="card"><div class="row between"><h3>Hari ke-'+d+'</h3>'+v5Pill(l.needsQadha==='review'?'Perlu ditinjau':l.needsQadha==='no'?'Tidak perlu':l.qadha?'Selesai':'Belum selesai',l.needsQadha==='yes'&&!l.qadha?'warn':'neutral')+'</div><small>'+esc(l.fast)+' · '+esc(l.reason||'Alasan belum dicatat')+'</small><p class="v5-prose">'+(ramDateV5(+d)?'Tanggal puasa: '+fmt(ramDateV5(+d)):'Tanggal periode belum diatur')+(l.qadha?' · Qadha: '+(l.qadhaDate?fmt(l.qadhaDate):'tanggal lama belum dicatat'):'')+'</p>'+v5Btn('Update qadha','editQadhaV5',[+d])+'</div>'),'Tidak ada hari puasa yang tercatat batal / tidak puasa.'))}
 function ramNightsV5(r){if(ramDay<r.days-9)ramDay=r.days-9;let l=rlog(),n=l.night.filter(t=>nightPrayers.includes(t)).length;return '<div class="hero v5-module-hero"><small>10 malam terakhir</small><div class="big">Malam '+ramDay+'</div><small>'+n+' dari '+nightPrayers.length+' amalan dicatat</small>'+bar(pct(n,nightPrayers.length))+'</div>'+ramDayCalendarV5(r,l,true)+section('Amalan malam','<div class="card stack">'+nightPrayers.map(c=>'<div class="row v5-check-row"><button class="check '+(l.night.includes(c)?'on':'')+'" aria-label="'+esc(c)+'" onclick="'+v5Action('toggleNightV5',c)+'">'+(l.night.includes(c)?glyph('Check'):'')+'</button><h3>'+esc(c)+'</h3></div>').join('')+'</div>')+section('Doa & dzikir','<div class="card"><textarea class="v5-journal-text short" aria-label="Doa dan dzikir" placeholder="Doa, dzikir, atau niat..." oninput="nightTextV5(\'dua\',this.value)">'+esc(l.dua)+'</textarea></div>')+section('Refleksi spiritual','<div class="card"><textarea class="v5-journal-text short" aria-label="Refleksi spiritual" placeholder="Apa yang ingin direnungkan malam ini?" oninput="nightTextV5(\'nightNote\',this.value)">'+esc(l.nightNote)+'</textarea><small id="nightSaved">Tersimpan otomatis · lokal</small></div>')}
 function tilawahTargetV5(r=ram()){let s=ramStatsV5(r),period=ramPeriodDaysV5(r),left=Math.max(0,s.target-s.pages),daily=period.remaining?Math.ceil(left/period.remaining):0,elapsed=period.elapsed,rate=elapsed?s.pages/elapsed:0;return {...period,...s,left,daily,juz:daily/r.mushafPages*30,estimate:rate>0?Math.ceil(left/rate):null,slots:range(5).map((x,i)=>Math.floor(daily/5)+(i<daily%5?1:0))}}
-function addTilawah(i){let r=ram(),t=r.tilawah.find(x=>x.id===i),suggested=ramDateV5()||TODAY;form(t?'Edit aktivitas tilawah':'Catat tilawah',field('Tanggal','date',t?.date||(suggested>TODAY?TODAY:suggested),'date','required')+sel('Satuan bacaan','unit',['halaman','juz'],t?.unit||'halaman')+field('Jumlah halaman / juz dibaca','quantity',t?.quantity||'','number','min="0.01" step="0.01" required')+sel('Sesi','slot',['Bebas','Subuh','Dzuhur','Ashar','Maghrib','Isya'],t?.slot||'Bebas')+field('Surah terakhir','surah',t?.surah||'')+field('Ayat terakhir','ayah',t?.ayah||'','number','min="1" max="286"')+field('Juz terakhir','juz',t?.juz||'','number','min="1" max="30"')+'<div class="notice">Jika memakai satuan juz, halaman dihitung sebagai estimasi berdasarkan '+r.mushafPages+' halaman per mushaf.</div>',v=>{checkDate(v.date,{past:true,min:r.start||undefined,max:ramEndV5(r)||undefined});let q=num(v.quantity||v.pages),unit=v.unit||'halaman';req(Number.isFinite(q)&&q>0&&(unit==='juz'?q<=30:Number.isInteger(q)&&q<=r.mushafPages),'Jumlah bacaan tidak valid.');let pages=unit==='juz'?Math.round(q*r.mushafPages/30*100)/100:q;let obj={date:v.date,unit,quantity:q,pages,slot:v.slot||'Bebas',surah:cleanText(v.surah),ayah:cleanText(v.ayah),juz:cleanText(v.juz)};if(t)Object.assign(t,obj);else r.tilawah.push({id:id(),...obj})},t?()=>r.tilawah=r.tilawah.filter(x=>x.id!==i):null)}
+function addTilawah(i){let r=ram(),t=r.tilawah.find(x=>x.id===i),suggested=ramDateV5()||TODAY;form(t?'Edit aktivitas tilawah':'Catat tilawah',field('Tanggal','date',t?.date||(suggested>TODAY?TODAY:suggested),'date','required')+sel('Satuan bacaan','unit',['halaman','juz'],t?.unit||'halaman')+field('Jumlah halaman / juz dibaca','quantity',t?.quantity||'','number','min="0.01" step="0.01" required')+sel('Sesi','slot',['Bebas','Subuh','Dzuhur','Ashar','Maghrib','Isya'],t?.slot||'Bebas')+tilawahPositionFields(t)+'<div class="notice">Jika memakai satuan juz, halaman dihitung sebagai estimasi berdasarkan '+r.mushafPages+' halaman per mushaf.</div>',v=>{checkDate(v.date,{past:true,min:r.start||undefined,max:ramEndV5(r)||undefined});let q=num(v.quantity||v.pages),unit=v.unit||'halaman';req(Number.isFinite(q)&&q>0&&(unit==='juz'?q<=30:Number.isInteger(q)&&q<=r.mushafPages),'Jumlah bacaan tidak valid.');let pages=unit==='juz'?Math.round(q*r.mushafPages/30*100)/100:q;let obj={date:v.date,unit,quantity:q,pages,slot:v.slot||'Bebas',...tilawahPosition(v,t)};if(t)Object.assign(t,obj);else r.tilawah.push({id:id(),...obj})},t?()=>r.tilawah=r.tilawah.filter(x=>x.id!==i):null)}
 function ramTilawahV5(r){let t=tilawahTargetV5(r),last=[...r.tilawah].sort((a,b)=>String(b.date).localeCompare(String(a.date))).at(0);return '<div class="hero v5-module-hero"><div class="row between"><small>Target '+r.target+'× khatam</small>'+glyph('BookOpen')+'</div><div class="big">'+fmtN(t.pages)+' / '+fmtN(t.target)+'</div><small>Halaman ekuivalen · '+pct(t.pages,t.target)+'%</small><div class="bar cream"><i style="width:'+pct(t.pages,t.target)+'%"></i></div></div>'+v5Metrics([['Sisa halaman',fmtN(t.left)],['Sisa hari',t.remaining],['Target halaman / hari',t.remaining?fmtN(t.daily):'—'],['Target juz / hari',t.remaining?fmtN(t.juz):'—']])+section('Pembagian per waktu shalat','<div class="card stack">'+['Subuh','Dzuhur','Ashar','Maghrib','Isya'].map((c,i)=>'<div class="row between"><h3>'+c+'</h3><b>'+t.slots[i]+' halaman</b></div>').join('')+'<small>'+(t.remaining?'Target dibagi berdasarkan sisa hari termasuk hari ini.':'Periode berakhir. Target harian tidak dihitung lagi.')+'</small><small>Estimasi penyelesaian: '+(t.left===0?'Target tercapai':t.estimate!==null?t.estimate+' hari dengan laju rata-rata selama periode':'Belum cukup data')+'.</small></div>')+(last?section('Posisi terakhir','<div class="card"><h3>'+esc(last.surah||'Surah belum dicatat')+'</h3><small>Ayat '+esc(last.ayah||'—')+' · Juz '+esc(last.juz||'—')+' · '+fmt(last.date)+'</small></div>'):'')+section('Riwayat tilawah',v5List([...r.tilawah].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<div class="card row"><div class="grow"><h3>'+fmtN(x.quantity)+' '+esc(x.unit)+'</h3><small>'+fmt(x.date)+' · '+esc(x.slot)+(x.surah?' · '+esc(x.surah):'')+'</small></div>'+v5Link('Edit / hapus','addTilawah',x.id)+'</div>'),'Belum ada tilawah.'),v5Btn('+ Tilawah','addTilawah',[]))}
 function syncCharityDayV5(r){for(let l of Object.values(r.logs)){l.amount=0;l.sedekah=false}for(let c of r.charities){if(c.day&&!c.type.startsWith('Zakat')){let l=ramLogV5(c.day,r);l.amount+=num(c.amount);l.sedekah=true}}r.zakat=r.charities.some(c=>c.type==='Zakat fitrah');r.zakatAmount=V5Sum(r.charities.filter(c=>c.type==='Zakat fitrah'),c=>c.amount)}
 function deleteCharityTxV5(c){if(!c.txId)return;let old=state.tx.find(t=>t.id===c.txId);req(old&&old.kind==='ramadan_charity','Transaksi terhubung tidak ditemukan. Periksa riwayat keuangan.');let w=wallet(old.wallet);req(w&&!w.archived,'Aktifkan dompet sumber terlebih dahulu.');w.balance+=old.amount;state.tx=state.tx.filter(t=>t.id!==old.id)}
@@ -2466,14 +2785,14 @@ const personalReportNames={reading:'Reading Tracker',journal:'Journal & Mood',go
 function personalReportLines(module,opts={}){
  let out=[],head=s=>out.push({title:s}),line=s=>out.push({text:String(s??'')}),from=module==='goals'?String(opts.year||goalsYear)+'-01-01':opts.start||YEAR+'-01-01',to=module==='goals'?String(opts.year||goalsYear)+'-12-31':opts.end||TODAY,within=d=>d&&d>=from&&d<=to;
  if(module!=='ramadan'){checkDate(from);checkDate(to,{min:from});line(reportText('Periode: ','Period: ')+from+reportText(' s.d. ',' to ')+to)}
- if(module==='reading'){let s=readingTotals(Number(to.slice(0,4)),to.slice(0,7)),h=s.history.filter(x=>within(x.date));head(reportText('Ringkasan koleksi','Collection summary'));line(reportText('Total koleksi saat ini: ','Books in collection: ')+s.all+reportText(' | Selesai ',' | Finished ')+s.finished+reportText(' | Sedang dibaca ',' | Reading ')+s.reading+reportText(' | Wishlist ',' | Wishlist ')+s.wish);line(reportText('Halaman tercatat saat ini: ','Pages recorded: ')+fmtN(s.pages)+reportText(' | Perubahan halaman pada periode: ',' | Change during period: ')+fmtN(V5Sum(h,x=>x.delta)));line(reportText('Buku selesai pada periode: ','Books finished during period: ')+state.books.filter(b=>b.status==='Selesai'&&within(b.finish)).length);head(reportText('Koleksi buku saat ini','Current collection'));state.books.forEach(b=>{line(b.title+' - '+(authorOf(b)?.name||reportText('Tanpa penulis','No author'))+' | '+v7TranslateText(bookStatusV5(b.status)));line(reportText('Progres ','Progress ')+b.current+'/'+b.pages+' ('+pct(b.current,b.pages)+reportText('%) | Rating ','%) | Rating ')+(b.rating||reportText('Belum dirating','Not rated'))+reportText(' | Mulai ',' | Started ')+(b.start||'-')+reportText(' | Selesai ',' | Finished ')+(b.finish||'-'));if(b.review)line(reportText('Ulasan: ','Review: ')+b.review);for(let n of b.notes)if(within(n.date)){line(v7TranslateText(n.type)+reportText(' | Hal. ',' | Page ')+n.page+(n.chapter?' | '+n.chapter:'')+' | '+n.date);if(n.quote)line(n.quote);if(n.note)line(n.note)}});head(reportText('Riwayat membaca','Reading history'));
+ if(module==='reading'){let s=readingTotals(Number(to.slice(0,4)),to.slice(0,7)),h=s.history.filter(x=>within(x.date));head(reportText('Ringkasan koleksi','Collection summary'));line(reportText('Total koleksi saat ini: ','Books in collection: ')+s.all+reportText(' | Selesai ',' | Finished ')+s.finished+reportText(' | Sedang dibaca ',' | Reading ')+s.reading+reportText(' | Ingin dibaca ',' | Wishlist ')+s.wish);line(reportText('Halaman tercatat saat ini: ','Pages recorded: ')+fmtN(s.pages)+reportText(' | Perubahan halaman pada periode: ',' | Change during period: ')+fmtN(V5Sum(h,x=>x.delta)));line(reportText('Buku selesai pada periode: ','Books finished during period: ')+state.books.filter(b=>b.status==='Selesai'&&within(b.finish)).length);head(reportText('Koleksi buku saat ini','Current collection'));state.books.forEach(b=>{line(b.title+' - '+(authorOf(b)?.name||reportText('Tanpa penulis','No author'))+' | '+v7TranslateText(bookStatusV5(b.status)));line(reportText('Progres ','Progress ')+b.current+'/'+b.pages+' ('+pct(b.current,b.pages)+reportText('%) | Penilaian ','%) | Rating ')+(b.rating||reportText('Belum dirating','Not rated'))+reportText(' | Mulai ',' | Started ')+(b.start||'-')+reportText(' | Selesai ',' | Finished ')+(b.finish||'-'));if(b.review)line(reportText('Ulasan: ','Review: ')+b.review);for(let n of b.notes)if(within(n.date)){line(v7TranslateText(n.type)+reportText(' | Hal. ',' | Page ')+n.page+(n.chapter?' | '+n.chapter:'')+' | '+n.date);if(n.quote)line(n.quote);if(n.note)line(n.note)}});head(reportText('Riwayat membaca','Reading history'));
  out.push({columns:reportText('Tanggal|Buku|Halaman','Date|Book|Pages').split('|'),widths:[90,268,161]});
  h.forEach(x=>out.push({cells:[x.date,x.book,x.from+' -> '+x.to+' ('+(x.delta>0?'+':'')+x.delta+')'+(x.legacy?reportText(' (data lama)',' (legacy)'):'')]}))}
- else if(module==='journal'){journalAllowed();let ds=Object.keys(state.journals).filter(within).sort(),s=journalMoodStats(ds);head(reportText('Ringkasan mood & aktivitas','Mood and activity summary'));line(reportText('Hari menulis: ','Days with entries: ')+s.active+reportText(' | Hari mood tercatat: ',' | Days with mood records: ')+s.moodDays);v5moods.forEach((m,i)=>line(v7TranslateText(m[1])+': '+s.moodCounts[i]+reportText(' hari',' days')));head(reportText('Faktor pemicu','Triggers'));s.triggers.forEach(([t,n])=>line(t+': '+n+reportText(' hari',' days')));head(reportText('Riwayat harian','Daily history'));
+ else if(module==='journal'){journalAllowed();let ds=Object.keys(state.journals).filter(within).sort(),s=journalMoodStats(ds);head(reportText('Ringkasan mood & aktivitas','Mood and activity summary'));line(reportText('Hari menulis: ','Days with entries: ')+s.active+reportText(' | Hari mood tercatat: ',' | Days with mood records: ')+s.moodDays);v5moods.forEach((m,i)=>line(v7TranslateText(m[1])+': '+s.moodCounts[i]+reportText(' hari',' days')));head(reportText('Faktor pemicu','Triggers'));s.triggers.forEach(([t,n])=>line((triggerDefaults.includes(t)?v7TranslateText(t):t)+': '+n+reportText(' hari',' days')));head(reportText('Riwayat harian','Daily history'));
  out.push({columns:reportText('Tanggal|Suasana hati|Pemicu|Catatan','Date|Mood|Triggers|Entry').split('|'),widths:[78,95,110,236]});
- s.entries.forEach(([d,j])=>out.push({cells:[d,v7TranslateText(v5moods[j.mood]?.[1])||reportText('Tanpa mood','No mood selected'),j.tags.join(', ')||'-',!j.text.trim()?'-':opts.includeText==='yes'?j.text:reportText('Isi tidak disertakan.','Content excluded.')]}))}
- else if(module==='goals'){let year=Number(opts.year||goalsYear),s=goalStatsV5(year);head(reportText('Ringkasan target ','Goal summary ')+year);line(reportText('Target ','Goals ')+s.total+reportText(' | Tercapai ',' | Reached ')+s.done+reportText(' | Berjalan ',' | Active ')+s.active+reportText(' | Lewat tenggat ',' | Overdue ')+s.late+reportText(' | Progress rata-rata ',' | Average progress ')+s.pct+'%');s.list.forEach(g=>{head(g.title);line(g.description);line(reportText('Kategori ','Category ')+g.category+reportText(' | Prioritas ',' | Priority ')+v7TranslateText(g.priority)+reportText(' | Tenggat ',' | Due ')+g.due+' | '+v7TranslateText(goalStateV5(g)));line(reportText('Nilai awal ','Starting value ')+fmtN(g.initial)+reportText(' | Target ',' | Target ')+fmtN(g.target)+' '+g.unit+reportText(' | Saat ini ',' | Current ')+fmtN(goalValue(g))+' | '+goalPctV5(g)+'%');line(reportText('Sumber: ','Source: ')+goalSourceLabelV5(g)+(g.manualOverride?reportText(' (override manual)',' (manual override)'):''));g.milestones.forEach(m=>line(reportText('Milestone: ','Milestone: ')+m.title+' | '+m.period+' | '+m.date+' | '+m.value+'/'+m.target+(m.completedAt?reportText(' | Selesai ',' | Finished ')+m.completedAt:''))) });line(reportText('Saldo tabungan dan investasi merupakan nilai saat ini, bukan nilai historis akhir tahun.','Savings and investments reflect current balances. Historical year-end balances may differ.'))}
- else if(module==='ramadan'){let y=String(opts.ramYear||state.ramadan.active),r=state.ramadan.years[y];req(r,'Periode tidak ditemukan.');let s=ramStatsV5(r);head('Ramadan '+y+' H');line(reportText('Periode: ','Period: ')+(r.start||reportText('Belum diatur','Not set'))+' - '+(ramEndV5(r)||reportText('Belum diatur','Not set'))+' | '+r.days+reportText(' hari',' days'));line(reportText('Puasa penuh ','Full fasts ')+s.full+'/'+r.days+reportText(' | Tidak puasa/batal ',' | Missed or broken ')+s.miss+reportText(' | Qadha perlu ',' | Makeups required ')+s.obligation+reportText(' | Selesai ',' | Finished ')+s.qadhaDone+reportText(' | Sisa ',' | Remaining ')+s.qadhaLeft+reportText(' | Belum ditentukan ',' | Undecided ')+s.pending);line(reportText('Ibadah ','Worship ')+s.completed+reportText(' pencatatan dari ',' records out of ')+r.days*s.checks+reportText(' kesempatan (',' opportunities (')+s.completion+reportText('%) | 10 malam terakhir ','%) | Last 10 nights ')+s.nightCount+'/'+(10*nightPrayers.length));line(reportText('Tilawah ','Quran reading ')+fmtN(s.pages)+' / '+fmtN(s.target)+reportText(' halaman ekuivalen | ',' equivalent pages | ')+fmtN(s.pages/r.mushafPages)+reportText(' khatam',' completions'));line(reportText('Sedekah ','Charity ')+money(s.sedekah)+reportText(' | Zakat ',' | Zakat ')+money(s.zakat));head(reportText('Puasa, ibadah & qadha','Fasting, worship and makeup fasts'));s.logs.sort(([a],[b])=>+a-+b).forEach(([d,l])=>{line(reportText('Hari ','Day ')+d+' | '+(ramDateV5(+d,r)||'-')+' | '+v7TranslateText(l.fast)+(l.reason?' | '+l.reason:''));line(reportText('Ibadah: ','Worship: ')+(l.checks.map(v7TranslateText).join(', ')||'-'));for(let [name,m] of Object.entries(l.prayerMeta||{}))line(name+' | '+(m.rakaat||0)+reportText(' rakaat | ',' rakats | ')+(m.mode||'-')+' | '+(m.note||''));if(l.needsQadha==='yes')line(reportText('Qadha: ','Makeup fast: ')+(l.qadha?reportText('Selesai ','Completed ')+(l.qadhaDate||reportText('tanggal lama belum dicatat','date not recorded')):reportText('Belum selesai','Incomplete')));if(l.night.length||l.dua||l.nightNote){line(reportText('Malam terakhir: ','Final nights: ')+l.night.map(v7TranslateText).join(', '));if(l.dua)line(reportText('Doa: ','Prayer: ')+l.dua);if(l.nightNote)line(reportText('Refleksi: ','Reflection: ')+l.nightNote)}});head(reportText('Tilawah','Quran reading'));r.tilawah.forEach(t=>line(t.date+' | '+t.quantity+' '+v7TranslateText(t.unit)+' | '+fmtN(t.pages)+reportText(' halaman ekuivalen | ',' equivalent pages | ')+v7TranslateText(t.slot)+' | '+(t.surah||'-')+reportText(' ayat ',' verse ')+(t.ayah||'-')));head(reportText('Sedekah & zakat','Charity and zakat'));r.charities.forEach(c=>line((c.date||reportText('Tanggal lama','Legacy date'))+' | '+v7TranslateText(c.type)+' | '+money(c.amount)+' | '+(c.txId?(wallet(c.wallet)?.name||reportText('Dompet','Wallet')):reportText('Mandiri','Standalone'))+' | '+(c.note||'')));head(reportText('Refleksi akhir','Final reflection'));line(r.reflection||reportText('Belum ada refleksi.','No reflection yet.'));head(reportText('Perbandingan antar tahun','Yearly comparison'));Object.entries(state.ramadan.years).sort(([a],[b])=>+b-+a).forEach(([yy,rr])=>{let z=ramStatsV5(rr);line(yy+reportText(' H | Puasa ',' H | Fasting ')+z.full+'/'+rr.days+reportText(' | Ibadah ',' | Worship ')+z.completion+reportText('% | Khatam ','% | Completions ')+fmtN(z.pages/rr.mushafPages)+reportText('x | Sisa qadha ','x | Makeups left ')+z.qadhaLeft+reportText(' | Total ',' | Total ')+money(z.sedekah+z.zakat))})}
+ s.entries.forEach(([d,j])=>out.push({cells:[d,v7TranslateText(v5moods[j.mood]?.[1])||reportText('Tanpa mood','No mood selected'),j.tags.map(t=>triggerDefaults.includes(t)?v7TranslateText(t):t).join(', ')||'-',!j.text.trim()?'-':opts.includeText==='yes'?j.text:reportText('Isi tidak disertakan.','Content excluded.')]}))}
+ else if(module==='goals'){let year=Number(opts.year||goalsYear),s=goalStatsV5(year);head(reportText('Ringkasan target ','Goal summary ')+year);line(reportText('Target ','Goals ')+s.total+reportText(' | Tercapai ',' | Reached ')+s.done+reportText(' | Berjalan ',' | Active ')+s.active+reportText(' | Lewat tenggat ',' | Overdue ')+s.late+reportText(' | Progress rata-rata ',' | Average progress ')+s.pct+'%');s.list.forEach(g=>{head(g.title);line(g.description);line(reportText('Kategori ','Category ')+v7TranslateText(g.category)+reportText(' | Prioritas ',' | Priority ')+v7TranslateText(g.priority)+reportText(' | Tenggat ',' | Due ')+g.due+' | '+v7TranslateText(goalStateV5(g)));line(reportText('Nilai awal ','Starting value ')+fmtN(g.initial)+reportText(' | Target ',' | Target ')+fmtN(g.target)+' '+v7TranslateText(g.unit)+reportText(' | Saat ini ',' | Current ')+fmtN(goalValue(g))+' | '+goalPctV5(g)+'%');line(reportText('Sumber: ','Source: ')+v7TranslateText(goalSourceLabelV5(g))+(g.manualOverride?reportText(' (override manual)',' (manual override)'):''));g.milestones.forEach(m=>line(reportText('Tahap: ','Milestone: ')+m.title+' | ' +v7TranslateText(m.period)+' | '+m.date+' | '+m.value+'/'+m.target+(m.completedAt?reportText(' | Selesai ',' | Finished ')+m.completedAt:''))) });line(reportText('Saldo tabungan dan investasi merupakan nilai saat ini, bukan nilai historis akhir tahun.','Savings and investments reflect current balances. Historical year-end balances may differ.'))}
+ else if(module==='ramadan'){let y=String(opts.ramYear||state.ramadan.active),r=state.ramadan.years[y];req(r,'Periode tidak ditemukan.');let s=ramStatsV5(r);head('Ramadan '+y+' H');line(reportText('Periode: ','Period: ')+(r.start||reportText('Belum diatur','Not set'))+' - '+(ramEndV5(r)||reportText('Belum diatur','Not set'))+' | '+r.days+reportText(' hari',' days'));line(reportText('Puasa penuh ','Full fasts ')+s.full+'/'+r.days+reportText(' | Tidak puasa/batal ',' | Missed or broken ')+s.miss+reportText(' | Qadha perlu ',' | Makeups required ')+s.obligation+reportText(' | Selesai ',' | Finished ')+s.qadhaDone+reportText(' | Sisa ',' | Remaining ')+s.qadhaLeft+reportText(' | Belum ditentukan ',' | Undecided ')+s.pending);line(reportText('Ibadah ','Worship ')+s.completed+reportText(' pencatatan dari ',' records out of ')+r.days*s.checks+reportText(' kesempatan (',' opportunities (')+s.completion+reportText('%) | 10 malam terakhir ','%) | Last 10 nights ')+s.nightCount+'/'+(10*nightPrayers.length));line(reportText('Tilawah ','Quran reading ')+fmtN(s.pages)+' / '+fmtN(s.target)+reportText(' halaman ekuivalen | ',' equivalent pages | ')+fmtN(s.pages/r.mushafPages)+reportText(' khatam',' completions'));line(reportText('Sedekah ','Charity ')+money(s.sedekah)+reportText(' | Zakat ',' | Zakat ')+money(s.zakat));head(reportText('Puasa, ibadah & qadha','Fasting, worship and makeup fasts'));s.logs.sort(([a],[b])=>+a-+b).forEach(([d,l])=>{line(reportText('Hari ','Day ')+d+' | '+(ramDateV5(+d,r)||'-')+' | '+v7TranslateText(l.fast)+(l.reason?' | '+v7TranslateText(l.reason):''));line(reportText('Ibadah: ','Worship: ')+(l.checks.map(v7TranslateText).join(', ')||'-'));for(let [name,m] of Object.entries(l.prayerMeta||{}))line(v7TranslateText(name)+' | '+(m.rakaat||0)+reportText(' rakaat | ',' rakats | ')+(v7TranslateText(m.mode)||'-')+' | '+(m.note||''));if(l.needsQadha==='yes')line(reportText('Qadha: ','Makeup fast: ')+(l.qadha?reportText('Selesai ','Completed ')+(l.qadhaDate||reportText('tanggal lama belum dicatat','date not recorded')):reportText('Belum selesai','Incomplete')));if(l.night.length||l.dua||l.nightNote){line(reportText('Malam terakhir: ','Final nights: ')+l.night.map(v7TranslateText).join(', '));if(l.dua)line(reportText('Doa: ','Prayer: ')+l.dua);if(l.nightNote)line(reportText('Refleksi: ','Reflection: ')+l.nightNote)}});head(reportText('Tilawah','Quran reading'));r.tilawah.forEach(t=>line(t.date+' | '+t.quantity+' '+v7TranslateText(t.unit)+' | '+fmtN(t.pages)+reportText(' halaman ekuivalen | ',' equivalent pages | ')+v7TranslateText(t.slot)+' | '+(t.surah||'-')+reportText(' ayat ',' verse ')+(t.ayah||'-')+' | Juz '+(t.juz||'-')));head(reportText('Sedekah & zakat','Charity and zakat'));r.charities.forEach(c=>line((c.date||reportText('Tanggal lama','Legacy date'))+' | '+v7TranslateText(c.type)+' | '+money(c.amount)+' | '+(c.txId?(wallet(c.wallet)?.name||reportText('Dompet','Wallet')):reportText('Mandiri','Standalone'))+' | '+(c.note||'')));head(reportText('Refleksi akhir','Final reflection'));line(r.reflection||reportText('Belum ada refleksi.','No reflection yet.'));head(reportText('Perbandingan antar tahun','Yearly comparison'));Object.entries(state.ramadan.years).sort(([a],[b])=>+b-+a).forEach(([yy,rr])=>{let z=ramStatsV5(rr);line(yy+reportText(' H | Puasa ',' H | Fasting ')+z.full+'/'+rr.days+reportText(' | Ibadah ',' | Worship ')+z.completion+reportText('% | Khatam ','% | Completions ')+fmtN(z.pages/rr.mushafPages)+reportText('x | Sisa qadha ','x | Makeups left ')+z.qadhaLeft+reportText(' | Total ',' | Total ')+money(z.sedekah+z.zakat))})}
  else if(module==='habit'){
   head(reportText('Daftar dan progres kebiasaan','Habits and progress'));
   for(const h of state.habits){
@@ -2498,7 +2817,7 @@ function personalReportLines(module,opts={}){
  else throw Error('Modul laporan tidak tersedia.');
  if(out.length<3)line(reportText('Belum ada catatan dalam periode ini.','No records for this period.'));return out;
 }
-function personalReportForm(module){if(module==='journal'&&journalIsLocked()){toast('Buka jurnal dengan PIN terlebih dahulu.');return}let opts=module==='ramadan'?sel('Periode Hijriah','ramYear',Object.keys(state.ramadan.years).sort((a,b)=>+b-+a).map(y=>[y,y+' H']),state.ramadan.active):module==='goals'?sel('Tahun target','year',v5Years(goalsYear,state.goals.map(g=>g.year)),goalsYear):'<div class="grid2">'+field('Mulai','start',TODAY.slice(0,7)+'-01','date','required')+field('Sampai','end',TODAY,'date','required')+'</div>';
+function personalReportForm(module){if(module==='journal')journalAllowed();let opts=module==='ramadan'?sel('Periode Hijriah','ramYear',Object.keys(state.ramadan.years).sort((a,b)=>+b-+a).map(y=>[y,y+' H']),state.ramadan.active):module==='goals'?sel('Tahun target','year',v5Years(goalsYear,state.goals.map(g=>g.year)),goalsYear):'<div class="grid2">'+field('Mulai','start',TODAY.slice(0,7)+'-01','date','required')+field('Sampai','end',TODAY,'date','required')+'</div>';
  if(module==='journal')opts+=sel('Isi jurnal','includeText',[['no','Ringkasan saja (lebih privat)'],['yes','Sertakan isi jurnal pribadi']],'no')+'<div class="notice">PDF tidak terenkripsi. Simpan laporan pribadi di lokasi aman.</div>';
  form('Ekspor '+personalReportNames[module],opts+'<small>PDF dibuat secara lokal dan diunduh ke perangkat.</small>',v=>{let data=personalReportLines(module,v),bytes=personalPdfBytes(personalReportNames[module],data);downloadPdf(bytes,'Nadi-'+module+'-'+(module==='ramadan'?v.ramYear:module==='goals'?v.year:TODAY)+'.pdf')});let b=$('#saveEntry');if(b)b.innerHTML=glyph('Download')+' Unduh PDF'}
 function reportsMenuV5(){sheet('Laporan modul','<div class="stack">'+Object.entries(personalReportNames).filter(([k])=>k!=='journal').map(([k,n])=>'<button class="card row" style="text-align:left" onclick="'+v5Action('personalReportForm',k)+'">'+icon(k==='reading'?'BookOpen':k==='journal'?'NotebookPen':k==='goals'?'Target':k==='ramadan'?'MoonStar':'ListTodo')+'<div class="grow"><h3>'+n+'</h3><small>Ekspor PDF</small></div>'+glyph('ChevronRight')+'</button>').join('')+'<button class="card row" onclick="go(\'finance\');setFinance(\'Laporan\')">'+icon('Wallet')+'<div class="grow"><h3>Laporan keuangan</h3></div>'+glyph('ChevronRight')+'</button></div>')}
@@ -2570,8 +2889,104 @@ let notifiedReminders=new Set();
 function reminderTickV5(){let date=dateISO(),time=new Date().toTimeString().slice(0,5);let due=state.reminders.filter(r=>reminderDueV5(r,date,time));let pending=due.filter(r=>!notifiedReminders.has(r.id+'-'+date));if(pending.length&&(!v6Native()||!alerts.allowed)){const audible=pending.find(r=>r.sound!=='silent');if(audible)playReminderSound(audible.sound);for(let r of pending){notifiedReminders.add(r.id+'-'+date);if(state.prefs.browserReminders&&typeof Notification!=='undefined'&&Notification.permission==='granted'){try{new Notification('Nadi — '+v7TranslateText('Pengingat aktivitas'),{body:v7TranslateText('Buka Nadi untuk melihat pengingat.'),silent:true})}catch{}}}toast(pending.length+' pengingat aktivitas jatuh tempo. Buka ikon lonceng.')}let top=$('#topHeader');if(top?.setAttribute)top.setAttribute('data-reminder-count',String(due.length))}
 function openReminders(){let due=dueSoon(),custom=state.reminders||[],todo=state.tasks.filter(t=>!t.done&&t.date<=TODAY),q=V5Sum(Object.values(state.ramadan.years),r=>ramStatsV5(r).qadhaLeft),gs=state.goals.filter(g=>goalStateV5(g)==='Lewat tenggat');sheet('Pengingat','<div class="stack">'+v5Btn('+ Pengingat aktivitas','editReminderV5',[],'full')+reminderControls()+'</div>'+section('Pengingat terjadwal',v5List(custom.map(r=>'<div class="card"><div class="row between"><h3>'+esc(r.title)+'</h3>'+v5Pill(r.active===false?'Nonaktif':reminderDueV5(r)?'Jatuh tempo':r.lastSeen===dateISO()?'Sudah dibaca':'Terjadwal')+'</div><small>'+esc(r.time)+' · '+(r.frequency==='daily'?'Setiap hari':esc(r.date))+' · '+(reminderSounds.find(([id])=>id===r.sound)?.[1]||'Lonceng')+'</small><div class="v5-actions">'+v5Btn('Buka modul','markReminderV5',[r.id,true])+v5Link('Tandai dibaca','markReminderV5',r.id,false)+v5Link('Edit','editReminderV5',r.id)+'</div></div>'),'Belum ada pengingat aktivitas.'))+section('Jatuh tempo & aktivitas','<div class="stack">'+(due.length?due.map(x=>'<div class="card row">'+icon('Wallet')+'<div class="grow"><h3>'+esc(x.person)+'</h3><small>'+fmt(x.due)+' · '+money(x.remain)+'</small></div>'+v5Btn('Buka','go',['finance'])+'</div>').join(''):'')+(todo.length?'<div class="card row">'+icon('ListTodo')+'<div class="grow"><h3>'+todo.length+' tugas hari ini / terlambat</h3></div>'+v5Btn('Buka','go',['planner'])+'</div>':'')+(q?'<div class="card row">'+icon('MoonStar')+'<div class="grow"><h3>'+q+' qadha tersisa</h3></div>'+v5Btn('Buka','go',['ramadan'])+'</div>':'')+(gs.length?'<div class="card row">'+icon('Target')+'<div class="grow"><h3>'+gs.length+' target lewat tenggat</h3></div>'+v5Btn('Buka','go',['goals'])+'</div>':'')+(!due.length&&!todo.length&&!q&&!gs.length?'<div class="card">'+empty('Tidak ada aktivitas jatuh tempo.')+'</div>':'')+'</div>'))}
 function exportBackupV5(){let msg='Cadangan JSON berisi seluruh data lokal, termasuk isi jurnal dan informasi keuangan. File tidak terenkripsi. Lanjutkan ekspor?';if(state.journalMeta.pin){pinForm('Konfirmasi cadangan pribadi',[['pin','Masukkan PIN']],msg,async v=>{await verifyPin(v.pin);exportData()})}else if(confirm(msg))exportData()}
-async function importData(e){try{let f=e.target.files?.[0];if(!f)return;let v=JSON.parse(await f.text());req(v.prefs&&v.ramadan?.years&&v.journals&&['wallets','cats','tx','savings','debts','invests','tasks','habits','authors','books','goals'].every(k=>Array.isArray(v[k])),'Cadangan tidak sesuai format Nadi.');if(!confirm('Ganti seluruh data lokal dengan isi cadangan ini?'))return;let old=state;try{state=v;migrate();migrateV03();migrateV04();v5Migrate();journalUnlocked=false;let ok=save();render();toast(ok?'Cadangan dipulihkan':'Cadangan aktif sesi ini. Penyimpanan gagal.')}catch(err){state=old;throw err}}catch(err){toast(err.message||'Impor gagal')}finally{if(e.target)e.target.value=''}}
+async function importData(e){try{let f=e.target.files?.[0];if(!f)return;let v=JSON.parse(await f.text());req(v.prefs&&v.ramadan?.years&&v.journals&&['wallets','cats','tx','savings','debts','invests','tasks','habits','authors','books','goals'].every(k=>Array.isArray(v[k])),'Cadangan tidak sesuai format Nadi.');if(!confirm('Ganti seluruh data lokal dengan isi cadangan ini?'))return;let old=state;try{state=v;migrate();migrateV03();migrateV04();v5Migrate();let ok=save();render();toast(ok?'Cadangan dipulihkan':'Cadangan aktif sesi ini. Penyimpanan gagal.')}catch(err){state=old;throw err}}catch(err){toast(err.message||'Impor gagal')}finally{if(e.target)e.target.value=''}}
 function v5SettingsExtras(){return section('Pengingat & laporan','<div class="stack"><button class="card row" onclick="openReminders()">'+icon('Bell')+'<div class="grow" style="text-align:left"><h3>Pengingat aktivitas</h3><small>Jam dan frekuensi pilihanmu</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="reportsMenuV5()">'+icon('FileText')+'<div class="grow" style="text-align:left"><h3>Ekspor laporan modul</h3><small>PDF per modul</small></div>'+glyph('ChevronRight')+'</button><button class="card row" onclick="journalPinSettings()">'+icon('ShieldCheck')+'<div class="grow" style="text-align:left"><h3>PIN aplikasi</h3><small>'+(state.journalMeta.pin?pickerText('Terkunci setelah 3 menit di latar belakang','Locks after 3 minutes in the background'):'Buat PIN untuk membuka Nadi')+'</small></div>'+glyph('ChevronRight')+'</button></div>')}
+
+
+/* File: 81-report-font.js */
+// The same two embedded TrueType faces used by the WebView. Read the
+// horizontal advances directly so line breaks also work before fonts load.
+let lastReportFont;
+function reportFonts(){
+ const family=fontCatalog.find(f=>f.id===state.prefs.font)?.name.replaceAll(' ','');
+ if(!family||typeof atob!=='function')return null;
+ if(lastReportFont?.family===family)return lastReportFont.faces;
+ if(state.prefs.font==='system'){
+  if(!document.createElement)return null;
+  const faces=[400,700].map(systemReportFace);
+  lastReportFont={family,faces};
+  return faces;
+ }
+ const css=$('style')?.textContent||'';
+ const faces=[400,700].map(weight=>{
+  const marker='font-family:"Nadi '+family+'";font-style:normal;font-weight:'+weight+';';
+  const start=css.indexOf(marker);
+  if(start<0)return null;
+  const base=css.indexOf('ttf;base64,',start)+11;
+  const data=atob(css.slice(base,css.indexOf(')',base)));
+  return fontMetrics(data,family+(weight===700?'-Bold':'-Regular'));
+ });
+ if(!faces.every(Boolean))return null;
+ lastReportFont={family,faces};
+ return faces;
+}
+function fontMetrics(data,name){
+ const view=new DataView(Uint8Array.from(data,c=>c.charCodeAt(0)).buffer);
+ const u=i=>view.getUint16(i),signed=i=>view.getInt16(i),tables={};
+ for(let i=12;i<12+16*u(4);i+=16)tables[data.slice(i,i+4)]=view.getUint32(i+8);
+ const {cmap,head,hhea,hmtx}=tables;
+ const units=n=>Math.round(n*1000/u(head+18));
+ // All bundled fonts have a Unicode format 4 cmap.
+ const sub=cmap+view.getUint32(cmap+8);
+ if(u(sub)!==4)return null;
+ const count=u(sub+6)/2,end=sub+14,start=end+2*count+2,delta=start+2*count,offset=delta+2*count;
+ function width(code){
+  let i=0;
+  while(u(end+i)<code)i+=2;
+  if(code<u(start+i))return 0;
+  const ptr=offset+i;
+  const glyph=(u(ptr)?u(ptr+u(ptr)+2*(code-u(start+i))):code)+signed(delta+i)&65535;
+  return units(u(hmtx+4*Math.min(glyph,u(hhea+34)-1)));
+ }
+ return {data,name,widths:range(95).map(i=>width(32+i)),ascent:units(signed(hhea+4)),
+  descent:units(signed(hhea+6)),bbox:range(4).map(i=>units(signed(head+36+2*i)))};
+}
+function embedReportFonts(objects){
+ const faces=reportFonts();
+ if(!faces)return;
+ if(faces[0].masks){faces.forEach((face,i)=>embedSystemFace(objects,i,face));return}
+ faces.forEach(({data,name,widths,ascent,descent,bbox},i)=>{
+  const descriptor=objects.length+1;
+  objects[2+i]='<< /Type /Font /Subtype /TrueType /BaseFont /'+name+' /Encoding /WinAnsiEncoding /FirstChar 32 /LastChar 126 /Widths ['+widths.join(' ')+'] /FontDescriptor '+descriptor+' 0 R >>';
+  objects.push('<< /Type /FontDescriptor /FontName /'+name+' /Flags 32 /FontBBox ['+bbox.join(' ')+'] /ItalicAngle 0 /Ascent '+ascent+' /Descent '+descent+' /CapHeight '+ascent+' /StemV '+(i?120:80)+' /FontFile2 '+(descriptor+1)+' 0 R >>');
+  objects.push('<< /Length '+data.length+' /Length1 '+data.length+' >>\nstream\n'+data+'\nendstream');
+ });
+}
+
+// System fonts are not accessible as files in a WebView. Capture the actual
+// system-ui glyphs as uncolored PDF Type 3 masks with a searchable text map.
+function systemReportFace(weight){
+ const canvas=document.createElement('canvas');
+ canvas.width=canvas.height=128;
+ const ctx=canvas.getContext('2d',{willReadFrequently:true});
+ ctx.font=weight+' 96px system-ui';
+ const widths=[];
+ const masks=range(95).map(i=>{
+  const ch=String.fromCharCode(32+i);
+  ctx.clearRect(0,0,128,128);
+  ctx.fillText(ch,12,96);
+  widths.push(Math.round(ctx.measureText(ch).width*1000/96));
+  const pixels=ctx.getImageData(0,0,128,128).data;
+  let mask='';
+  for(let p=3;p<pixels.length;){
+   let bits=0;
+   for(let k=0;k<8;k++,p+=4)bits=bits*2+Number(pixels[p]<128);
+   mask+=bits.toString(16).padStart(2,'0');
+  }
+  return mask.match(/.{64}/g).join('\n');
+ });
+ return {widths,masks};
+}
+function embedSystemFace(objects,index,{widths,masks}){
+ function stream(content){
+  objects.push('<< /Length '+content.length+' >>\nstream\n'+content+'\nendstream');
+  return objects.length+' 0 R';
+ }
+ const map=stream('/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def\n/CMapName /SystemUnicode def\n/CMapType 2 def\n1 begincodespacerange\n<20> <7E>\nendcodespacerange\n1 beginbfrange\n<20> <7E> <0020>\nendbfrange\nendcmap\nCMapName currentdict /CMap defineresource pop\nend end');
+ const names=masks.map((_,i)=>'/g'+i);
+ const procs=masks.map((mask,i)=>names[i]+' '+stream(widths[i]+' 0 -125 -334 1209 1000 d1\nq 1333.33 0 0 1333.33 -125 -333.33 cm\nBI /W 128 /H 128 /IM true /BPC 1 /F /AHx ID\n'+mask+'>\nEI Q'));
+ objects[2+index]='<< /Type /Font /Subtype /Type3 /FontBBox [-125 -334 1209 1000] /FontMatrix [.001 0 0 .001 0 0] /CharProcs << '+procs.join(' ')+' >> /Encoding << /Type /Encoding /Differences [32 '+names.join(' ')+'] >> /FirstChar 32 /LastChar 126 /Widths ['+widths.join(' ')+'] /ToUnicode '+map+' /Resources << >> >>';
+}
 
 
 /* File: 81-report-layout.js */
@@ -2581,8 +2996,9 @@ const pdfWidths=[
  [278,333,474,556,556,889,722,238,333,333,389,584,278,333,278,278,...Array(10).fill(556),333,333,584,584,584,611,975,722,722,722,722,667,611,778,722,278,556,722,611,833,722,778,667,778,722,667,611,722,667,944,667,667,611,333,278,333,584,556,333,556,611,556,611,556,333,611,611,278,278,556,278,889,611,611,611,611,389,556,333,611,556,778,556,556,500,389,280,389,584]
 ];
 function pdfMeasure(s,size,bold){
+ const widths=reportFonts()?.[+!!bold]?.widths||pdfWidths[+!!bold];
  let sum=0;
- for(const ch of s)sum+=pdfWidths[+!!bold][ch.charCodeAt(0)-32]||1000;
+ for(const ch of s)sum+=widths[ch.charCodeAt(0)-32]||1000;
  return sum*size/1000;
 }
 function pdfWrap(value,width,size,bold=false){
@@ -2606,58 +3022,66 @@ function pdfWrap(value,width,size,bold=false){
  return result;
 }
 function reportLayout(title,subtitle){
- const pages=[],green='0.09 0.33 0.30',ink='0.10 0.17 0.21',muted='0.30 0.39 0.42',white='1 1 1';
+ const colors=appearanceColors(),scale=state.prefs.textPt/12;
+ const rgb=hex=>rgbHex(hex).map(n=>(n/255).toFixed(3)).join(' ');
+ const pages=[],accent=rgb(colors.accent),ink=rgb(colors.ink),muted=rgb(readableAccent(colors.muted,colors.bg));
+ const surface=rgb(colors.surface),bg=rgb(colors.bg),shadeFill=rgb(mixHex(colors.surface,colors.accent,.07));
+ const line=rgb(colors.line),onAccent=rgb(colors.navtext);
  let y,cmd=[];
  function text(x,at,s,size=11,bold=false,color=ink){
   cmd.push('BT /'+(bold?'F2':'F1')+' '+size+' Tf '+color+' rg 1 0 0 1 '+x+' '+at+' Tm ('+pdfEscape(s)+') Tj ET');
  }
  function rect(x,b,w,h,fill){cmd.push(fill+' rg '+x+' '+b+' '+w+' '+h+' re f')}
  function finish(){
-  rect(38,38,519,1,'0.81 0.87 0.86');
+  rect(38,38,519,1,line);
   text(38,21,'Nadi   /   '+TODAY,9,false,muted);
   text(482,21,reportText('Halaman ','Page ')+(pages.length+1),9,true,muted);
   pages.push(cmd.join('\n'));cmd=[];
  }
  function page(){
   if(cmd.length)finish();
-  rect(0,765,595,77,green);
-  text(38,802,'nadi.',23,true,white);
-  text(120,804,title,15,true,white);
-  text(38,779,subtitle,11,false,white);
+  rect(0,0,595,842,bg);
+  rect(0,765,595,77,accent);
+  // Monochrome Nadi mark, in the original nadi.svg coordinates.
+  cmd.push('q '+onAccent+' rg .19 0 0 -.19 38 824 cm 9 127 m 9 81 48 45 89 45 c 129 45 157 77 157 116 c 157 134 l 157 146 163 149 171 141 c 181 131 195 138 190 151 c 184 168 164 188 143 188 c 126 188 115 178 115 162 c 115 122 l 115 104 103 90 87 90 c 69 90 54 105 54 126 c 54 166 l 54 179 44 188 31 188 c 19 188 9 179 9 166 c h 138 57 m 136 28 154 10 182 11 c 184 11 l 184 13 l 185 42 167 59 140 58 c h f Q');
+  text(85,797,'Nadi',19,true,onAccent);
+  text(165,805,title,15,true,onAccent);
+  text(165,782,subtitle,11,false,onAccent);
   y=746;
  }
  function section(s){
   const lines=pdfWrap(s,519,14,true);
   if(y<140+lines.length*18)page();
   y-=7;
-  for(const l of lines){if(y<78)page();text(38,y-13,l,14,true,green);y-=18}
+  for(const l of lines){if(y<78)page();text(38,y-13,l,14,true,accent);y-=18}
   y-=7;
  }
  function textLine(s,size=11,bold=false){
+  size=Math.round(size*scale);
   for(const l of pdfWrap(s,519,size,bold)){if(y<70)page();text(38,y-size,l,size,bold,muted);y-=size+5}
   y-=5;
  }
  function table(headers,widths,rows){
   if(!rows.length){textLine(reportText('Tidak ada catatan pada periode ini.','No records for this period.'));return}
-  const size=widths.length>4?10:11,step=size+4;
+  const size=Math.round((widths.length>4?10:11)*scale),headSize=Math.round(10*scale),step=size+5;
   const numeric=widths.map((_,j)=>rows.some(row=>/^-?Rp\s/.test(row[j])));
-  const wrap=(row,head)=>widths.map((w,i)=>pdfWrap(row[i],w-12,head?10:size,head||numeric[i]));
+  const wrap=(row,head)=>widths.map((w,i)=>pdfWrap(row[i],w-12,head?headSize:size,head||numeric[i]));
   const labels=headers&&wrap(headers,true);
   const height=cells=>Math.max(...cells.map(col=>col.length));
   const headerHeight=labels?height(labels)*step+10:0;
   function paint(cells,start,n,head,shade){
    const h=n*step+10;
-   rect(38,y-h,519,h,head?green:shade?'0.94 0.97 0.96':white);
+   rect(38,y-h,519,h,head?accent:shade?shadeFill:surface);
    let x=38;
    cells.forEach((col,i)=>{
-    if(i)rect(x,y-h,0.6,h,head?'0.27 0.49 0.46':'0.83 0.88 0.87');
+    if(i)rect(x,y-h,0.6,h,line);
     col.slice(start,start+n).forEach((l,k)=>{
-     const font=head?10:size,bold=head||numeric[i];
-     text(numeric[i]?x+widths[i]-6-pdfMeasure(l,font,bold):x+6,y-5-font-k*step,l,font,bold,head?white:ink);
+     const font=head?headSize:size,bold=head||numeric[i];
+     text(numeric[i]?x+widths[i]-6-pdfMeasure(l,font,bold):x+6,y-5-font-k*step,l,font,bold,head?onAccent:ink);
     });
     x+=widths[i];
    });
-   y-=h;rect(38,y,519,0.65,'0.81 0.87 0.86');
+   y-=h;rect(38,y,519,0.65,line);
   }
   function head(){if(labels)paint(labels,0,height(labels),true)}
   if(y<90+headerHeight)page();
@@ -2675,6 +3099,11 @@ function reportLayout(title,subtitle){
  }
  page();
  return {section,textLine,table,bytes(){finish();return encodeReport(pages)}};
+}
+function reportCategory(id){
+ const name=state.cats.find(c=>c.id===id)?.name;
+ const defaults={c1:'Gaji',c2:'Makan',c3:'Transport',c4:'Sedekah / Zakat',c5:'Lainnya'};
+ return name===defaults[id]?v7TranslateText(name):name;
 }
 function personalPdfBytes(title,lines){
  const {section,textLine,table,bytes}=reportLayout(v7TranslateText(title).toUpperCase(),reportText('Laporan pribadi','Personal report'));
@@ -2873,6 +3302,13 @@ function allocationChart(tasks,overlap){
 const v7BaseMigrate=v5Migrate;
 v5Migrate=function(){
  v7BaseMigrate();
+ for(const g of state.savings)if(!validISO(g.createdOn)){
+  // Legacy IDs append the creation timestamp in base 36 to eight random characters.
+  const ms=/^[a-z0-9]{16}$/.test(g.id)?parseInt(g.id.slice(8),36):0;
+  const date=ms>=Date.UTC(2000,0,1)&&ms<=Date.now()?dateISO(new Date(ms)):null;
+  g.createdOn=date||(g.history||[]).map(h=>h.date).filter(d=>validISO(d)&&d<=TODAY).sort()[0]||TODAY;
+  g.estimatedStart=true;
+ }
  for(let r of Object.values(state.ramadan.years||{})){
   for(let t of r.tilawah||[]){
    if(!Number.isFinite(Number(t.pages))||Number(t.pages)<=0){
@@ -2912,14 +3348,14 @@ personalReportLines=function(module,opts={}){
  }finally{r.logs=logs;r.tilawah=tilawah;r.charities=charities}
 };
 personalReportForm=function(module){
- if(module==='journal'&&journalIsLocked()){toast('Buka jurnal dengan PIN terlebih dahulu.');return}
- let r=module==='ramadan'?state.ramadan.years[String(state.ramadan.active)]:null,range='<div class="grid2">'+field('Mulai','start',r?.start||TODAY.slice(0,7)+'-01','date','required')+field('Sampai','end',TODAY,'date','required')+'</div>';
+ if(module==='journal')journalAllowed();
+ let r=module==='ramadan'?state.ramadan.years[String(state.ramadan.active)]:null,range='<div class="grid2">'+field('Dari','start',r?.start||TODAY.slice(0,7)+'-01','date','required')+field('Sampai','end',TODAY,'date','required')+'</div>';
  let opts=module==='ramadan'?sel('Periode Hijriah','ramYear',Object.keys(state.ramadan.years).sort((a,b)=>+b-+a).map(y=>[y,y+' H']),state.ramadan.active)+range:module==='goals'?sel('Tahun target','year',v5Years(goalsYear,state.goals.map(g=>g.year)),goalsYear):range;
  if(module==='journal')opts+=sel('Isi jurnal','includeText',[['no','Ringkasan saja (lebih privat)'],['yes','Sertakan isi jurnal pribadi']],'no')+'<div class="notice">PDF tidak terenkripsi. Simpan laporan pribadi di lokasi aman.</div>';
  form('Ekspor '+personalReportNames[module],opts+'<small>PDF dibuat secara lokal dan diunduh ke perangkat.</small>',v=>{
   if(module==='ramadan'||!['goals'].includes(module)){checkDate(v.start);checkDate(v.end,{min:v.start})}
-  let data=personalReportLines(module,v),bytes=personalPdfBytes(personalReportNames[module],data),suffix=module==='ramadan'?v.ramYear+'-'+v.start+'-sd-'+v.end:module==='goals'?v.year:v.start+'-sd-'+v.end;
-  downloadPdf(bytes,'Nadi-'+module+'-'+suffix+'.pdf');
+  let data=personalReportLines(module,v),bytes=personalPdfBytes(personalReportNames[module],data),suffix=module==='ramadan'?v.ramYear+'-'+v.start+reportText('-sd-','-to-')+v.end:module==='goals'?v.year:v.start+reportText('-sd-','-to-')+v.end;
+  downloadPdf(bytes,'Nadi-'+(state.prefs.language==='en'?module:({planner:'agenda',reading:'bacaan',goals:'target',journal:'jurnal',habit:'kebiasaan',ramadan:'ramadan'})[module])+'-'+suffix+'.pdf');
  });let b=$('#saveEntry');if(b)b.innerHTML=glyph('Download')+' Unduh PDF';
 };
 
@@ -2960,7 +3396,7 @@ importData=async function(e){
   if(!confirm('Ganti seluruh data lokal dengan isi cadangan ini?'))return;
   let old=state;
   try{
-   state=value;migrate();migrateV03();migrateV04();v5Migrate();journalUnlocked=false;
+   state=value;migrate();migrateV03();migrateV04();v5Migrate();
    req(save(),'Data tidak dapat disimpan ke penyimpanan lokal. Data sebelumnya dipertahankan.');
    if(state.journalMeta.pin)lockApp();else render();toast('Cadangan dipulihkan ke perangkat ini.');
   }catch(error){state=old;throw error}
@@ -2995,7 +3431,7 @@ const v7Translations={
  'Surah belum dicatat':'Surah not recorded','Total bacaan lintas periode':'Pages read across all periods',
  'Khatam penuh':'Full completions','Halaman terakhir':'Last page','Tanggal baca':'Reading date',
  'Ekspor laporan modul':'Export module reports','Laporan modul':'Module reports','Ekspor PDF':'Export PDF',
- 'Mulai':'From','Sampai':'To','Rentang tanggal':'Date range','Ekspor':'Export',
+ 'Mulai':'Start','Sampai':'To','Rentang tanggal':'Date range','Ekspor':'Export',
  'Koleksi':'Collection','Statistik membaca':'Reading statistics','Riwayat halaman':'Page history',
  'Sedang dibaca':'Currently reading','Target membaca':'Reading goal','Wishlist':'Wishlist',
  'Pemasukan':'Income','Pengeluaran':'Expenses','Transfer':'Transfer','Pilih status':'Choose a status',
@@ -3121,6 +3557,19 @@ if(document.documentElement)document.documentElement.lang=state.prefs.language;
 /* File: 96-locale.js */
 // UI labels only. Persisted enum keys stay unchanged.
 Object.assign(v7Translations,{
+ 'Report Mutasi':'Transaction report','Hutang / Piutang':'Debt / receivable','Update progres':'Update progress',
+ 'Ekspor Agenda':'Export planner','Ekspor Reading Tracker':'Export reading report','Ekspor Habit Tracker':'Export habit report',
+ 'Ayat':'Verse','Aplikasi':'App','Awal':'Initial','Mandiri':'Standalone','Dicicil':'Partly paid','Penggunaan':'Spending','Pencairan':'Withdrawal',
+ 'Modal':'Capital','Modal investasi':'Invested capital','Saldo':'Balance','Tambah modal / setor':'Add capital / deposit',
+ 'Data versi lama':'Legacy data','Data versi lama — kaitan transaksi tidak tersedia':'Legacy data — transaction link unavailable',
+ 'Update nilai pasar tidak mengubah kas atau modal yang sudah disetor.':'Updating market value leaves cash and invested capital unchanged.',
+ 'Periode Ramadan tidak ditemukan.':'Ramadan period not found.','Periode tidak ditemukan.':'Period not found.',
+ 'Posisi tilawah tidak valid.':'Invalid recitation position.','Modul laporan tidak tersedia.':'Report module unavailable.',
+ 'Data dikirim ke database lokal perangkat.':'Data sent to this device’s local database.',
+ 'Cadangan aktif sesi ini. Penyimpanan gagal.':'Backup active for this session. Could not save.',
+ 'Data dikirim ke database lokal perangkat, tetapi penanda pemulihan tidak tersimpan. Periksa ruang penyimpanan.':'Data sent to local storage. Could not save the recovery marker. Check available space.',
+ 'Hal.':'Page','Riwayat mutasi':'Activity history','Riwayat nilai & transaksi':'Value and transaction history',
+ 'Selesaikan':'Complete','Kembalikan':'Move back',
  "Batalkan selesai": "Mark as incomplete",
  "Selesaikan tugas": "Complete task",
  "Data demo": "Sample data",
@@ -4360,6 +4809,9 @@ const idLabels={
 // Keep the source text for persistent elements when the language changes.
 const sourceLabels=new WeakMap();
 const enParts=[
+ [/^Ayat /,'Verse '],[/^Tanggal /,'Date '],[/^Catatan (\d+) H/,'Record $1 AH'],[/^Favorit #/,'Favorite #'],
+ [/^Sampul /,'Cover of '],[/^Malam ke-/,'Night '],[/^(\d+) hari$/,'$1 days'],
+ [/^(\d{4}-\d\d-\d\d) (.+?)(, ada jurnal)?$/ ,(_,date,label,note)=>date+' '+(v7Translations[label]||label)+(note?', journal entry':'')],
  [/^Jika penulis dihapus, (\d+) buku tetap ada tanpa tautan penulis\.$/,'Removing this author will unlink $1 books without deleting them.'],
  [/^Tugas pada /,'Task at '],[/^Tanggal puasa: /,'Fasting date: '],[/^Hapus semua catatan periode /,'Delete all records for '],
  [/^Jika memakai satuan juz, halaman dihitung sebagai estimasi berdasarkan (\d+) halaman per mushaf\.$/,'For juz entries, pages are estimated using a $1-page Quran.'],
@@ -4413,6 +4865,7 @@ function localLabel(raw){
  return raw.split(' · ').map(part=>{
   if(Object.hasOwn(dict,part))return dict[part];
   if(part.startsWith('+ ')&&Object.hasOwn(dict,part.slice(2)))return '+ '+dict[part.slice(2)];
+  if(en&&part.startsWith('Detail ')&&Object.hasOwn(dict,part.slice(7)))return 'Details · '+dict[part.slice(7)];
   let result=part;
   for(const [regex,replacement] of en?enParts:idParts)result=result.replace(regex,replacement);
   return result;
@@ -4951,6 +5404,67 @@ function initGuide(){
 }
 
 
+/* File: 98-refresh.js */
+// Refresh the active view from the in-memory model. Never reload the WebView
+// or replace an unsaved form with an older snapshot.
+function installPullRefresh(){
+ const screen=$('#deviceScreen'),app=$('#app'),hint=$('#pullStatus');
+ let origin=null,ready=false,busy=false;
+ const top=()=>screen.scrollTop<=0&&window.scrollY<=0;
+ const allowed=()=>!busy&&!appLocked&&!guideMode&&!activePicker&&!$('#modal').firstElementChild&&
+  !document.hidden&&!document.activeElement?.matches('input,textarea,select')&&top();
+ if(typeof ResizeObserver!=='undefined')new ResizeObserver(([entry])=>{
+  screen.style.setProperty('--top-height',Math.ceil(entry.target.getBoundingClientRect().height)+'px');
+ }).observe($('#topHeader'));
+ function cancel(){
+  origin=null;ready=false;
+  if(!busy)hint.textContent='';
+ }
+ screen.addEventListener('touchstart',e=>{
+  cancel();
+  if(e.touches.length!==1||!allowed()||e.target.closest('input,textarea,select,.tabs,.v5-tabs,#calendarScroller,.drag-handle,[contenteditable]'))return;
+  origin=e.touches[0];
+ },{passive:true});
+ screen.addEventListener('touchmove',e=>{
+  if(!origin)return;
+  if(e.touches.length!==1||!top())return cancel();
+  const touch=e.touches[0],dy=touch.clientY-origin.clientY;
+  if(dy<0||Math.abs(touch.clientX-origin.clientX)>Math.max(12,dy))return cancel();
+  ready=dy>=82;
+  hint.textContent=dy<16?'':ready?pickerText('Lepas untuk menyegarkan','Release to refresh'):pickerText('Tarik untuk menyegarkan','Pull to refresh');
+ },{passive:true});
+ screen.addEventListener('touchcancel',cancel);
+ screen.addEventListener('touchend',()=>{
+  if(!ready||!allowed())return cancel();
+  cancel();
+  busy=true;
+  hint.textContent=pickerText('Memperbarui…','Refreshing…');
+  app.classList.add('refreshing');
+  app.setAttribute('aria-busy','true');
+  const route=page;
+  const controls=[...app.querySelectorAll('#reportFilter input,#reportFilter select')].map(el=>[el.name,el.value]);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   try{
+    if(page!==route||appLocked||guideMode||activePicker||$('#modal').firstElementChild)return;
+    checkDayRollover();updateClock();render();
+    for(const [key,value] of controls){
+     const el=$('#reportFilter')?.elements.namedItem(key);
+     if(el)el.value=value;
+    }
+    reminderTickV5();
+   }finally{
+    setTimeout(()=>{
+     app.classList.remove('refreshing');
+     app.removeAttribute('aria-busy');
+     busy=false;cancel();
+    },240);
+   }
+  }));
+ });
+}
+if(typeof window.requestAnimationFrame==='function')installPullRefresh();
+
+
 /* File: 99-bootstrap.js */
 if(window.NadiPdfBridge||window.Capacitor?.isNativePlatform?.())document.body.classList.toggle('native-mode',true);
 document.addEventListener('keydown',e=>{if(!appLocked&&e.key==='Escape'){if(activePicker)closePicker();else closeModal()}});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{if(state.prefs.mode==='system')setTheme()});
@@ -4968,20 +5482,22 @@ function checkDayRollover(){
 // Never persist the grace period. A new WebView always starts locked.
 let hiddenSince=null,minuteTimer;
 function backgroundNadi(now=Date.now()){
- if(!appLocked&&state.journalMeta?.pin){
-  hiddenSince??=now;
-  document.body.classList.add('pin-away');
- }
+ document.body.classList.add('pin-away');
+ if(!appLocked&&state.journalMeta?.pin)hiddenSince??=now;
 }
 function resumeNadi(now=Date.now()){
  if(hiddenSince!==null){
   const elapsed=now-hiddenSince;
   if(elapsed<0||elapsed>=180000)lockApp();
   hiddenSince=null;
-  document.body.classList.remove('pin-away');
  }
+ if(!document.hidden)document.body.classList.remove('pin-away');
+ updateClock();
 }
+function localClock(){return new Date().toTimeString().slice(0,5)}
+function updateClock(){for(const id of ['#homeClock','#deviceTime']){const el=$(id);if(el)el.textContent=localClock()}}
 function scheduleMinute(){
+ updateClock();
  clearTimeout(minuteTimer);
  if(document.hidden&&v6Native())return;
  minuteTimer=setTimeout(()=>{

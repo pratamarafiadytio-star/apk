@@ -1,5 +1,18 @@
 // UI labels only. Persisted enum keys stay unchanged.
 Object.assign(v7Translations,{
+ 'Report Mutasi':'Transaction report','Hutang / Piutang':'Debt / receivable','Update progres':'Update progress',
+ 'Ekspor Agenda':'Export planner','Ekspor Reading Tracker':'Export reading report','Ekspor Habit Tracker':'Export habit report',
+ 'Ayat':'Verse','Aplikasi':'App','Awal':'Initial','Mandiri':'Standalone','Dicicil':'Partly paid','Penggunaan':'Spending','Pencairan':'Withdrawal',
+ 'Modal':'Capital','Modal investasi':'Invested capital','Saldo':'Balance','Tambah modal / setor':'Add capital / deposit',
+ 'Data versi lama':'Legacy data','Data versi lama — kaitan transaksi tidak tersedia':'Legacy data — transaction link unavailable',
+ 'Update nilai pasar tidak mengubah kas atau modal yang sudah disetor.':'Updating market value leaves cash and invested capital unchanged.',
+ 'Periode Ramadan tidak ditemukan.':'Ramadan period not found.','Periode tidak ditemukan.':'Period not found.',
+ 'Posisi tilawah tidak valid.':'Invalid recitation position.','Modul laporan tidak tersedia.':'Report module unavailable.',
+ 'Data dikirim ke database lokal perangkat.':'Data sent to this device’s local database.',
+ 'Cadangan aktif sesi ini. Penyimpanan gagal.':'Backup active for this session. Could not save.',
+ 'Data dikirim ke database lokal perangkat, tetapi penanda pemulihan tidak tersimpan. Periksa ruang penyimpanan.':'Data sent to local storage. Could not save the recovery marker. Check available space.',
+ 'Hal.':'Page','Riwayat mutasi':'Activity history','Riwayat nilai & transaksi':'Value and transaction history',
+ 'Selesaikan':'Complete','Kembalikan':'Move back',
  "Batalkan selesai": "Mark as incomplete",
  "Selesaikan tugas": "Complete task",
  "Data demo": "Sample data",
@@ -1239,6 +1252,9 @@ const idLabels={
 // Keep the source text for persistent elements when the language changes.
 const sourceLabels=new WeakMap();
 const enParts=[
+ [/^Ayat /,'Verse '],[/^Tanggal /,'Date '],[/^Catatan (\d+) H/,'Record $1 AH'],[/^Favorit #/,'Favorite #'],
+ [/^Sampul /,'Cover of '],[/^Malam ke-/,'Night '],[/^(\d+) hari$/,'$1 days'],
+ [/^(\d{4}-\d\d-\d\d) (.+?)(, ada jurnal)?$/ ,(_,date,label,note)=>date+' '+(v7Translations[label]||label)+(note?', journal entry':'')],
  [/^Jika penulis dihapus, (\d+) buku tetap ada tanpa tautan penulis\.$/,'Removing this author will unlink $1 books without deleting them.'],
  [/^Tugas pada /,'Task at '],[/^Tanggal puasa: /,'Fasting date: '],[/^Hapus semua catatan periode /,'Delete all records for '],
  [/^Jika memakai satuan juz, halaman dihitung sebagai estimasi berdasarkan (\d+) halaman per mushaf\.$/,'For juz entries, pages are estimated using a $1-page Quran.'],
@@ -1292,6 +1308,7 @@ function localLabel(raw){
  return raw.split(' · ').map(part=>{
   if(Object.hasOwn(dict,part))return dict[part];
   if(part.startsWith('+ ')&&Object.hasOwn(dict,part.slice(2)))return '+ '+dict[part.slice(2)];
+  if(en&&part.startsWith('Detail ')&&Object.hasOwn(dict,part.slice(7)))return 'Details · '+dict[part.slice(7)];
   let result=part;
   for(const [regex,replacement] of en?enParts:idParts)result=result.replace(regex,replacement);
   return result;

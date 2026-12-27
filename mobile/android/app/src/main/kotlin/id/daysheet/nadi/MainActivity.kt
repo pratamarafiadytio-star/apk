@@ -17,6 +17,7 @@ import io.flutter.plugin.common.MethodChannel
 
 class MainActivity : FlutterActivity() {
     private val alerts by lazy { NadiNotifications(this) }
+    private var resumed = false
     private var privacy: android.view.View? = null
     private var reminderTap = false
 
@@ -45,12 +46,24 @@ class MainActivity : FlutterActivity() {
     }
 
     override fun onPause() {
+        resumed = false
         showPrivacyCover()
         super.onPause()
     }
 
     override fun onResume() {
         super.onResume()
+        resumed = true
+        if (hasWindowFocus()) hidePrivacyCover()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        // Overview gestures can remove focus before the pause callback.
+        if (!hasFocus) showPrivacyCover() else if (resumed) hidePrivacyCover()
+    }
+
+    private fun hidePrivacyCover() {
         privacy?.let { (it.parent as? android.view.ViewGroup)?.removeView(it) }
         privacy = null
         if (Build.VERSION.SDK_INT < 33) window.clearFlags(android.view.WindowManager.LayoutParams.FLAG_SECURE)

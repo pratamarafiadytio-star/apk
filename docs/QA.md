@@ -1,6 +1,10 @@
 # Checklist manual sebelum release
 
-Tes otomatis (Node 24): npm test — 5 skrip model/render v0.2-v0.5 + 4 kasus API dengan fake R2/database SQLite in-memory. Flutter tests tersedia tetapi belum dijalankan di lingkungan penyusunan. Semua item berikut perlu dicek dengan emulator dan HP asli.
+Gunakan Node 24 dan jalankan `npm test` untuk memeriksa logika aplikasi, tampilan dan API. Jalankan `flutter test` dari folder `mobile` untuk memeriksa komponen Flutter.
+
+Untuk menguji tombol lewat browser, pasang dependensi sekali dengan `npm --prefix app-ui install`, lalu jalankan `npm run test:ui` dari folder utama. Atur `CHROME_PATH` jika Chrome, Chromium atau Edge terpasang di lokasi lain. Tes menggunakan profil sementara dan pratinjau lokal dalam mode offline. Tes memeriksa apakah tombol terhalang saat digulir, membuka form dan pemilih, serta mencoba alur simpan, batal, hapus, muat ulang, dan PIN pada layar kecil.
+
+Lanjutkan pemeriksaan berikut di emulator dan HP asli dengan data uji.
 
 - [ ] Onboarding baru: pilih data kosong; edit nama; pilih tema. Tutup buka aplikasi, data tetap ada.
 - [ ] Ubah font, ukuran, light/dark, warna, icon kategori. Cek input dialog, kontras, Android back, keyboard, safe area, scroll capsule.
@@ -11,7 +15,7 @@ Tes otomatis (Node 24): npm test — 5 skrip model/render v0.2-v0.5 + 4 kasus AP
 - [ ] Laporan filter tanggal/dompet/jenis; buka PDF dari Download/Nadi; backup JSON dan restore setelah backup aman.
 - [ ] Tugas dan checklist, prioritas, jam mulai/akhir, daftar/papan status/kalender bulanan-mingguan-harian, drag/drop/resize pada touch; geser task tanpa menyebabkan scroll liar.
 - [ ] Pilih tanggal pada kalender kebiasaan. Pastikan hanya kebiasaan terjadwal yang muncul dan progres tersimpan per tanggal.
-- [ ] Coba suara pengingat, termasuk mode senyap. Kolom tanggal hanya muncul untuk jadwal satu kali.
+- [ ] Coba suara pengingat, termasuk mode senyap. Ubah frekuensi dari Setiap hari ke Satu tanggal, buka kalender, pilih tanggal dan simpan. Pastikan tanggal hilang saat kembali ke Setiap hari.
 - [ ] Cek perubahan durasi dari jam mulai dan selesai, kolom jam saat kalender digeser, dan pembagian waktu untuk tugas bersamaan.
 - [ ] Pastikan keuangan menolak pemasukan dan pengeluaran tanpa kategori. Ubah transaksi di riwayat dan periksa saldo kedua dompet.
 - [ ] Hapus transaksi biasa, batalkan konfirmasi lalu ulangi sampai selesai. Pastikan transfer mengembalikan kedua saldo dan gagal tanpa perubahan bila dana penerima sudah terpakai. Coba hapus dompet kosong serta dompet yang masih terhubung.
@@ -22,7 +26,8 @@ Tes otomatis (Node 24): npm test — 5 skrip model/render v0.2-v0.5 + 4 kasus AP
 - [ ] Uji PIN lama saat memutakhirkan aplikasi. Pastikan PIN baru memerlukan enam digit dan konfirmasi yang cocok.
 - [ ] Di Android, aktifkan biometrik dengan PIN dan verifikasi sistem. Uji batal, sidik jari salah, berhasil, aplikasi masuk latar belakang, dan perangkat tanpa biometrik. Ganti PIN lalu pastikan biometrik harus diaktifkan ulang.
 - [ ] Simpan gender, tanggal lahir dan karakter. Buat PIN di Pengaturan, pastikan tetap di sana. Uji PIN salah dan benar saat buka ulang. Kembali sebelum 3 menit harus mempertahankan halaman tanpa PIN. Setelah 3 menit atau proses dimulai ulang, PIN wajib diisi.
-- [ ] Pilih beberapa genre, filter koleksi, ganti grafik ke penulis dan pilih tiga buku favorit. Periksa kembali setelah aplikasi dibuka ulang.
+- [ ] Cari dan pilih beberapa genre. Uji Batal dan Terapkan, filter koleksi, ganti grafik ke penulis dan pilih tiga buku favorit. Periksa kembali setelah aplikasi dibuka ulang.
+- [ ] Mundurkan tanggal selesai buku yang sudah punya progres. Periksa pemberitahuan sebelum menyimpan, tanggal di Riwayat, dan total halaman.
 - [ ] Reading: penulis baru/autocomplete, upload cover JPG/PNG/WebP, edit status dan tanggal, halaman terakhir, kutipan/catatan, rating. Target buku sinkron.
 - [ ] Uji mood, pemicu, templat, simpan otomatis, pencarian dan statistik jurnal. Pastikan kalender ada di Ringkasan, ekspor PDF jurnal hanya di Arsip dan jurnal terkunci setelah pengguna meninggalkan modul.
 - [ ] Goals: manual + link ke modul; milestone; persentase/tahun/tenggat.

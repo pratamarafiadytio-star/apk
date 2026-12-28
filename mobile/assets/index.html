@@ -965,16 +965,14 @@ body.native-mode #homeIndicator{display:none!important}
 #entry [hidden],#appLock[hidden]{display:none!important}
 
 /* Profile and library selectors */
-.avatar-choice,.genre-choice{border:0;min-width:0;padding:0;display:flex;gap:8px;flex-wrap:wrap}
-.avatar-choice{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.avatar-choice legend,.genre-choice legend{margin-bottom:10px;font-weight:600;font-size:13px}
-.avatar-choice label,.genre-choice label{position:relative;cursor:pointer}
-.avatar-choice input,.genre-choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
-.avatar-choice span,.genre-choice span{display:grid;place-items:center;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:16px}
+.avatar-choice{border:0;min-width:0;padding:0;display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
+.avatar-choice legend{margin-bottom:10px;font-weight:600;font-size:13px}
+.avatar-choice label{position:relative;cursor:pointer}
+.avatar-choice input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.avatar-choice span{display:grid;place-items:center;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:16px}
 .avatar-choice span{aspect-ratio:1;font-size:24px}
-.genre-choice span{padding:7px 12px;font-size:12px}
-.avatar-choice input:checked+span,.genre-choice input:checked+span{color:var(--accent);background:var(--soft);border-color:var(--accent);font-weight:700}
-.avatar-choice input:focus-visible+span,.genre-choice input:focus-visible+span{outline:2px solid var(--ink)}
+.avatar-choice input:checked+span{color:var(--accent);background:var(--soft);border-color:var(--accent);font-weight:700}
+.avatar-choice input:focus-visible+span{outline:2px solid var(--ink)}
 .book-genres{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
 .book-genres span{border-radius:8px;padding:3px 7px;background:var(--bg);font-size:11px;overflow-wrap:anywhere}
 .favorite-shelf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;text-align:center}
@@ -1084,10 +1082,11 @@ body:not(.native-mode) #modal:not(:empty)~#homeIndicator{display:none}
 #deviceShell .v5-search:focus-within{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
 #deviceShell .v5-search input:focus{outline:none!important;border:0;box-shadow:none!important}
 #deviceShell select[hidden],#deviceShell .option-list [hidden],#bioUnlock[hidden]{display:none!important}
-#deviceShell .pick-select-one{font:inherit;font-weight:600;min-height:46px;gap:6px;transition:border-color .12s,background .12s}
-.pick-select-one>span:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.35}
-.pick-select-one .ic{transform:rotate(90deg);background-color:var(--accent);--icon-size:15px}
-.pick-select-one:active{background:var(--soft);border-color:var(--accent)}
+#deviceShell :is(.pick-select-one,.pick-select-multiple){font:inherit;font-weight:600;min-height:46px;gap:6px;transition:border-color .12s,background .12s}
+:is(.pick-select-one,.pick-select-multiple)>span:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+:is(.pick-select-one,.pick-select-multiple) .ic{transform:rotate(90deg);background-color:var(--accent);--icon-size:15px}
+:is(.pick-select-one,.pick-select-multiple):active{background:var(--soft);border-color:var(--accent)}
+.pick-select-multiple>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #entry .picker-trigger[aria-invalid=true],#entry .form-actions .error:not(:empty){border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 #entry .form-actions .error:not(:empty){border-radius:12px;padding:9px 12px;font-weight:600;color:var(--ink)}
 .select-panel #pickerBody{display:flex;flex-direction:column;overflow:hidden;padding-top:12px;gap:8px}
@@ -1586,7 +1585,12 @@ function monetaryLabel(label,name,type){return type==='number'&&(/\(Rp\)|nominal
 function field(label,name,value='',type='text',extra=''){let val=value??'';if(monetaryLabel(label,name,type)){let min=extra.match(/min="([^"]+)"/)?.[1],max=extra.match(/max="([^"]+)"/)?.[1],required=/\brequired\b/.test(extra);let display=val===''?'':idrDigits(parseIdr(val));return '<label class="field"><span>'+esc(label.replace(/\s*\(Rp\)/,''))+'</span><div class="money-input"><span class="prefix">Rp</span><input name="'+esc(name)+'" type="text" inputmode="numeric" autocomplete="off" data-rupiah="1" '+(min!==undefined?'data-min="'+esc(min)+'" ':'')+(max!==undefined?'data-max="'+esc(max)+'" ':'')+(required?'required ':'')+'value="'+esc(display)+'" placeholder="0" oninput="formatRPInput(this)" aria-label="'+esc(label)+'"></div></label>'}return '<label class="field">'+esc(label)+'<input name="'+esc(name)+'" type="'+esc(type)+'" value="'+esc(val)+'" '+extra+'></label>'}
 function sel(label,name,options,value='',attrs=''){return '<label class="field">'+esc(label)+'<select name="'+esc(name)+'" '+attrs+'>'+options.map(o=>{let [v,l]=Array.isArray(o)?o:[o,o];const custom=name==='provider'&&v&&v!=='custom'&&v!=='Tunai'||!state.demo&&v&&(['wallet','to','linked'].includes(name)||/^rank[0-2]$/.test(name));return '<option value="'+esc(v)+'" '+(custom?'translate="no" ':'')+(String(v)===String(value)?'selected':'')+'>'+esc(l)+'</option>'}).join('')+'</select></label>'+(['wallet','to'].includes(name)?'<div class="wallet-preview" data-wallet-preview="'+name+'" hidden></div>':'')}
 let activeFormTitle='';
-function collectForm(entry){let data=Object.fromEntries(new FormData(entry));let inputs=entry.querySelectorAll?.('[data-rupiah]')||[];for(let el of inputs){if(el.disabled)continue;let n=parseIdr(el.value);req(n!==null||!el.required,'Isi nominal Rupiah terlebih dahulu.');if(n!==null){if(el.dataset.min!==undefined)req(n>=Number(el.dataset.min),'Nominal minimum '+money(el.dataset.min)+'.');if(el.dataset.max!==undefined)req(n<=Number(el.dataset.max),'Nominal maksimal '+money(el.dataset.max)+'.');data[el.name]=String(n)}else data[el.name]=''}return data}
+function collectForm(entry){
+ const data=Object.fromEntries(new FormData(entry));
+ for(const el of entry.elements||[]){
+  if(el.type==='select-multiple'&&el.name&&!el.disabled)data[el.name]=Array.from(el.selectedOptions,o=>o.value);
+ }
+ let inputs=entry.querySelectorAll?.('[data-rupiah]')||[];for(let el of inputs){if(el.disabled)continue;let n=parseIdr(el.value);req(n!==null||!el.required,'Isi nominal Rupiah terlebih dahulu.');if(n!==null){if(el.dataset.min!==undefined)req(n>=Number(el.dataset.min),'Nominal minimum '+money(el.dataset.min)+'.');if(el.dataset.max!==undefined)req(n<=Number(el.dataset.max),'Nominal maksimal '+money(el.dataset.max)+'.');data[el.name]=String(n)}else data[el.name]=''}return data}
 function form(title,fields,callback,remove=null,deleteMessage=''){activeFormTitle=title;sheet(title,'<form class="form" id="entry" novalidate><div class="entry-fields">'+fields+'</div><div class="form-actions"><div id="formError" class="error" role="alert" aria-live="polite"></div><button class="btn full" id="saveEntry" type="submit">'+glyph('Check')+' Simpan</button>'+(remove?'<button class="btn outline danger" type="button" id="deleteEntry">'+glyph('Trash2')+' Hapus</button>':'')+'</div></form>');let entry=$('#entry'),busy=false,error=$('#formError'),saveBtn=$('#saveEntry');entry.closest?.('.sheet')?.classList.add('entry-sheet');let update=e=>{
  if(busy)return;
  if(error.textContent){error.textContent='';entry.querySelector?.('[aria-invalid=true]')?.removeAttribute('aria-invalid')}
@@ -2222,8 +2226,9 @@ function uniqueGenres(names){
 }
 function bookGenres(){return uniqueGenres([...standardGenres,...state.books.flatMap(b=>b.genres)])}
 function genreFields(b,genres){
- const labels=genres.map((name,i)=>'<label><input type="checkbox" name="genre'+i+'" '+(b?.genres.some(g=>keyText(g)===keyText(name))?'checked':'')+'><span>'+esc(name)+'</span></label>').join('');
- return '<fieldset class="genre-choice"><legend>Genre · pilih satu atau lebih</legend>'+labels+'</fieldset>'+
+ const selected=new Set(b?.genres.map(keyText));
+ const options=genres.map(name=>'<option translate="no" value="'+esc(name)+'"'+(selected.has(keyText(name))?' selected':'')+'>'+esc(name)+'</option>').join('');
+ return '<label class="field">Genre · pilih satu atau lebih<select name="genres" multiple>'+options+'</select></label>'+
   field('Genre lainnya (pisahkan dengan koma)','customGenres','','text','maxlength="160"');
 }
 function genreTags(b){
@@ -2340,7 +2345,24 @@ function bookDateFields(b){
  const attrs='max="'+TODAY+'" onchange="bookStatusChangeV5(this)"';
  return '<div class="grid2">'+field('Tanggal mulai','start',b?.start||'','date',attrs)+
   field('Tanggal selesai','finish',b?.finish||'','date',attrs)+'</div><small>'+
-  pickerText('Untuk bacaan lama, ketuk tanggal lalu nama bulan untuk memilih tahun.','For past reads, tap a date, then the month name to choose a year.')+'</small>';
+  pickerText('Untuk bacaan lama, ketuk tanggal lalu nama bulan untuk memilih tahun.','For past reads, tap a date, then the month name to choose a year.')+'</small>'+
+  '<div class="notice" id="bookDateNotice" role="status" hidden></div>';
+}
+function bookDateCorrections(b,start,finish,current){
+ const history=b?.progressHistory||[],last=history.at(-1),changes=[];
+ if(!last||!start||finish&&finish<start)return changes;
+ for(const entry of history){
+  let date=entry.date;
+  if(entry===last&&current===num(b.current)){
+   if(finish&&date===b.finish)date=finish;
+   else if(!finish&&history.length===1&&date===b.start)date=start;
+  }
+  // Keep the order and page deltas when correcting a reading period.
+  if(start!==b.start&&date<start)date=start;
+  if(finish&&date>finish)date=finish;
+  if(date!==entry.date)changes.push({entry,date});
+ }
+ return changes;
 }
 function coverFields(b){
  const url=b&&bookCoverUrl(b),tr=pickerText;
@@ -2400,23 +2422,31 @@ function editBook(i){let b=state.books.find(x=>x.id===i),genres=bookGenres();
   checkDate(finish,{past:true});
   req(finish>=start,pickerText('Tanggal selesai tidak boleh sebelum tanggal mulai.','Finish date cannot be before the start date.'));
  }
- const history=b?.progressHistory||[],last=history.at(-1);
- const date=finish||(!last?start:TODAY)||TODAY;
- const correctDate=last&&current===num(b.current)&&
-  (finish&&last.date===b.finish||!finish&&history.length===1&&last.date===b.start&&start);
- if(finish&&last){
-  const previous=correctDate?history.at(-2):last;
-  req(!previous||finish>=previous.date,pickerText('Tanggal selesai mendahului progres yang sudah dicatat.','Finish date precedes recorded progress.'));
- }
+ const date=finish||(!b?.progressHistory?.length?start:TODAY)||TODAY;
  let existingAuthor=state.authors.find(x=>keyText(x.name)===keyText(v.authorName));let newName=cleanText(v.authorName);let authorId=existingAuthor?.id||'';let cover=v.removeCover?'':b?.cover||'';if(v.coverFile?.size){req(['image/jpeg','image/png','image/webp'].includes(v.coverFile.type),'Format sampul harus JPG, PNG atau WebP.');cover=await imageData(v.coverFile)}
  let target=b||{id:id(),notes:[],progressHistory:[],current:0};
- if(correctDate)last.date=finish||start;
+ for(const change of bookDateCorrections(b,start,finish,current))change.entry.date=change.date;
  bookChangeV5(target,current,date);
  if(!authorId&&newName){authorId=id();state.authors.push({id:authorId,name:newName,country:cleanText(v.authorCountry),bio:cleanText(v.authorBio)})}
- const chosen=genres.filter((g,i)=>v['genre'+i]);
+ const chosen=v.genres||[];
  const custom=cleanText(v.customGenres).split(',').map(g=>genres.find(name=>keyText(name)===keyText(g))||g);
  let obj={title,genres:uniqueGenres([...chosen,...custom]),pages,status,start,finish,author:authorId,rating:clamp(Math.round(num(v.rating)),0,5),review:cleanText(v.review),cover,updated:TODAY};Object.assign(target,obj);if(!b)state.books.push(target)
- },b?()=>state.books=state.books.filter(x=>x.id!==i):null)
+ },b?()=>state.books=state.books.filter(x=>x.id!==i):null);
+ if(b?.progressHistory?.length){
+  const entry=$('#entry'),notice=$('#bookDateNotice');
+  const preview=()=>{
+   const {start,finish,current}=entry.elements;
+   const changes=bookDateCorrections(b,start.value,finish.value,num(current.value));
+   notice.hidden=!changes.length;
+   if(notice.hidden)return;
+   const dates=[...new Set(changes.map(c=>c.date))].map(d=>fmt(d,{day:'numeric',month:'short',year:'numeric'})).join(', ');
+   notice.textContent=pickerText(
+    'Saat disimpan, '+changes.length+' catatan progres akan dipindahkan ke '+dates+'. Jumlah halaman tiap catatan tetap.',
+    'Saving will move '+changes.length+(changes.length===1?' progress entry':' progress entries')+' to '+dates+'. Each page count stays the same.');
+  };
+  entry.addEventListener('change',preview);
+  if(entry.elements)preview();
+ }
 }
 function bookProgress(i){let b=state.books.find(x=>x.id===i);if(!b)return;form('Update progres membaca',field('Halaman terakhir','current',b.current,'number','min="0" max="'+b.pages+'" required')+field('Tanggal baca','date',TODAY,'date','required max="'+TODAY+'"')+'<div class="notice">Progres dapat dikoreksi ke halaman yang lebih kecil. Statistik mencatat perubahan bersih, bukan menjumlah halaman terakhir setiap kali.</div>',v=>{let n=num(v.current);req(Number.isInteger(n)&&n>=0&&n<=b.pages,'Halaman di luar total buku.');checkDate(v.date,{past:true});
  const historical=v.date<b.progressHistory.at(-1)?.date;
@@ -5135,7 +5165,7 @@ function fieldValidationMessage(el){
  if(el.validity?.valueMissing)return en?'Please fill in this field.':'Lengkapi kolom yang wajib diisi.';
  return en?'Enter a valid value.':'Masukkan nilai yang valid.';
 }
-const pickerSelector='input[type="date"],input[type="month"],input[type="color"],select:not([multiple])';
+const pickerSelector='input[type="date"],input[type="month"],input[type="color"],select';
 function pickerText(id,en){return state.prefs.language==='en'?en:id}
 function refreshPickerButton(input){
  const button=input?.pickerButton;
@@ -5143,11 +5173,11 @@ function refreshPickerButton(input){
  const {type,value}=input;
  const title=input.getAttribute('aria-label')||input.closest('label')?.firstChild?.textContent?.trim()||'';
  if(button.disabled!==input.disabled)button.disabled=input.disabled;
- if(type==='select-one'){
-  const label=input.selectedOptions[0]?.textContent||pickerText('Pilih','Choose');
+ if(type==='select-one'||type==='select-multiple'){
+  const label=Array.from(input.selectedOptions,o=>o.textContent).join(', ')||pickerText('Pilih','Choose');
   button.firstElementChild.textContent=label;
   button.setAttribute('aria-label',title+' '+label);
-  button.classList.toggle('empty-value',input.required&&!value);
+  button.classList.toggle('empty-value',(input.required||input.multiple)&&!value);
  }else if(type==='color'){
   button.style.setProperty('--swatch',safeColor(value));
   button.innerHTML='<i></i><span>'+esc(value.toUpperCase())+'</span>';
@@ -5171,7 +5201,7 @@ function setupPickers(root){
   button.type='button';
   button.className='picker-trigger pick-'+input.type;
   button.setAttribute('aria-haspopup','dialog');
-  if(input.type==='select-one'){
+  if(input.type==='select-one'||input.type==='select-multiple'){
    button.innerHTML='<span translate="no"></span>'+glyph('ChevronRight');
    input.addEventListener('change',()=>refreshPickerButton(input));
   }
@@ -5185,7 +5215,7 @@ function setupPickers(root){
 function openPicker(input,confirmation=null){
  if(activePicker||input.disabled||appLocked)return;
  const layer=$('#pickerLayer'),color=input.type==='color';
- const select=input.type==='select-one';
+ const select=input.type==='select-one'||input.type==='select-multiple';
  const name=confirmation?.title||(select?(input.getAttribute('aria-label')||input.closest('label')?.firstChild?.textContent?.trim()||pickerText('Pilih','Choose')):color?pickerText('Pilih warna','Choose color'):input.type==='month'?pickerText('Pilih bulan','Select month'):pickerText('Pilih tanggal','Select date'));
  const previous=[];
  for(const el of [$('#deviceScreen'),$('#modal'),$('#nav')]){
@@ -5255,12 +5285,25 @@ function confirmRemoval(trigger,remove,message){
 function selectPicker(p){
  const input=p.input,body=$('#pickerBody'),panel=body.parentElement;
  panel.classList.add('select-panel');
- panel.querySelector('.picker-actions').remove();
+ if(!input.multiple)panel.querySelector('.picker-actions').remove();
  const choices=Array.from(input.options).filter(o=>!o.hidden&&(!input.required||o.value));
  body.innerHTML=(choices.length>8?'<input type="search" class="option-query" placeholder="'+pickerText('Cari pilihan','Search options')+'">':'')+
   '<div class="option-list">'+choices.map(o=>'<button type="button" data-option="'+o.index+'" aria-pressed="'+o.selected+'" '+(o.disabled||input.required&&!o.value?'disabled':'')+'><span translate="no">'+esc(o.textContent)+'</span>'+glyph('Check')+'</button>').join('')+
   '<small '+(choices.length?'hidden':'')+'>'+pickerText('Tidak ada hasil','No results')+'</small></div>';
  const list=body.querySelector('.option-list'),query=body.querySelector('input');
+ function applySelection(){
+  if(activePicker!==p||!input.isConnected)return;
+  closePicker();
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  input.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ if(input.multiple)$('#pickerApply').onclick=()=>{
+  if(activePicker!==p)return;
+  for(const item of list.querySelectorAll('button[data-option]')){
+   input.options[item.dataset.option].selected=item.getAttribute('aria-pressed')==='true';
+  }
+  applySelection();
+ };
  if(query)query.oninput=()=>{
   let count=0;
   const term=query.value.trim().toLowerCase();
@@ -5273,12 +5316,14 @@ function selectPicker(p){
  list.onclick=e=>{
   const item=e.target.closest('button[data-option]');
   if(!item||item.disabled||activePicker!==p)return;
+  if(input.multiple){
+   item.setAttribute('aria-pressed',item.getAttribute('aria-pressed')!=='true');
+   return;
+  }
   const index=Number(item.dataset.option);
-  closePicker();
-  if(input.selectedIndex===index||!input.isConnected)return;
+  if(input.selectedIndex===index||!input.isConnected)return closePicker();
   input.selectedIndex=index;
-  input.dispatchEvent(new Event('input',{bubbles:true}));
-  input.dispatchEvent(new Event('change',{bubbles:true}));
+  applySelection();
  };
  const current=list.querySelector('[aria-pressed=true]');
  if(current)list.scrollTop=current.offsetTop-list.offsetTop-(list.clientHeight-current.offsetHeight)/2;
@@ -5384,14 +5429,14 @@ function colorPicker(p){
 }
 if(typeof MutationObserver!=='undefined'){
  new MutationObserver(records=>{
-  const selects=new Set();
+  const inputs=new Set();
   for(const r of records){
-   if(r.target.tagName==='SELECT')selects.add(r.target);
+   if(r.target.pickerButton)inputs.add(r.target);
    if(r.type==='attributes')continue;
-   if(r.target.tagName==='OPTION')selects.add(r.target.closest('select'));
+   if(r.target.tagName==='OPTION')inputs.add(r.target.closest('select'));
    for(const node of r.addedNodes)if(node.nodeType===1&&node.isConnected&&node.childElementCount+Number(node.matches(pickerSelector))>0)setupPickers(node);
   }
-  selects.forEach(refreshPickerButton);
+  inputs.forEach(refreshPickerButton);
  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
 }
 

@@ -16,6 +16,7 @@
     "preview:website": "node scripts/preview.mjs website",
     "setup:mobile": "node scripts/build-ui.mjs && node scripts/setup-mobile.mjs",
     "test": "node scripts/test.mjs",
+    "test:ui": "node scripts/build-ui.mjs && node app-ui/tests/browser.mjs",
     "cf:dev": "npm --prefix cloudflare run dev",
     "cf:deploy": "npm --prefix cloudflare run deploy"
   }

@@ -4,10 +4,11 @@
 #deviceShell .v5-search:focus-within{border-color:var(--accent);color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 12%,transparent)}
 #deviceShell .v5-search input:focus{outline:none!important;border:0;box-shadow:none!important}
 #deviceShell select[hidden],#deviceShell .option-list [hidden],#bioUnlock[hidden]{display:none!important}
-#deviceShell .pick-select-one{font:inherit;font-weight:600;min-height:46px;gap:6px;transition:border-color .12s,background .12s}
-.pick-select-one>span:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.35}
-.pick-select-one .ic{transform:rotate(90deg);background-color:var(--accent);--icon-size:15px}
-.pick-select-one:active{background:var(--soft);border-color:var(--accent)}
+#deviceShell :is(.pick-select-one,.pick-select-multiple){font:inherit;font-weight:600;min-height:46px;gap:6px;transition:border-color .12s,background .12s}
+:is(.pick-select-one,.pick-select-multiple)>span:first-child{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+:is(.pick-select-one,.pick-select-multiple) .ic{transform:rotate(90deg);background-color:var(--accent);--icon-size:15px}
+:is(.pick-select-one,.pick-select-multiple):active{background:var(--soft);border-color:var(--accent)}
+.pick-select-multiple>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #entry .picker-trigger[aria-invalid=true],#entry .form-actions .error:not(:empty){border:1px solid var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
 #entry .form-actions .error:not(:empty){border-radius:12px;padding:9px 12px;font-weight:600;color:var(--ink)}
 .select-panel #pickerBody{display:flex;flex-direction:column;overflow:hidden;padding-top:12px;gap:8px}

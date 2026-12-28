@@ -54,8 +54,9 @@ function uniqueGenres(names){
 }
 function bookGenres(){return uniqueGenres([...standardGenres,...state.books.flatMap(b=>b.genres)])}
 function genreFields(b,genres){
- const labels=genres.map((name,i)=>'<label><input type="checkbox" name="genre'+i+'" '+(b?.genres.some(g=>keyText(g)===keyText(name))?'checked':'')+'><span>'+esc(name)+'</span></label>').join('');
- return '<fieldset class="genre-choice"><legend>Genre · pilih satu atau lebih</legend>'+labels+'</fieldset>'+
+ const selected=new Set(b?.genres.map(keyText));
+ const options=genres.map(name=>'<option translate="no" value="'+esc(name)+'"'+(selected.has(keyText(name))?' selected':'')+'>'+esc(name)+'</option>').join('');
+ return '<label class="field">Genre · pilih satu atau lebih<select name="genres" multiple>'+options+'</select></label>'+
   field('Genre lainnya (pisahkan dengan koma)','customGenres','','text','maxlength="160"');
 }
 function genreTags(b){
@@ -172,7 +173,24 @@ function bookDateFields(b){
  const attrs='max="'+TODAY+'" onchange="bookStatusChangeV5(this)"';
  return '<div class="grid2">'+field('Tanggal mulai','start',b?.start||'','date',attrs)+
   field('Tanggal selesai','finish',b?.finish||'','date',attrs)+'</div><small>'+
-  pickerText('Untuk bacaan lama, ketuk tanggal lalu nama bulan untuk memilih tahun.','For past reads, tap a date, then the month name to choose a year.')+'</small>';
+  pickerText('Untuk bacaan lama, ketuk tanggal lalu nama bulan untuk memilih tahun.','For past reads, tap a date, then the month name to choose a year.')+'</small>'+
+  '<div class="notice" id="bookDateNotice" role="status" hidden></div>';
+}
+function bookDateCorrections(b,start,finish,current){
+ const history=b?.progressHistory||[],last=history.at(-1),changes=[];
+ if(!last||!start||finish&&finish<start)return changes;
+ for(const entry of history){
+  let date=entry.date;
+  if(entry===last&&current===num(b.current)){
+   if(finish&&date===b.finish)date=finish;
+   else if(!finish&&history.length===1&&date===b.start)date=start;
+  }
+  // Keep the order and page deltas when correcting a reading period.
+  if(start!==b.start&&date<start)date=start;
+  if(finish&&date>finish)date=finish;
+  if(date!==entry.date)changes.push({entry,date});
+ }
+ return changes;
 }
 function coverFields(b){
  const url=b&&bookCoverUrl(b),tr=pickerText;
@@ -232,23 +250,31 @@ function editBook(i){let b=state.books.find(x=>x.id===i),genres=bookGenres();
   checkDate(finish,{past:true});
   req(finish>=start,pickerText('Tanggal selesai tidak boleh sebelum tanggal mulai.','Finish date cannot be before the start date.'));
  }
- const history=b?.progressHistory||[],last=history.at(-1);
- const date=finish||(!last?start:TODAY)||TODAY;
- const correctDate=last&&current===num(b.current)&&
-  (finish&&last.date===b.finish||!finish&&history.length===1&&last.date===b.start&&start);
- if(finish&&last){
-  const previous=correctDate?history.at(-2):last;
-  req(!previous||finish>=previous.date,pickerText('Tanggal selesai mendahului progres yang sudah dicatat.','Finish date precedes recorded progress.'));
- }
+ const date=finish||(!b?.progressHistory?.length?start:TODAY)||TODAY;
  let existingAuthor=state.authors.find(x=>keyText(x.name)===keyText(v.authorName));let newName=cleanText(v.authorName);let authorId=existingAuthor?.id||'';let cover=v.removeCover?'':b?.cover||'';if(v.coverFile?.size){req(['image/jpeg','image/png','image/webp'].includes(v.coverFile.type),'Format sampul harus JPG, PNG atau WebP.');cover=await imageData(v.coverFile)}
  let target=b||{id:id(),notes:[],progressHistory:[],current:0};
- if(correctDate)last.date=finish||start;
+ for(const change of bookDateCorrections(b,start,finish,current))change.entry.date=change.date;
  bookChangeV5(target,current,date);
  if(!authorId&&newName){authorId=id();state.authors.push({id:authorId,name:newName,country:cleanText(v.authorCountry),bio:cleanText(v.authorBio)})}
- const chosen=genres.filter((g,i)=>v['genre'+i]);
+ const chosen=v.genres||[];
  const custom=cleanText(v.customGenres).split(',').map(g=>genres.find(name=>keyText(name)===keyText(g))||g);
  let obj={title,genres:uniqueGenres([...chosen,...custom]),pages,status,start,finish,author:authorId,rating:clamp(Math.round(num(v.rating)),0,5),review:cleanText(v.review),cover,updated:TODAY};Object.assign(target,obj);if(!b)state.books.push(target)
- },b?()=>state.books=state.books.filter(x=>x.id!==i):null)
+ },b?()=>state.books=state.books.filter(x=>x.id!==i):null);
+ if(b?.progressHistory?.length){
+  const entry=$('#entry'),notice=$('#bookDateNotice');
+  const preview=()=>{
+   const {start,finish,current}=entry.elements;
+   const changes=bookDateCorrections(b,start.value,finish.value,num(current.value));
+   notice.hidden=!changes.length;
+   if(notice.hidden)return;
+   const dates=[...new Set(changes.map(c=>c.date))].map(d=>fmt(d,{day:'numeric',month:'short',year:'numeric'})).join(', ');
+   notice.textContent=pickerText(
+    'Saat disimpan, '+changes.length+' catatan progres akan dipindahkan ke '+dates+'. Jumlah halaman tiap catatan tetap.',
+    'Saving will move '+changes.length+(changes.length===1?' progress entry':' progress entries')+' to '+dates+'. Each page count stays the same.');
+  };
+  entry.addEventListener('change',preview);
+  if(entry.elements)preview();
+ }
 }
 function bookProgress(i){let b=state.books.find(x=>x.id===i);if(!b)return;form('Update progres membaca',field('Halaman terakhir','current',b.current,'number','min="0" max="'+b.pages+'" required')+field('Tanggal baca','date',TODAY,'date','required max="'+TODAY+'"')+'<div class="notice">Progres dapat dikoreksi ke halaman yang lebih kecil. Statistik mencatat perubahan bersih, bukan menjumlah halaman terakhir setiap kali.</div>',v=>{let n=num(v.current);req(Number.isInteger(n)&&n>=0&&n<=b.pages,'Halaman di luar total buku.');checkDate(v.date,{past:true});
  const historical=v.date<b.progressHistory.at(-1)?.date;

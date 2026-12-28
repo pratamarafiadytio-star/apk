@@ -18,7 +18,8 @@ function session(){
  a.q("setReadView('Penulis');editAuthor()");assert.equal(await a.submit({name:'Penulis Uji',country:'Indonesia',bio:'Profil penulis'}),'');a.eq("state.authors.at(-1).name",'Penulis Uji');
  a.q("globalThis.authorId=state.authors.at(-1).id;editAuthor(authorId)");assert.equal(await a.submit({name:'Penulis Uji Baru',country:'Indonesia',bio:'Bio edit'}),'');
  a.q("editBook()");assert.match(a.get('#modal').innerHTML,/authorSuggestions/);a.q("authorSuggestV5('Penulis Uji')");assert.match(a.get('#authorSuggestions').innerHTML,/Penulis Uji Baru/);
- assert.equal(await a.submit({title:'Buku test',genre0:'on',genre2:'on',customGenres:'Fantasi, Fabel',authorName:'Penulis Baru Langsung',authorCountry:'Indonesia',authorBio:'Bio baru',pages:'200',current:'0',status:'Wishlist',start:'',finish:'',rating:'0',review:''}),'');
+ assert.match(a.get('#modal').innerHTML,/<select name="genres" multiple>/);
+ assert.equal(await a.submit({title:'Buku test',genres:['Fiksi','Fantasi'],customGenres:'Fantasi, Fabel',authorName:'Penulis Baru Langsung',authorCountry:'Indonesia',authorBio:'Bio baru',pages:'200',current:'0',status:'Wishlist',start:'',finish:'',rating:'0',review:''}),'');
  a.q("globalThis.bid=state.books.at(-1).id");a.eq("authorOf(state.books.at(-1)).name",'Penulis Baru Langsung');
  a.q("bookProgress(bid)");assert.equal(await a.submit({current:'60',date:a.q('TODAY')}),'');
  a.eq("state.books.find(b=>b.id===bid).status",'Sedang baca');
@@ -30,6 +31,8 @@ function session(){
  a.q("filterAuthorV5(state.books.find(b=>b.id===bid).author)");assert.match(a.get('#main').innerHTML,/Buku test/);assert(!a.get('#main').innerHTML.includes('Atomic Habits'));
  a.q("bookDetailsV5(bid)");assert.match(a.get('#modal').innerHTML,/Aktivitas membaca/);a.q("editAuthor(state.books.find(b=>b.id===bid).author)");a.get('#deleteEntry').onclick({currentTarget:a.get('#deleteEntry')});a.eq("state.books.find(b=>b.id===bid).author",'');
  a.eq("state.books.at(-1).genres.join(',')",'Fiksi,Fantasi,Fabel');
+ a.q('editBook(bid)');
+ for(const name of ['Fiksi','Fantasi','Fabel'])assert.ok(a.get('#modal').innerHTML.includes('value="'+name+'" selected'));
  a.q("setReadView('Koleksi');setGenreFilter('fabel')");
  assert.match(a.get('#main').innerHTML,/Buku test/);
  assert.doesNotMatch(a.q('bookListV5()'),/Atomic Habits/);
@@ -110,6 +113,26 @@ function session(){
  b.eq('oldBook.current',280);
  b.eq('oldBook.finish','2025-08-24');
  b.eq("oldBook.progressHistory.map(h=>h.delta).join(',')",'90,190');
+ // Finish an existing book before its recorded progress, then correct the finish again.
+ const book={title:'Koreksi tanggal',pages:'374',current:'140',status:'Sedang baca',start:'2025-08-07'};
+ b.q('editBook()');
+ assert.equal(await b.submit(book),'');
+ b.q('globalThis.corrected=state.books.at(-1);bookProgress(corrected.id)');
+ assert.equal(await b.submit({current:'240',date:'2025-09-01'}),'');
+ b.q('editBook(corrected.id)');
+ const finished={...book,status:'Selesai',current:'374',finish:'2025-08-08'};
+ assert.ok(await b.submit({...finished,finish:'2025-08-06'}));
+ b.eq("corrected.progressHistory.at(-1).date",'2025-09-01');
+ assert.equal(await b.submit(finished),'');
+ b.eq("corrected.progressHistory.map(h=>h.date).join(',')",'2025-08-07,2025-08-08,2025-08-08');
+ b.eq("corrected.progressHistory.map(h=>h.delta).join(',')",'140,100,134');
+ b.eq('corrected.current',374);
+ b.eq('corrected.finish',finished.finish);
+ b.q('editBook(corrected.id)');
+ assert.equal(await b.submit({...finished,finish:book.start}),'');
+ b.eq("corrected.progressHistory.every(h=>h.date===corrected.finish)",true);
+ b.eq("corrected.progressHistory.reduce((sum,h)=>sum+h.delta,0)",374);
+ b.eq("readingTotals(2025,'2025-09').history.filter(h=>h.book===corrected.title&&h.date.startsWith('2025-09')).length",0);
  b.q('editBook()');
  assert.ok(await b.submit({...old,start:'2025-09-01'}));
  assert.ok(await b.submit({...old,finish:b.q('shift(TODAY,1)')}));

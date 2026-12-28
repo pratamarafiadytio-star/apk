@@ -1,0 +1,7 @@
+{
+  "name": "nadi-ui",
+  "private": true,
+  "devDependencies": {
+    "puppeteer-core": "25.17.0"
+  }
+}

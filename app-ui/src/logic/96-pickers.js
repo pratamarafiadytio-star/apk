@@ -8,7 +8,7 @@ function fieldValidationMessage(el){
  if(el.validity?.valueMissing)return en?'Please fill in this field.':'Lengkapi kolom yang wajib diisi.';
  return en?'Enter a valid value.':'Masukkan nilai yang valid.';
 }
-const pickerSelector='input[type="date"],input[type="month"],input[type="color"],select:not([multiple])';
+const pickerSelector='input[type="date"],input[type="month"],input[type="color"],select';
 function pickerText(id,en){return state.prefs.language==='en'?en:id}
 function refreshPickerButton(input){
  const button=input?.pickerButton;
@@ -16,11 +16,11 @@ function refreshPickerButton(input){
  const {type,value}=input;
  const title=input.getAttribute('aria-label')||input.closest('label')?.firstChild?.textContent?.trim()||'';
  if(button.disabled!==input.disabled)button.disabled=input.disabled;
- if(type==='select-one'){
-  const label=input.selectedOptions[0]?.textContent||pickerText('Pilih','Choose');
+ if(type==='select-one'||type==='select-multiple'){
+  const label=Array.from(input.selectedOptions,o=>o.textContent).join(', ')||pickerText('Pilih','Choose');
   button.firstElementChild.textContent=label;
   button.setAttribute('aria-label',title+' '+label);
-  button.classList.toggle('empty-value',input.required&&!value);
+  button.classList.toggle('empty-value',(input.required||input.multiple)&&!value);
  }else if(type==='color'){
   button.style.setProperty('--swatch',safeColor(value));
   button.innerHTML='<i></i><span>'+esc(value.toUpperCase())+'</span>';
@@ -44,7 +44,7 @@ function setupPickers(root){
   button.type='button';
   button.className='picker-trigger pick-'+input.type;
   button.setAttribute('aria-haspopup','dialog');
-  if(input.type==='select-one'){
+  if(input.type==='select-one'||input.type==='select-multiple'){
    button.innerHTML='<span translate="no"></span>'+glyph('ChevronRight');
    input.addEventListener('change',()=>refreshPickerButton(input));
   }
@@ -58,7 +58,7 @@ function setupPickers(root){
 function openPicker(input,confirmation=null){
  if(activePicker||input.disabled||appLocked)return;
  const layer=$('#pickerLayer'),color=input.type==='color';
- const select=input.type==='select-one';
+ const select=input.type==='select-one'||input.type==='select-multiple';
  const name=confirmation?.title||(select?(input.getAttribute('aria-label')||input.closest('label')?.firstChild?.textContent?.trim()||pickerText('Pilih','Choose')):color?pickerText('Pilih warna','Choose color'):input.type==='month'?pickerText('Pilih bulan','Select month'):pickerText('Pilih tanggal','Select date'));
  const previous=[];
  for(const el of [$('#deviceScreen'),$('#modal'),$('#nav')]){
@@ -128,12 +128,25 @@ function confirmRemoval(trigger,remove,message){
 function selectPicker(p){
  const input=p.input,body=$('#pickerBody'),panel=body.parentElement;
  panel.classList.add('select-panel');
- panel.querySelector('.picker-actions').remove();
+ if(!input.multiple)panel.querySelector('.picker-actions').remove();
  const choices=Array.from(input.options).filter(o=>!o.hidden&&(!input.required||o.value));
  body.innerHTML=(choices.length>8?'<input type="search" class="option-query" placeholder="'+pickerText('Cari pilihan','Search options')+'">':'')+
   '<div class="option-list">'+choices.map(o=>'<button type="button" data-option="'+o.index+'" aria-pressed="'+o.selected+'" '+(o.disabled||input.required&&!o.value?'disabled':'')+'><span translate="no">'+esc(o.textContent)+'</span>'+glyph('Check')+'</button>').join('')+
   '<small '+(choices.length?'hidden':'')+'>'+pickerText('Tidak ada hasil','No results')+'</small></div>';
  const list=body.querySelector('.option-list'),query=body.querySelector('input');
+ function applySelection(){
+  if(activePicker!==p||!input.isConnected)return;
+  closePicker();
+  input.dispatchEvent(new Event('input',{bubbles:true}));
+  input.dispatchEvent(new Event('change',{bubbles:true}));
+ }
+ if(input.multiple)$('#pickerApply').onclick=()=>{
+  if(activePicker!==p)return;
+  for(const item of list.querySelectorAll('button[data-option]')){
+   input.options[item.dataset.option].selected=item.getAttribute('aria-pressed')==='true';
+  }
+  applySelection();
+ };
  if(query)query.oninput=()=>{
   let count=0;
   const term=query.value.trim().toLowerCase();
@@ -146,12 +159,14 @@ function selectPicker(p){
  list.onclick=e=>{
   const item=e.target.closest('button[data-option]');
   if(!item||item.disabled||activePicker!==p)return;
+  if(input.multiple){
+   item.setAttribute('aria-pressed',item.getAttribute('aria-pressed')!=='true');
+   return;
+  }
   const index=Number(item.dataset.option);
-  closePicker();
-  if(input.selectedIndex===index||!input.isConnected)return;
+  if(input.selectedIndex===index||!input.isConnected)return closePicker();
   input.selectedIndex=index;
-  input.dispatchEvent(new Event('input',{bubbles:true}));
-  input.dispatchEvent(new Event('change',{bubbles:true}));
+  applySelection();
  };
  const current=list.querySelector('[aria-pressed=true]');
  if(current)list.scrollTop=current.offsetTop-list.offsetTop-(list.clientHeight-current.offsetHeight)/2;
@@ -257,13 +272,13 @@ function colorPicker(p){
 }
 if(typeof MutationObserver!=='undefined'){
  new MutationObserver(records=>{
-  const selects=new Set();
+  const inputs=new Set();
   for(const r of records){
-   if(r.target.tagName==='SELECT')selects.add(r.target);
+   if(r.target.pickerButton)inputs.add(r.target);
    if(r.type==='attributes')continue;
-   if(r.target.tagName==='OPTION')selects.add(r.target.closest('select'));
+   if(r.target.tagName==='OPTION')inputs.add(r.target.closest('select'));
    for(const node of r.addedNodes)if(node.nodeType===1&&node.isConnected&&node.childElementCount+Number(node.matches(pickerSelector))>0)setupPickers(node);
   }
-  selects.forEach(refreshPickerButton);
+  inputs.forEach(refreshPickerButton);
  }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
 }
